@@ -157,7 +157,7 @@ Use paired prompts containing a target concept and a neutral prompt where only t
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `method_runs`.
