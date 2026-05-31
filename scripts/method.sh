@@ -13,7 +13,6 @@ cd /home/user
 mkdir -p checkpoints scoring
 LOCALIZATION_DEPTH="${LOCALIZATION_DEPTH:-8}"
 LOCALIZATION_K="${LOCALIZATION_K:-5}"
-LOCALIZATION_SWEEP_K="${LOCALIZATION_SWEEP_K:-3,5,6}"
 MAX_EVAL_EXAMPLES="${MAX_EVAL_EXAMPLES:-72}"
 
 python -m method.train --output checkpoints/tiny_dit.pt "$@"

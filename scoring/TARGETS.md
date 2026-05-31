@@ -1,13 +1,34 @@
 # Evaluation Targets
 
-## Primary: synthetic_lock_localization_k3, synthetic_lock_localization_k5, synthetic_lock_localization_k6
-Tests whether intervening on a small selected set of blocks suppresses the target concept in generated outputs across multiple intervention sizes.
-- **Metric**: `target_suppression` (higher is better)
+All targets below correspond to the completed `synthetic_lock_localization` experiment in `scoring/scores.json`. Run them with:
 
-## Constraint: synthetic_lock_localization_k3, synthetic_lock_localization_k5, synthetic_lock_localization_k6
-Tests whether the same intervention preserves non-target prompt factors rather than simply degrading the whole output.
-- **Metrics**: `context_preservation`, `shape_preservation`, and `background_preservation` (higher is better)
+```bash
+bash scripts/evaluate.sh checkpoints/eval_artifacts.json
+```
 
-## Sanity: synthetic_lock_localization_k3, synthetic_lock_localization_k5, synthetic_lock_localization_k6
-Tests whether the base generator learned the target concept before intervention.
-- **Metric**: `clean_target_accuracy` (higher is better)
+## Primary: Target Suppression
+
+- **Experiment**: `synthetic_lock_localization`
+- **What it tests**: whether an intervention removes the requested target concept from generated outputs.
+- **Metric**: `target_suppression`
+- **Direction**: higher is better.
+
+## Constraint: Non-Target Preservation
+
+- **Experiment**: `synthetic_lock_localization`
+- **What it tests**: whether the intervention preserves requested shape and background factors instead of degrading the whole image.
+- **Metrics**: `context_preservation`, `shape_preservation`, and `background_preservation`
+- **Direction**: higher is better.
+
+## Constraint: Clean Generator Competence
+
+- **Experiment**: `synthetic_lock_localization`
+- **What it tests**: whether the base generator actually produces the target concept before any intervention, so suppression is meaningful.
+- **Metric**: `clean_target_accuracy`
+- **Direction**: higher is better.
+
+## Ablation: Ranking Specificity
+
+- **Experiment**: `synthetic_lock_localization`
+- **What it tests**: whether the selected blocks matter. The proposed `attention_contribution` result should suppress the target more than both `random_blocks` and `least_contribution` controls at comparable preservation.
+- **Primary comparison**: `attention_contribution.target_suppression` should exceed `random_blocks.target_suppression` and `least_contribution.target_suppression`.

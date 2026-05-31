@@ -1,10 +1,7 @@
 # Experiment Overview
 
-## synthetic_lock_localization_k3
-Tests whether a very small targeted block intervention can remove a requested concept from generated images while preserving other requested image factors.
+## synthetic_lock_localization
 
-## synthetic_lock_localization_k5
-Tests the smallest intervention size that previously supported the core claim on this scaled benchmark.
+This experiment tests targeted concept removal on a held-out procedural text-to-image benchmark with known concept, shape, and background factors. It establishes whether a small block intervention can suppress the target concept while preserving the rest of the requested content.
 
-## synthetic_lock_localization_k6
-Tests the K value used in the paper's brute-force comparison, scaled to the procedural benchmark.
+The experiment also includes two controls in the same score group: one using random blocks and one using the lowest-ranked blocks. These controls make the score meaningful for future scientists by checking that improvement comes from better localization, not from arbitrary damage to generation.

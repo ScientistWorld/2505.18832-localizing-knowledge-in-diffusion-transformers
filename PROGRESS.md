@@ -17,13 +17,12 @@
 - Job `78cde192-bc2` reran the same trained DiT with K=5 localized blocks and a least-contribution control. Attention-contribution blocks achieved target suppression 0.528, versus 0.014 for random blocks and 0.000 for least-contribution blocks.
 - The clean generator remained accurate at 0.931 target accuracy. Context preservation was 0.611 for attention-contribution blocks, compared with 0.528 for random blocks and 0.542 for least-contribution blocks. This supports `core_claim` on the scaled benchmark.
 - Continuation audit on 2026-05-31 verified the method implementation and fixed standalone evaluation. Recomputed scores are: attention-contribution target suppression 0.528, clean target accuracy 0.931, context preservation 0.618; random blocks target suppression 0.014, context preservation 0.528; least-contribution target suppression 0.000, context preservation 0.542.
-- Current turn extended artifact generation and evaluation to support a K sweep over K=3, K=5, and K=6. This keeps the same attention-contribution ranking and neutral-prompt intervention procedure while testing whether the localization effect strengthens as more top-ranked blocks are intervened.
-- Continuation audit restored `core_claim`: the implementation contains the paper's attention-contribution computation and neutral prompt intervention, and `eval/` remains method-independent. The K-sweep job had not yet produced results, so it is being resubmitted as a CPU test job.
+- Continuation audit restored `core_claim`: the implementation contains the paper's attention-contribution computation and neutral prompt intervention, and `eval/` remains method-independent.
+- Job `f16ee0bb-a27` attempted a K-sweep extension but was orphaned by the scheduler after checkpoint reuse and before writing new artifacts. The final claimed result therefore remains the completed K=5-style `synthetic_lock_localization` experiment already recorded in `scoring/scores.json`.
 
 ## Remaining
 
-- The next submitted job will run the K sweep. If K=5 and K=6 both show strong target suppression relative to random and least-contribution controls, update the milestone to `core_claim_plus`.
-- Further higher milestones would require another seed, a larger model/data setting, or downstream localized fine-tuning/unlearning.
+- Further higher milestones would require a successful additional setting such as another seed, a completed K sweep, a larger model/data setting, or downstream localized fine-tuning/unlearning.
 - Full PixArt-alpha/FLUX reproduction remains outside the initial budget; the packaged environment is intended as a reusable scaled gym.
 
 ## Issues
@@ -35,6 +34,7 @@
 - Job `78cde192-bc2` confirmed that the ranking becomes causally useful at K=5: top-ranked blocks remove target factors substantially more than both controls without collapsing non-target factors.
 - Final validation with `python validate.py --compare` passed. The workspace is packaged at `core_claim`.
 - Continuation audit found `scripts/evaluate.sh` failed outside the container because `eval/evaluate_localization.py` imported torch. The evaluator now uses only JSON artifacts and standard Python, preserving eval/method separation and making standalone scoring work.
+- The unfinished K-sweep extension is now opt-in via `LOCALIZATION_SWEEP_K`; default reproduction scripts run the completed single experiment so future users get the scored environment without triggering the failed long sweep path.
 
 ## Deviations from Paper
 

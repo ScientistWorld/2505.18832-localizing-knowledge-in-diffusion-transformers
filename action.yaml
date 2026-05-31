@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim
-notes: "Audit restored core_claim. Run the K sweep (K=3,5,6) as a CPU test job to evaluate whether the scaled reproduction reaches core_claim_plus."
+notes: "Core claim reproduced on the scaled synthetic DiT benchmark: attention-contribution localized blocks suppress the target concept much more than random and least-contribution controls while preserving context. K-sweep extension was attempted but did not complete, so final milestone remains core_claim."

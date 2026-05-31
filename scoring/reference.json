@@ -1,8 +1,8 @@
 {
   "experiments": {
     "synthetic_lock_localization": {
-      "description": "Scaled reproduction of the paper's localization/intervention claim on a synthetic LOCK-style DiT benchmark. The paper's Appendix B.2 reports that attention-contribution localization is close to exhaustive brute-force localization for K=6 while avoiding the exhaustive search over PixArt-alpha blocks. This calibration uses procedural factors rather than CLIP/CSD.",
-      "weight": 0.4,
+      "description": "Scaled reproduction target for the paper's localization/intervention claim on a procedural LOCK-style DiT benchmark. Appendix B.2 of the paper reports that attention-contribution localization is comparable to exhaustive brute-force localization at K=6 on PixArt-alpha while avoiding exhaustive block-window search; this environment measures the same target-removal and context-preservation roles on synthetic factors.",
+      "weight": 1.0,
       "primary_metric": "target_suppression",
       "metrics": {
         "target_suppression": {"higher_is_better": true, "coefficient": 1.0},
@@ -35,120 +35,6 @@
           "context_preservation": 0.61,
           "shape_preservation": 0.56,
           "background_preservation": 0.67
-        }
-      }
-    },
-    "synthetic_lock_localization_k3": {
-      "description": "K-sweep setting with three intervened blocks, testing whether very small localized block sets already affect the target concept while preserving context.",
-      "weight": 0.2,
-      "primary_metric": "target_suppression",
-      "metrics": {
-        "target_suppression": {"higher_is_better": true, "coefficient": 1.0},
-        "clean_target_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "context_preservation": {"higher_is_better": true, "coefficient": 0.6},
-        "shape_preservation": {"higher_is_better": true, "coefficient": 0.3},
-        "background_preservation": {"higher_is_better": true, "coefficient": 0.3}
-      },
-      "results": {
-        "random_blocks": {
-          "type": "baseline",
-          "target_suppression": 0.014,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.59,
-          "shape_preservation": 0.53,
-          "background_preservation": 0.65
-        },
-        "least_contribution": {
-          "type": "baseline",
-          "target_suppression": 0.001,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.56,
-          "shape_preservation": 0.43,
-          "background_preservation": 0.69
-        },
-        "attention_contribution": {
-          "type": "proposed",
-          "target_suppression": 0.06,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.57,
-          "shape_preservation": 0.47,
-          "background_preservation": 0.67
-        }
-      }
-    },
-    "synthetic_lock_localization_k5": {
-      "description": "K-sweep setting with five intervened blocks, the smallest previously successful scaled reproduction of the core localization claim.",
-      "weight": 0.2,
-      "primary_metric": "target_suppression",
-      "metrics": {
-        "target_suppression": {"higher_is_better": true, "coefficient": 1.0},
-        "clean_target_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "context_preservation": {"higher_is_better": true, "coefficient": 0.6},
-        "shape_preservation": {"higher_is_better": true, "coefficient": 0.3},
-        "background_preservation": {"higher_is_better": true, "coefficient": 0.3}
-      },
-      "results": {
-        "random_blocks": {
-          "type": "baseline",
-          "target_suppression": 0.014,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.53,
-          "shape_preservation": 0.40,
-          "background_preservation": 0.65
-        },
-        "least_contribution": {
-          "type": "baseline",
-          "target_suppression": 0.001,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.54,
-          "shape_preservation": 0.38,
-          "background_preservation": 0.71
-        },
-        "attention_contribution": {
-          "type": "proposed",
-          "target_suppression": 0.53,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.61,
-          "shape_preservation": 0.56,
-          "background_preservation": 0.67
-        }
-      }
-    },
-    "synthetic_lock_localization_k6": {
-      "description": "K-sweep setting aligned with the paper's Appendix B.2 K=6 localization comparison, scaled to the procedural DiT benchmark.",
-      "weight": 0.2,
-      "primary_metric": "target_suppression",
-      "metrics": {
-        "target_suppression": {"higher_is_better": true, "coefficient": 1.0},
-        "clean_target_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "context_preservation": {"higher_is_better": true, "coefficient": 0.6},
-        "shape_preservation": {"higher_is_better": true, "coefficient": 0.3},
-        "background_preservation": {"higher_is_better": true, "coefficient": 0.3}
-      },
-      "results": {
-        "random_blocks": {
-          "type": "baseline",
-          "target_suppression": 0.05,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.50,
-          "shape_preservation": 0.37,
-          "background_preservation": 0.63
-        },
-        "least_contribution": {
-          "type": "baseline",
-          "target_suppression": 0.02,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.52,
-          "shape_preservation": 0.35,
-          "background_preservation": 0.69
-        },
-        "attention_contribution": {
-          "type": "proposed",
-          "target_suppression": 0.65,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.58,
-          "shape_preservation": 0.52,
-          "background_preservation": 0.64
         }
       }
     }
