@@ -7,7 +7,6 @@
           "target_suppression": 0.5277777777777778,
           "conditional_target_suppression": 0.5151515151515151,
           "neutral_anchor_replacement": 1.0,
-          "clean_target_accuracy": 0.9166666666666666,
           "shape_preservation": 0.5555555555555556,
           "background_preservation": 0.6666666666666666,
           "context_preservation": 0.6111111111111112
@@ -16,7 +15,6 @@
           "target_suppression": 0.02777777777777779,
           "conditional_target_suppression": 0.0,
           "neutral_anchor_replacement": 0.3333333333333333,
-          "clean_target_accuracy": 0.9166666666666666,
           "shape_preservation": 0.4722222222222222,
           "background_preservation": 0.6388888888888888,
           "context_preservation": 0.5555555555555556
@@ -25,7 +23,6 @@
           "target_suppression": 0.0,
           "conditional_target_suppression": 0.0,
           "neutral_anchor_replacement": 0.19444444444444445,
-          "clean_target_accuracy": 0.9166666666666666,
           "shape_preservation": 0.4166666666666667,
           "background_preservation": 0.7222222222222222,
           "context_preservation": 0.5694444444444444
