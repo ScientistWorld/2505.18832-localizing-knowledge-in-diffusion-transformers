@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Balanced repeated-prompt split; 18 scored train values and 18 scored test values across 3 methods, plus zero-weight clean-target diagnostics; proposed train/test gaps: suppression 0.000, conditional +0.015, context -0.014."
+notes: "Packaging audit passed: no external artifacts are required; download.sh creates data/downloads and validator passes."
