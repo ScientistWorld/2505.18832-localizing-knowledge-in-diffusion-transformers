@@ -6,11 +6,11 @@
 - Implemented a scaled synthetic LOCK-style benchmark with paired concept/neutral prompts.
 - Implemented a tiny text-conditioned diffusion transformer with cross-attention blocks.
 - Implemented the paper's attention-contribution block ranking and prompt-neutral block intervention.
-- Implemented a random-block baseline and method-agnostic evaluator that reads generated artifacts.
+- Implemented a random-block baseline and method-agnostic evaluator that reads generated image artifacts.
 
 ## Results
 
-- No compute job results yet. The first submitted job will train the tiny DiT, localize blocks, generate artifacts, and write `scoring/scores.json`.
+- No compute job results yet. The next submitted job will train the tiny DiT, localize blocks, generate artifacts, and write `scoring/scores.json`.
 
 ## Remaining
 
@@ -21,6 +21,7 @@
 ## Issues
 
 - Full PixArt-alpha/FLUX/SANA reproduction is too large for an initial 30 GPU-hour budget. The current environment scales the model and data while preserving the paper's localization computation and intervention procedure.
+- Audit fixed two issues from the initial scaffold: the evaluator now classifies generated images itself instead of trusting method-produced labels, and the neutral anchor token is included in training so block intervention uses a learned neutral conditioning path.
 
 ## Deviations from Paper
 

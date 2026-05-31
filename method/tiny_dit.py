@@ -114,12 +114,12 @@ def sample(model: TinyDiT, token_ids: torch.Tensor, *, neutral_token_ids=None, i
     x = torch.randn(token_ids.shape[0], 16, 48, generator=gen, device=token_ids.device)
     for step in reversed(range(steps)):
         t = torch.full((token_ids.shape[0],), step, device=token_ids.device, dtype=torch.long)
-        eps, _ = model(x, t, token_ids, intervention_blocks=intervention_blocks, neutral_token_ids=neutral_token_ids)
+        pred_x0, _ = model(x, t, token_ids, intervention_blocks=intervention_blocks, neutral_token_ids=neutral_token_ids)
         alpha = 1.0 - (t.float().view(-1, 1, 1) + 1) / (steps + 1)
-        x0 = (x - (1 - alpha).sqrt() * eps) / alpha.sqrt().clamp_min(1e-4)
+        eps = (x - alpha.sqrt() * pred_x0) / (1 - alpha).sqrt().clamp_min(1e-4)
         if step > 0:
             prev_alpha = 1.0 - step / (steps + 1)
-            x = prev_alpha.sqrt() * x0 + (1 - prev_alpha).sqrt() * eps
+            x = prev_alpha.sqrt() * pred_x0 + (1 - prev_alpha).sqrt() * eps
         else:
-            x = x0
+            x = pred_x0
     return x.clamp(0, 1)

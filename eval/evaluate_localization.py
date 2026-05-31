@@ -6,6 +6,15 @@ import argparse
 import json
 from pathlib import Path
 
+import torch
+
+from data.synthetic_lock import classify_image
+
+
+def image_from_record(row, key: str) -> torch.Tensor:
+    return torch.tensor(row[key], dtype=torch.float32)
+
+
 def evaluate_run(records):
     clean = {"concept": 0, "shape": 0, "background": 0}
     intervened = {"concept": 0, "shape": 0, "background": 0}
@@ -13,8 +22,8 @@ def evaluate_run(records):
     for row in records:
         target = row["target"]
         context = row["context"]
-        base_pred = row["base_prediction"]
-        edit_pred = row["intervened_prediction"]
+        base_pred = classify_image(image_from_record(row, "base_image"))
+        edit_pred = classify_image(image_from_record(row, "intervened_image"))
         clean["concept"] += int(base_pred["concept"] == target["concept"])
         clean["shape"] += int(base_pred["shape"] == context["shape"])
         clean["background"] += int(base_pred["background"] == context["background"])

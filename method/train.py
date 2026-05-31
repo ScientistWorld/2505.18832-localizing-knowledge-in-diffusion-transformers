@@ -18,14 +18,17 @@ class SyntheticLockDataset(Dataset):
         self.examples = make_examples(repeats=repeats, seed=seed)
 
     def __len__(self):
-        return len(self.examples)
+        return 2 * len(self.examples)
 
     def __getitem__(self, idx):
-        ex = self.examples[idx]
-        image = render_image(ex.target_token, ex.shape, ex.background, ex.seed)
+        ex = self.examples[idx % len(self.examples)]
+        use_neutral = idx >= len(self.examples)
+        image_concept = "object" if use_neutral else ex.target_token
+        tokens = ex.neutral_tokens if use_neutral else ex.tokens
+        image = render_image(image_concept, ex.shape, ex.background, ex.seed + int(use_neutral))
         return {
             "patches": patchify(image.unsqueeze(0)).squeeze(0),
-            "tokens": encode(ex.tokens),
+            "tokens": encode(tokens),
         }
 
 
@@ -59,8 +62,8 @@ def main():
             t = torch.randint(0, args.steps, (x0.shape[0],), device=device)
             noise = torch.randn_like(x0)
             noisy = q_sample(x0, t, noise, args.steps)
-            pred, _ = model(noisy, t, tokens)
-            loss = F.mse_loss(pred, noise)
+            pred_x0, _ = model(noisy, t, tokens)
+            loss = F.mse_loss(pred_x0, x0)
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)

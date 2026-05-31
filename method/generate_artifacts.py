@@ -8,7 +8,7 @@ from pathlib import Path
 
 import torch
 
-from data.synthetic_lock import classify_image, encode, make_examples, unpatchify
+from data.synthetic_lock import encode, make_examples, unpatchify
 from method.localize import load_model
 from method.tiny_dit import sample
 
@@ -39,8 +39,8 @@ def generate_records(model, block_file: Path, device, max_examples: int = 72):
                 "neutral_prompt": ex.neutral_prompt,
                 "target": {"concept": ex.target_token},
                 "context": {"shape": ex.shape, "background": ex.background},
-                "base_prediction": classify_image(base),
-                "intervened_prediction": classify_image(edited),
+                "base_image": base.detach().cpu().round(decimals=4).tolist(),
+                "intervened_image": edited.detach().cpu().round(decimals=4).tolist(),
             }
         )
     return records

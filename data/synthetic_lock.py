@@ -23,6 +23,7 @@ CONCEPTS = {
     "sapphire": torch.tensor([0.08, 0.24, 0.90]),
     "gold": torch.tensor([0.95, 0.70, 0.10]),
 }
+ANCHOR_COLOR = torch.tensor([0.55, 0.55, 0.55])
 SHAPES = ("circle", "square", "triangle")
 BACKGROUNDS = {
     "plain": torch.tensor([0.10, 0.10, 0.10]),
@@ -64,7 +65,8 @@ def render_image(concept: str, shape: str, background: str, seed: int) -> torch.
         mask = (yy >= cy - 5) & (yy <= cy + 5) & ((xx - cx).abs() <= dy / 1.5)
     else:
         raise ValueError(f"unknown shape {shape}")
-    color = CONCEPTS[concept].view(3, 1)
+    color_source = ANCHOR_COLOR if concept == NEUTRAL_CONCEPT else CONCEPTS[concept]
+    color = color_source.view(3, 1)
     img[:, mask] = color
     # Add a faint deterministic texture so denoising is not a one-pixel-statistic task.
     wave = torch.sin((xx.float() + seed % 7) * 0.9) * torch.cos((yy.float() + seed % 5) * 0.7)
