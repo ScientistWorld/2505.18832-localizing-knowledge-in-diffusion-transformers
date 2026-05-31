@@ -20,6 +20,14 @@
           "shape_preservation": 0.70,
           "background_preservation": 0.70
         },
+        "least_contribution": {
+          "type": "baseline",
+          "target_suppression": 0.10,
+          "clean_target_accuracy": 0.80,
+          "context_preservation": 0.70,
+          "shape_preservation": 0.70,
+          "background_preservation": 0.70
+        },
         "attention_contribution": {
           "type": "proposed",
           "target_suppression": 0.70,

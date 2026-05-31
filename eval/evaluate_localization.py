@@ -50,10 +50,7 @@ def main():
     scores = {
         "experiments": {
             "synthetic_lock_localization": {
-                "results": {
-                    "random_blocks": evaluate_run(artifacts["random_blocks"]),
-                    "attention_contribution": evaluate_run(artifacts["attention_contribution"]),
-                }
+                "results": {name: evaluate_run(records) for name, records in artifacts.items()}
             }
         }
     }

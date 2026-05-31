@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -15,5 +15,10 @@
 ### [2026-05-31 19:20] - none
 - Job `9a0c96b1-de0` completed training and localization artifacts but failed during sampling before evaluation.
 - Fixed the sampler bug and prepared a checkpoint-reuse run.
+
+### [2026-05-31 19:45] - method_runs
+- Job `f5301a9a-0ad` completed end-to-end: checkpoint reuse, attention-contribution localization, block intervention artifact generation, independent evaluation, and `validate.py --compare`.
+- Reproduced clean generation accuracy was 0.931, confirming the scaled DiT learned the target concepts, but target suppression was only 0.056 for attention-contribution intervention, so this does not yet support `core_claim`.
+- Added a stronger K=5 intervention run and a least-contribution block control for the next job.
 
 ## Stop Justification

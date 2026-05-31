@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Resume after job 9a0c96b1-de0: reuse trained checkpoint, rerun localization/artifact generation with fixed sampler, evaluate, and validate scores."
+milestone: method_runs
+notes: "Reuse trained checkpoint, rerun attention-contribution localization with K=5 plus random and least-contribution controls, generate artifacts, evaluate, and validate scores."

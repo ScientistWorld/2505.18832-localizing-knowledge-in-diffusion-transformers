@@ -51,14 +51,25 @@ def main():
     parser.add_argument("--checkpoint", default="checkpoints/tiny_dit.pt")
     parser.add_argument("--localized-blocks", default="checkpoints/localization.json")
     parser.add_argument("--random-blocks", default="checkpoints/random_blocks.json")
+    parser.add_argument("--least-blocks", default="checkpoints/least_blocks.json")
     parser.add_argument("--output", default="checkpoints/eval_artifacts.json")
+    parser.add_argument("--max-examples", type=int, default=72)
     args = parser.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = load_model(Path(args.checkpoint), device)
     payload = {
-        "attention_contribution": generate_records(model, Path(args.localized_blocks), device),
-        "random_blocks": generate_records(model, Path(args.random_blocks), device),
+        "attention_contribution": generate_records(
+            model, Path(args.localized_blocks), device, max_examples=args.max_examples
+        ),
+        "random_blocks": generate_records(
+            model, Path(args.random_blocks), device, max_examples=args.max_examples
+        ),
     }
+    least_path = Path(args.least_blocks)
+    if least_path.exists():
+        payload["least_contribution"] = generate_records(
+            model, least_path, device, max_examples=args.max_examples
+        )
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(payload, indent=2))
     print(f"wrote {args.output}")

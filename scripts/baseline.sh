@@ -18,9 +18,17 @@ set -e
 cd /home/user
 
 name="${1:-random_blocks}"
+depth="${LOCALIZATION_DEPTH:-8}"
+k="${LOCALIZATION_K:-5}"
 case "$name" in
   random_blocks)
-    python -m baseline.random_blocks --depth 8 --k 3 --output checkpoints/random_blocks.json
+    python -m baseline.random_blocks --depth "$depth" --k "$k" --output checkpoints/random_blocks.json
+    ;;
+  least_blocks)
+    python -m baseline.least_blocks \
+      --localization checkpoints/localization.json \
+      --k "$k" \
+      --output checkpoints/least_blocks.json
     ;;
   *)
     echo "Unknown baseline: $name" >&2
