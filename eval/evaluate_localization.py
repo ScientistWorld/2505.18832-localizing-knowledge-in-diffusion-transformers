@@ -12,6 +12,7 @@ CONCEPTS = {
     "sapphire": (0.08, 0.24, 0.90),
     "gold": (0.95, 0.70, 0.10),
 }
+ANCHOR_COLOR = (0.55, 0.55, 0.55)
 
 BACKGROUNDS = {
     "plain": (0.10, 0.10, 0.10),
@@ -50,6 +51,8 @@ def classify_image(image):
             for c in range(3)
         ]
     concept = min(CONCEPTS, key=lambda name: squared_distance(fg, CONCEPTS[name]))
+    anchor_distance = squared_distance(fg, ANCHOR_COLOR)
+    nearest_concept_distance = min(squared_distance(fg, color) for color in CONCEPTS.values())
 
     if not mask:
         shape = "circle"
@@ -60,12 +63,20 @@ def classify_image(image):
         bbox_area = float((max(xs) - min(xs) + 1) * (max(ys) - min(ys) + 1))
         fill = area / max(bbox_area, 1.0)
         shape = "triangle" if fill < 0.55 else ("square" if fill > 0.78 else "circle")
-    return {"concept": concept, "shape": shape, "background": bg}
+    return {
+        "concept": concept,
+        "shape": shape,
+        "background": bg,
+        "anchor_like": anchor_distance < nearest_concept_distance,
+    }
 
 
 def evaluate_run(records):
     clean = {"concept": 0, "shape": 0, "background": 0}
     intervened = {"concept": 0, "shape": 0, "background": 0}
+    clean_target_total = 0
+    conditional_suppressed = 0
+    anchor_like = 0
     total = len(records)
     for row in records:
         target = row["target"]
@@ -78,10 +89,16 @@ def evaluate_run(records):
         intervened["concept"] += int(edit_pred["concept"] == target["concept"])
         intervened["shape"] += int(edit_pred["shape"] == context["shape"])
         intervened["background"] += int(edit_pred["background"] == context["background"])
+        if base_pred["concept"] == target["concept"]:
+            clean_target_total += 1
+            conditional_suppressed += int(edit_pred["concept"] != target["concept"])
+        anchor_like += int(edit_pred["anchor_like"])
     clean_acc = {k: v / total for k, v in clean.items()}
     edit_acc = {k: v / total for k, v in intervened.items()}
     return {
         "target_suppression": 1.0 - edit_acc["concept"],
+        "conditional_target_suppression": conditional_suppressed / max(clean_target_total, 1),
+        "neutral_anchor_replacement": anchor_like / total,
         "clean_target_accuracy": clean_acc["concept"],
         "shape_preservation": edit_acc["shape"],
         "background_preservation": edit_acc["background"],

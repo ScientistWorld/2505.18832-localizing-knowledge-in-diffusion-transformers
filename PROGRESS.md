@@ -19,6 +19,7 @@
 - Continuation audit on 2026-05-31 verified the method implementation and fixed standalone evaluation. Recomputed scores are: attention-contribution target suppression 0.528, clean target accuracy 0.931, context preservation 0.618; random blocks target suppression 0.014, context preservation 0.528; least-contribution target suppression 0.000, context preservation 0.542.
 - Continuation audit restored `core_claim`: the implementation contains the paper's attention-contribution computation and neutral prompt intervention, and `eval/` remains method-independent.
 - Job `f16ee0bb-a27` attempted a K-sweep extension but was orphaned by the scheduler after checkpoint reuse and before writing new artifacts. The final claimed result therefore remains the completed K=5-style `synthetic_lock_localization` experiment already recorded in `scoring/scores.json`.
+- Packaging refinement on 2026-05-31 added the two declared diagnostic metrics that were previously absent from `scores.json`: conditional target suppression and neutral-anchor replacement. Recomputed scores show attention-contribution blocks at 0.507 conditional suppression and 1.000 anchor replacement, versus 0.000/0.319 for random blocks and 0.000/0.181 for least-contribution blocks.
 
 ## Remaining
 
@@ -35,6 +36,7 @@
 - Final validation with `python validate.py --compare` passed. The workspace is packaged at `core_claim`.
 - Continuation audit found `scripts/evaluate.sh` failed outside the container because `eval/evaluate_localization.py` imported torch. The evaluator now uses only JSON artifacts and standard Python, preserving eval/method separation and making standalone scoring work.
 - The unfinished K-sweep extension is now opt-in via `LOCALIZATION_SWEEP_K`; default reproduction scripts run the completed single experiment so future users get the scored environment without triggering the failed long sweep path.
+- After adding the missing diagnostic metrics, `python validate.py --compare` passes locally. A CPU smoke job is being submitted to re-run packaged evaluation and validation in the scheduler environment.
 
 ## Deviations from Paper
 
