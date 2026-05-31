@@ -5,7 +5,7 @@
 - Paper analysis completed for the localization method and the PixArt-alpha application settings.
 - Implemented a scaled synthetic LOCK-style benchmark with paired concept/neutral prompts.
 - Implemented a tiny text-conditioned diffusion transformer with cross-attention blocks.
-- Implemented the paper's attention-contribution block ranking and prompt-neutral block intervention.
+- Implemented the paper's attention-contribution block ranking on generation trajectories and prompt-neutral block intervention.
 - Implemented a random-block baseline and method-agnostic evaluator that reads generated image artifacts.
 
 ## Results
@@ -37,6 +37,7 @@
 - Continuation audit found `scripts/evaluate.sh` failed outside the container because `eval/evaluate_localization.py` imported torch. The evaluator now uses only JSON artifacts and standard Python, preserving eval/method separation and making standalone scoring work.
 - The unfinished K-sweep extension is now opt-in via `LOCALIZATION_SWEEP_K`; default reproduction scripts run the completed single experiment so future users get the scored environment without triggering the failed long sweep path.
 - After adding the missing diagnostic metrics, `python validate.py --compare` passes locally. A CPU smoke job is being submitted to re-run packaged evaluation and validation in the scheduler environment.
+- A later audit found that `method.localize` ranked blocks from noised rendered targets instead of model-generated trajectories. This has been fixed to capture contribution during sampling. The prior `core_claim` scores are now treated as stale until the regeneration job completes.
 
 ## Deviations from Paper
 

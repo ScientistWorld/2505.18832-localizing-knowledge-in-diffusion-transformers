@@ -7,8 +7,8 @@ from pathlib import Path
 
 import torch
 
-from data.synthetic_lock import VOCAB, encode, make_examples, patchify, render_image
-from method.tiny_dit import TinyDiT, q_sample
+from data.synthetic_lock import VOCAB, encode, make_examples
+from method.tiny_dit import TinyDiT
 
 
 def load_model(checkpoint: Path, device: torch.device) -> TinyDiT:
@@ -24,19 +24,34 @@ def load_model(checkpoint: Path, device: torch.device) -> TinyDiT:
 def rank_blocks(model: TinyDiT, examples, device: torch.device, num_steps: int = 30, max_examples: int = 96):
     scores = torch.zeros(model.depth, device=device)
     counts = torch.zeros(model.depth, device=device)
-    for ex in examples[:max_examples]:
-        image = render_image(ex.target_token, ex.shape, ex.background, ex.seed).unsqueeze(0).to(device)
-        x0 = patchify(image)
+    capture_steps = {num_steps // 4, num_steps // 2, 3 * num_steps // 4}
+    for ex_idx, ex in enumerate(examples[:max_examples]):
         token_ids = encode(ex.tokens).unsqueeze(0).to(device)
-        for t_value in (num_steps // 4, num_steps // 2, 3 * num_steps // 4):
-            t = torch.tensor([t_value], device=device, dtype=torch.long)
-            noise = torch.randn_like(x0)
-            noisy = q_sample(x0, t, noise, num_steps)
-            _, contributions = model(noisy, t, token_ids, capture=True)
-            for block_idx, contribution in enumerate(contributions):
-                # contribution shape: [B, image_tokens, text_tokens]
-                scores[block_idx] += contribution[:, :, ex.target_index].mean()
-                counts[block_idx] += 1
+        gen = torch.Generator(device=device).manual_seed(20_000 + ex_idx)
+        x = torch.randn(1, 16, 48, generator=gen, device=device)
+        for step in reversed(range(num_steps)):
+            t = torch.full((1,), step, device=device, dtype=torch.long)
+            pred_x0, contributions = model(x, t, token_ids, capture=step in capture_steps)
+            if contributions:
+                # Paper signal: target-token contribution averaged over image tokens,
+                # then averaged over prompts/seeds to rank blocks.
+                target_indices = (
+                    [ex.target_index]
+                    if isinstance(ex.target_index, int)
+                    else list(ex.target_index)
+                )
+                target_contribution = torch.stack(
+                    [contribution[:, :, target_indices].mean() for contribution in contributions]
+                )
+                scores += target_contribution
+                counts += 1
+            alpha = 1.0 - (t.float().view(-1, 1, 1) + 1) / (num_steps + 1)
+            eps = (x - alpha.sqrt() * pred_x0) / (1 - alpha).sqrt().clamp_min(1e-4)
+            if step > 0:
+                prev_alpha = torch.full_like(alpha, 1.0 - step / (num_steps + 1))
+                x = prev_alpha.sqrt() * pred_x0 + (1 - prev_alpha).sqrt() * eps
+            else:
+                x = pred_x0
     scores = scores / counts.clamp_min(1)
     ranking = torch.argsort(scores, descending=True).tolist()
     return scores.detach().cpu().tolist(), ranking

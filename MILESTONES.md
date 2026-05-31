@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -16,5 +16,9 @@
 - Final verification passed: evaluation is method-independent, scoring covers target suppression and preservation constraints, and the train/test split artifacts validate.
 - Documentation was tightened for method-agnostic from-scratch use, and generated scheduler logs were removed from the tracked repository.
 
+### [2026-05-31 22:00] - method_runs
+- Audit found the localization probe was using noised rendered targets instead of measuring attention contribution on generated trajectories.
+- Updated localization to collect the paper's attention-contribution signal during sampling and submitted a regeneration job; `core_claim` will be restored only if the new job supports it.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopped. Regenerating artifacts after the localization-procedure fix.

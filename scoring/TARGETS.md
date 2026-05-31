@@ -10,7 +10,16 @@ bash scripts/evaluate.sh checkpoints/eval_artifacts.json
 
 - **Experiment**: `synthetic_lock_localization`
 - **What it tests**: whether an intervention removes the requested target concept from generated outputs.
-- **Metric**: `target_suppression`
+- **Metrics**: `target_suppression` and `conditional_target_suppression`
+- **Direction**: higher is better.
+
+`conditional_target_suppression` is the stricter variant: it only counts cases where the clean generation contained the target concept, so methods cannot benefit from a weak base generator.
+
+## Primary: Neutral Anchor Replacement
+
+- **Experiment**: `synthetic_lock_localization`
+- **What it tests**: whether target removal specifically moves the foreground toward the neutral anchor concept rather than an arbitrary wrong concept.
+- **Metric**: `neutral_anchor_replacement`
 - **Direction**: higher is better.
 
 ## Constraint: Non-Target Preservation
@@ -26,6 +35,8 @@ bash scripts/evaluate.sh checkpoints/eval_artifacts.json
 - **What it tests**: whether the base generator actually produces the target concept before any intervention, so suppression is meaningful.
 - **Metric**: `clean_target_accuracy`
 - **Direction**: higher is better.
+
+This is a gating constraint as well as a scored metric: a future method should not improve suppression by degrading or bypassing clean generation.
 
 ## Ablation: Ranking Specificity
 

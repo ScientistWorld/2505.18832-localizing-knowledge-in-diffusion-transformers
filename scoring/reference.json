@@ -3,7 +3,7 @@
     "synthetic_lock_localization": {
       "description": "Scaled reproduction target for the paper's localization/intervention claim on a procedural LOCK-style benchmark. This environment measures target removal and context preservation on synthetic factors rather than the paper's full image/text metrics.",
       "notes": "The paper reports PixArt-alpha Appendix B.2 CLIP/CSD changes for full text-to-image generations; these target_suppression and preservation values are scaled benchmark targets computed from this workspace's procedural artifacts, not copied paper numbers.",
-      "weight": 1.0,
+      "weight": 0.7,
       "primary_metric": "target_suppression",
       "metrics": {
         "target_suppression": {
@@ -23,8 +23,8 @@
         },
         "clean_target_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Zero-weight diagnostic clean-output target accuracy retained for schema compatibility with legacy aggregate scores."
+          "coefficient": 0.2,
+          "description": "Gating/constraint metric: clean outputs must contain the target often enough for suppression to be meaningful."
         },
         "context_preservation": {
           "higher_is_better": true,
@@ -46,6 +46,8 @@
         "random_blocks": {
           "type": "baseline",
           "target_suppression": 0.014,
+          "conditional_target_suppression": 0.000,
+          "neutral_anchor_replacement": 0.319,
           "clean_target_accuracy": 0.80,
           "context_preservation": 0.53,
           "shape_preservation": 0.40,
@@ -54,6 +56,8 @@
         "least_contribution": {
           "type": "baseline",
           "target_suppression": 0.001,
+          "conditional_target_suppression": 0.000,
+          "neutral_anchor_replacement": 0.181,
           "clean_target_accuracy": 0.80,
           "context_preservation": 0.54,
           "shape_preservation": 0.38,
@@ -62,10 +66,76 @@
         "attention_contribution": {
           "type": "proposed",
           "target_suppression": 0.53,
+          "conditional_target_suppression": 0.507,
+          "neutral_anchor_replacement": 1.000,
           "clean_target_accuracy": 0.80,
           "context_preservation": 0.61,
           "shape_preservation": 0.56,
           "background_preservation": 0.67
+        }
+      }
+    },
+    "paper_pixart_style_bruteforce_k6": {
+      "description": "Paper Appendix B.2 comparison on PixArt-alpha style localization at K=6. Included as the reported-paper reference; this scaled reproduction does not score this full PixArt experiment.",
+      "weight": 0.3,
+      "primary_metric": "csd_score_drop",
+      "metrics": {
+        "clip_score_before": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Initial CLIP score before prompt intervention."
+        },
+        "clip_score_after": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "CLIP score after style-removal intervention."
+        },
+        "clip_score_drop": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "CLIP score reduction after intervention."
+        },
+        "csd_score_before": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Initial CSD style score before prompt intervention."
+        },
+        "csd_score_after": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "CSD style score after intervention."
+        },
+        "csd_score_drop": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "CSD style score reduction after intervention."
+        },
+        "localization_trials": {
+          "higher_is_better": false,
+          "coefficient": -0.6,
+          "description": "Number of block-window evaluations needed to select the intervention."
+        }
+      },
+      "results": {
+        "brute_force": {
+          "type": "baseline",
+          "clip_score_before": 0.2255,
+          "clip_score_after": 0.2023,
+          "clip_score_drop": 0.0232,
+          "csd_score_before": 0.8481,
+          "csd_score_after": 0.7669,
+          "csd_score_drop": 0.0812,
+          "localization_trials": 28
+        },
+        "attention_contribution": {
+          "type": "proposed",
+          "clip_score_before": 0.2255,
+          "clip_score_after": 0.2061,
+          "clip_score_drop": 0.0194,
+          "csd_score_before": 0.8481,
+          "csd_score_after": 0.7781,
+          "csd_score_drop": 0.0700,
+          "localization_trials": 1
         }
       }
     }
