@@ -1,0 +1,22 @@
+{
+  "experiments": {
+    "synthetic_lock_localization": {
+      "results": {
+        "random_blocks": {
+          "target_suppression": 0.01388888888888884,
+          "clean_target_accuracy": 0.9305555555555556,
+          "shape_preservation": 0.5,
+          "background_preservation": 0.6944444444444444,
+          "context_preservation": 0.5972222222222222
+        },
+        "attention_contribution": {
+          "target_suppression": 0.05555555555555558,
+          "clean_target_accuracy": 0.9305555555555556,
+          "shape_preservation": 0.4722222222222222,
+          "background_preservation": 0.6666666666666666,
+          "context_preservation": 0.5694444444444444
+        }
+      }
+    }
+  }
+}
