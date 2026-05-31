@@ -27,3 +27,4 @@
 - Clean target accuracy stayed 0.931 and context preservation remained comparable or better than controls, supporting the paper's core claim on the scaled benchmark.
 
 ## Stop Justification
+- Completed at milestone `core_claim`.
