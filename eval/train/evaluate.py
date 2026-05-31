@@ -126,6 +126,7 @@ def select_train_records(records):
 
 def evaluate_run(records):
     records = select_train_records(records)
+    clean = {"concept": 0}
     intervened = {"concept": 0, "shape": 0, "background": 0}
     neutralized = 0
     removable = 0
@@ -137,6 +138,7 @@ def evaluate_run(records):
         base_pred = classify_image(row["base_image"])
         edit_pred = classify_image(row["intervened_image"])
         edit_label = foreground_label(row["intervened_image"])
+        clean["concept"] += int(base_pred["concept"] == target["concept"])
         intervened["concept"] += int(edit_pred["concept"] == target["concept"])
         intervened["shape"] += int(edit_pred["shape"] == context["shape"])
         intervened["background"] += int(edit_pred["background"] == context["background"])
@@ -144,11 +146,13 @@ def evaluate_run(records):
         if base_pred["concept"] == target["concept"]:
             removable += 1
             removed_given_clean += int(edit_pred["concept"] != target["concept"])
+    clean_acc = {k: v / total for k, v in clean.items()}
     edit_acc = {k: v / total for k, v in intervened.items()}
     return {
         "target_suppression": 1.0 - edit_acc["concept"],
         "conditional_target_suppression": removed_given_clean / removable if removable else 0.0,
         "neutral_anchor_replacement": neutralized / total,
+        "clean_target_accuracy": clean_acc["concept"],
         "shape_preservation": edit_acc["shape"],
         "background_preservation": edit_acc["background"],
         "context_preservation": 0.5 * (edit_acc["shape"] + edit_acc["background"]),

@@ -20,6 +20,11 @@
           "coefficient": 0.5,
           "description": "Fraction of edited outputs whose foreground is closest to the neutral object anchor rather than another concept color."
         },
+        "clean_target_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Zero-weight diagnostic clean-output target accuracy retained for schema compatibility with legacy aggregate scores."
+        },
         "context_preservation": {
           "higher_is_better": true,
           "coefficient": 0.5,
