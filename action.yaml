@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "First smoke reproduction job: train the scaled tiny DiT, run attention-contribution localization, generate intervention artifacts, and write scoring/scores.json."
+notes: "Continuation smoke job after audit fixes: train tiny DiT with learned neutral anchor, localize via attention contribution, generate image artifacts, evaluate, and validate scores."
