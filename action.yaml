@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Improvements: added conditional suppression and neutral-anchor replacement metrics to both slices, added slice markers, completed metric descriptions/weights, and documented design handoff. Notes: runner should check neutral-anchor strictness and small-split variance on actual artifacts."
+notes: "Run evaluate_train.sh and evaluate_test.sh against frozen eval_artifacts.json to populate split scores."
