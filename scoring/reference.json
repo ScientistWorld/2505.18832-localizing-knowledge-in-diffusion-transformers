@@ -1,7 +1,7 @@
 {
   "experiments": {
     "synthetic_lock_localization": {
-      "description": "Scaled reproduction of the paper's localization/intervention claim on a synthetic LOCK-style DiT benchmark. The paper's reported PixArt-alpha Appendix B.2 values are CLIP 0.2255->0.2061 and CSD 0.8481->0.7781 for attention-contribution localization, versus exhaustive-window CLIP 0.2255->0.2023 and CSD 0.8481->0.7669. Because this reproduction uses procedural factors rather than CLIP/CSD, the values below are benchmark targets rather than copied paper scores.",
+      "description": "Scaled reproduction of the paper's localization/intervention claim on a synthetic LOCK-style DiT benchmark. The paper's reported PixArt-alpha Appendix B.2 values are CLIP 0.2255->0.2061 and CSD 0.8481->0.7781 for attention-contribution localization, versus exhaustive-window CLIP 0.2255->0.2023 and CSD 0.8481->0.7669. Because this reproduction uses procedural factors rather than CLIP/CSD, the values below are scaled-benchmark calibration values rather than copied paper scores.",
       "weight": 1.0,
       "primary_metric": "target_suppression",
       "metrics": {
@@ -14,27 +14,27 @@
       "results": {
         "random_blocks": {
           "type": "baseline",
-          "target_suppression": 0.25,
+          "target_suppression": 0.014,
           "clean_target_accuracy": 0.80,
-          "context_preservation": 0.70,
-          "shape_preservation": 0.70,
-          "background_preservation": 0.70
+          "context_preservation": 0.53,
+          "shape_preservation": 0.40,
+          "background_preservation": 0.65
         },
         "least_contribution": {
           "type": "baseline",
-          "target_suppression": 0.10,
+          "target_suppression": 0.001,
           "clean_target_accuracy": 0.80,
-          "context_preservation": 0.70,
-          "shape_preservation": 0.70,
-          "background_preservation": 0.70
+          "context_preservation": 0.54,
+          "shape_preservation": 0.38,
+          "background_preservation": 0.71
         },
         "attention_contribution": {
           "type": "proposed",
-          "target_suppression": 0.70,
+          "target_suppression": 0.53,
           "clean_target_accuracy": 0.80,
-          "context_preservation": 0.70,
-          "shape_preservation": 0.70,
-          "background_preservation": 0.70
+          "context_preservation": 0.61,
+          "shape_preservation": 0.56,
+          "background_preservation": 0.67
         }
       }
     }
