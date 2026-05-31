@@ -2,26 +2,24 @@
 
 ## Initial Assessment
 
-The workspace entered final verification at `core_claim`. The claimed milestone is justified: the implementation runs a scaled text-to-image transformer benchmark, computes target-token-to-image-token contribution scores, intervenes on selected internal blocks with neutral conditioning, and evaluates generated artifacts without importing from the method code. The latest CPU smoke job completed successfully.
+The workspace was handed to final verification as `core_claim`, but the tracked milestone/action files had already been lowered to `method_runs` after a later audit found a localization-procedure bug. The current implementation now measures attention contribution on generated sampling trajectories, but the existing `scoring/scores.json` was written before that fix, so the scored core-claim artifacts are stale relative to the code.
 
 ## Issues Found
 
-- Minor: method-specific wording appeared in method-agnostic or method-safe documentation.
-- Minor: generated scheduler logs under `jobs/` and stale `trajectory/` records were tracked even though `.gitignore` treats them as generated artifacts.
-- Cosmetic: `README.md` and `manifest.json` are system-managed device nodes in this working tree; they are unchanged in the committed repository content and were marked skip-worktree locally so Git status remains usable.
+- Critical: `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` predate the latest `method/localize.py` fix, so `core_claim` cannot be re-certified until the prepared regeneration job writes fresh artifacts and validates them.
+- Minor: stale generated `trajectory/` JSONL records were still tracked even though `.gitignore` treats `trajectory/` as generated output.
 
 ## Fixes Applied
 
-- Reworded `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, and `scoring/CONSTRAINTS.md` to keep from-scratch-facing documentation focused on the problem, metrics, constraints, and allowed direction.
-- Added a `notes` field to `scoring/reference.json` explaining that this gym uses scaled procedural benchmark targets rather than copied full-model paper numbers.
-- Removed tracked generated `jobs/` and `trajectory/` artifacts from the repository index.
-- Re-ran `bash scripts/evaluate.sh checkpoints/eval_artifacts.json` and `python validate.py --compare`; both passed.
+- Kept `MILESTONES.md` and `action.yaml` at `method_runs` pending fresh post-fix results.
+- Removed tracked generated `trajectory/` artifacts from the repository index.
+- Confirmed `python validate.py --compare` passes structurally, but treated the numeric scores as stale because their timestamps precede the method fix.
 
 ## Final Judgment
 
-The workspace is ready to serve as a research gym. Improve-mode agents can use the existing method and scores as a baseline, and from-scratch agents can use the problem, data, evaluation, constraints, and direction files without receiving the paper's implementation details. The main limitation is that the reproduction is a scaled synthetic benchmark rather than the full PixArt-alpha/FLUX/SANA evaluation.
+The workspace is not ready for final sign-off yet. The code, evaluator, documentation, and job script are in place, but the final scored artifacts must be regenerated after the localization fix before `core_claim` can be restored.
 
-- Milestone: core_claim
-- Ready for gym use: yes
+- Milestone: method_runs
+- Ready for gym use: partial
 - Confidence: medium
-- Key limitation: scaled synthetic data and small generator, not the original full text-to-image models.
+- Key limitation: scores are stale until the submitted regeneration job completes.
