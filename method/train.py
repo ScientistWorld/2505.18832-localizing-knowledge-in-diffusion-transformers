@@ -68,7 +68,7 @@ def main():
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
-            total += float(loss) * x0.shape[0]
+            total += float(loss.detach()) * x0.shape[0]
             n += x0.shape[0]
         if epoch % 20 == 0 or epoch == args.epochs - 1:
             print(f"epoch={epoch:04d} loss={total / max(n, 1):.6f}", flush=True)

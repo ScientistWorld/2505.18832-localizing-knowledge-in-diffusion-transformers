@@ -11,6 +11,7 @@
 ## Results
 
 - No compute job results yet. The next submitted job will train the tiny DiT, localize blocks, generate artifacts, and write `scoring/scores.json`.
+- Job `9a0c96b1-de0` trained for 160 epochs successfully and wrote `checkpoints/tiny_dit.pt`, `checkpoints/localization.json`, and `checkpoints/random_blocks.json`, but failed before evaluation due to a sampling bug.
 
 ## Remaining
 
@@ -22,6 +23,7 @@
 
 - Full PixArt-alpha/FLUX/SANA reproduction is too large for an initial 30 GPU-hour budget. The current environment scales the model and data while preserving the paper's localization computation and intervention procedure.
 - Audit fixed two issues from the initial scaffold: the evaluator now classifies generated images itself instead of trusting method-produced labels, and the neutral anchor token is included in training so block intervention uses a learned neutral conditioning path.
+- Fixed the `prev_alpha.sqrt()` crash in sampling from job `9a0c96b1-de0`; the next job reuses the completed checkpoint and resumes at localization/artifact generation.
 
 ## Deviations from Paper
 

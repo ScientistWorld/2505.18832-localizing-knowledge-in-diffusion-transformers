@@ -118,7 +118,7 @@ def sample(model: TinyDiT, token_ids: torch.Tensor, *, neutral_token_ids=None, i
         alpha = 1.0 - (t.float().view(-1, 1, 1) + 1) / (steps + 1)
         eps = (x - alpha.sqrt() * pred_x0) / (1 - alpha).sqrt().clamp_min(1e-4)
         if step > 0:
-            prev_alpha = 1.0 - step / (steps + 1)
+            prev_alpha = torch.full_like(alpha, 1.0 - step / (steps + 1))
             x = prev_alpha.sqrt() * pred_x0 + (1 - prev_alpha).sqrt() * eps
         else:
             x = pred_x0
