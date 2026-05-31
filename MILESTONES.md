@@ -13,4 +13,4 @@
 - Clean target accuracy remained high and non-target shape/background preservation stayed competitive, supporting the core localization/intervention claim on the scaled benchmark.
 
 ## Stop Justification
-- Finalizing at `core_claim`. The completed scored experiment demonstrates the paper's core causal localization claim in a scaled synthetic DiT setting: top attention-contribution blocks suppress the target concept far more than random or least-contribution block controls while preserving non-target factors. A follow-up K-sweep job intended to extend this to `core_claim_plus` was orphaned by the scheduler before artifact generation completed, so no additional setting is claimed.
+- Completed at milestone `core_claim`.
