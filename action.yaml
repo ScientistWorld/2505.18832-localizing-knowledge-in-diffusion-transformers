@@ -1,5 +1,5 @@
-action: done
-gpus: 0
-test: false
-milestone: core_claim
-notes: "Final verification passed at core_claim; workspace is ready for gym use with scaled synthetic benchmark limitations documented."
+action: submit
+gpus: 1
+test: true
+milestone: method_runs
+notes: "Regenerate localization and evaluation artifacts after fixing the probe to measure attention contribution during generated sampling trajectories instead of noised rendered targets."
