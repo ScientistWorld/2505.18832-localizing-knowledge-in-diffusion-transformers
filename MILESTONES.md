@@ -1,8 +1,16 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
+### [2026-05-31 00:00] - method_runs
+- Implemented a scaled text-conditioned diffusion transformer and the paper's attention-contribution localization computation.
+- Ran end-to-end training, localization, intervention artifact generation, and evaluation.
+
+### [2026-05-31 00:00] - core_claim
+- K=5 attention-contribution blocks suppressed the target concept substantially more than random blocks and least-contribution blocks.
+- Clean target accuracy remained high and non-target shape/background preservation stayed competitive, supporting the core localization/intervention claim on the scaled benchmark.
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Not stopped. The next submitted job runs a K sweep to test the claim across additional intervention sizes.

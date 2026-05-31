@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
-test: false
-milestone: method_runs
-notes: ""
+test: true
+milestone: core_claim
+notes: "Run a K sweep (K=3,5,6) using the paper's attention-contribution localization and neutral-prompt intervention to test core_claim_plus."

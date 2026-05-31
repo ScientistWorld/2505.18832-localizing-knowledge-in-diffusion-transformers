@@ -17,10 +17,12 @@
 - Job `78cde192-bc2` reran the same trained DiT with K=5 localized blocks and a least-contribution control. Attention-contribution blocks achieved target suppression 0.528, versus 0.014 for random blocks and 0.000 for least-contribution blocks.
 - The clean generator remained accurate at 0.931 target accuracy. Context preservation was 0.611 for attention-contribution blocks, compared with 0.528 for random blocks and 0.542 for least-contribution blocks. This supports `core_claim` on the scaled benchmark.
 - Continuation audit on 2026-05-31 verified the method implementation and fixed standalone evaluation. Recomputed scores are: attention-contribution target suppression 0.528, clean target accuracy 0.931, context preservation 0.618; random blocks target suppression 0.014, context preservation 0.528; least-contribution target suppression 0.000, context preservation 0.542.
+- Current turn extended artifact generation and evaluation to support a K sweep over K=3, K=5, and K=6. This keeps the same attention-contribution ranking and neutral-prompt intervention procedure while testing whether the localization effect strengthens as more top-ranked blocks are intervened.
 
 ## Remaining
 
-- Higher milestones would require additional axes such as a K sweep, a second random seed, or a larger model/data setting.
+- The next submitted job will run the K sweep. If K=5 and K=6 both show strong target suppression relative to random and least-contribution controls, update the milestone to `core_claim_plus`.
+- Further higher milestones would require another seed, a larger model/data setting, or downstream localized fine-tuning/unlearning.
 - Full PixArt-alpha/FLUX reproduction remains outside the initial budget; the packaged environment is intended as a reusable scaled gym.
 
 ## Issues

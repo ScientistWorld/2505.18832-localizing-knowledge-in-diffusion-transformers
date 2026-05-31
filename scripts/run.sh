@@ -14,6 +14,7 @@ set -e
 cd /home/user
 export LOCALIZATION_DEPTH="${LOCALIZATION_DEPTH:-8}"
 export LOCALIZATION_K="${LOCALIZATION_K:-5}"
+export LOCALIZATION_SWEEP_K="${LOCALIZATION_SWEEP_K:-3,5,6}"
 export MAX_EVAL_EXAMPLES="${MAX_EVAL_EXAMPLES:-72}"
 
 if [ -f checkpoints/tiny_dit.pt ]; then
@@ -27,7 +28,8 @@ if [ -f checkpoints/tiny_dit.pt ]; then
     --random-blocks checkpoints/random_blocks.json \
     --least-blocks checkpoints/least_blocks.json \
     --output checkpoints/eval_artifacts.json \
-    --max-examples "$MAX_EVAL_EXAMPLES"
+    --max-examples "$MAX_EVAL_EXAMPLES" \
+    --sweep-k "$LOCALIZATION_SWEEP_K"
   bash scripts/evaluate.sh checkpoints/eval_artifacts.json
 else
   bash scripts/method.sh --epochs 160 --batch-size 64 --depth 8 --dim 96 --heads 4

@@ -89,17 +89,28 @@ def evaluate_run(records):
     }
 
 
+def normalize_artifacts(artifacts):
+    """Accept legacy {method: records} or {experiment: {method: records}} artifacts."""
+    if not artifacts:
+        return {"synthetic_lock_localization": {}}
+    first_value = next(iter(artifacts.values()))
+    if isinstance(first_value, list):
+        return {"synthetic_lock_localization": artifacts}
+    return artifacts
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifacts", default="checkpoints/eval_artifacts.json")
     parser.add_argument("--scores", default="scoring/scores.json")
     args = parser.parse_args()
-    artifacts = json.loads(Path(args.artifacts).read_text())
+    artifacts = normalize_artifacts(json.loads(Path(args.artifacts).read_text()))
     scores = {
         "experiments": {
-            "synthetic_lock_localization": {
-                "results": {name: evaluate_run(records) for name, records in artifacts.items()}
+            exp_name: {
+                "results": {name: evaluate_run(records) for name, records in methods.items()}
             }
+            for exp_name, methods in artifacts.items()
         }
     }
     Path(args.scores).parent.mkdir(parents=True, exist_ok=True)
