@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -20,5 +20,10 @@
 - Audit found the localization probe was using noised rendered targets instead of measuring attention contribution on generated trajectories.
 - Updated localization to collect the paper's attention-contribution signal during sampling and submitted a regeneration job; `core_claim` will be restored only if the new job supports it.
 
+### [2026-05-31 20:56] - core_claim
+- Job `8911ca1f-ff9` regenerated localization and evaluation artifacts after the trajectory-based attention-contribution fix.
+- The method again achieved target suppression 0.528 versus 0.014 for random blocks and 0.000 for least-contribution blocks, with clean target accuracy 0.931 and context preservation 0.618.
+- `python validate.py --compare` passed in the scheduler container, including train/test split checks and method/eval separation checks.
+
 ## Stop Justification
-- Not stopped. Regenerating artifacts after the localization-procedure fix.
+- Final verification passed at `core_claim`. Higher milestones would require additional settings beyond the validated scaled benchmark.

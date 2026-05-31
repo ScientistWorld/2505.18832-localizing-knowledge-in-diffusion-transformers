@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Regenerate localization and evaluation artifacts after fixing the probe to measure attention contribution during generated sampling trajectories instead of noised rendered targets."
+action: done
+milestone: core_claim
+notes: "Final verification passed after post-fix regeneration; refreshed scores support the core localization/intervention claim."

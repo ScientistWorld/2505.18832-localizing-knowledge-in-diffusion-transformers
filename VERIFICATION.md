@@ -2,24 +2,25 @@
 
 ## Initial Assessment
 
-The workspace was handed to final verification as `core_claim`, but the tracked milestone/action files had already been lowered to `method_runs` after a later audit found a localization-procedure bug. The current implementation now measures attention contribution on generated sampling trajectories, but the existing `scoring/scores.json` was written before that fix, so the scored core-claim artifacts are stale relative to the code.
+The workspace was handed to final verification as `core_claim`, but the tracked milestone/action files had been lowered to `method_runs` after a later audit found a localization-procedure bug. I submitted the prepared regeneration job, which reran localization and evaluation after the fix. The refreshed artifacts now postdate the implementation change and support the claimed milestone.
 
 ## Issues Found
 
-- Critical: `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` predate the latest `method/localize.py` fix, so `core_claim` cannot be re-certified until the prepared regeneration job writes fresh artifacts and validates them.
-- Minor: stale generated `trajectory/` JSONL records were still tracked even though `.gitignore` treats `trajectory/` as generated output.
+- Critical, resolved: `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` initially predated the latest `method/localize.py` fix. Job `8911ca1f-ff9` regenerated them and passed validation.
+- Minor, resolved: stale generated `trajectory/` records were still tracked even though `.gitignore` treats `trajectory/` as generated output.
 
 ## Fixes Applied
 
-- Kept `MILESTONES.md` and `action.yaml` at `method_runs` pending fresh post-fix results.
+- Submitted job `8911ca1f-ff9` to regenerate localization and evaluation artifacts using trajectory-based attention contribution.
 - Removed tracked generated `trajectory/` artifacts from the repository index.
-- Confirmed `python validate.py --compare` passes structurally, but treated the numeric scores as stale because their timestamps precede the method fix.
+- Updated `MILESTONES.md`, `PROGRESS.md`, and `CHECKLIST.md` to restore `core_claim` after the successful post-fix run.
+- Confirmed `python validate.py --compare` passed in the scheduler container, including train/test checks, method/eval separation, and shared-path checks.
 
 ## Final Judgment
 
-The workspace is not ready for final sign-off yet. The code, evaluator, documentation, and job script are in place, but the final scored artifacts must be regenerated after the localization fix before `core_claim` can be restored.
+The workspace is ready to serve as a scaled research gym. Improve-mode agents can use the existing method and refreshed scores as a baseline, and from-scratch agents can use the method-agnostic problem, data, evaluation, constraints, and direction files without receiving implementation details.
 
-- Milestone: method_runs
-- Ready for gym use: partial
+- Milestone: core_claim
+- Ready for gym use: yes
 - Confidence: medium
-- Key limitation: scores are stale until the submitted regeneration job completes.
+- Key limitation: scaled synthetic data and a small generator, not the original full PixArt-alpha/FLUX/SANA evaluation.

@@ -20,6 +20,7 @@
 - Continuation audit restored `core_claim`: the implementation contains the paper's attention-contribution computation and neutral prompt intervention, and `eval/` remains method-independent.
 - Job `f16ee0bb-a27` attempted a K-sweep extension but was orphaned by the scheduler after checkpoint reuse and before writing new artifacts. The final claimed result therefore remains the completed K=5-style `synthetic_lock_localization` experiment already recorded in `scoring/scores.json`.
 - Packaging refinement on 2026-05-31 added the two declared diagnostic metrics that were previously absent from `scores.json`: conditional target suppression and neutral-anchor replacement. Recomputed scores show attention-contribution blocks at 0.507 conditional suppression and 1.000 anchor replacement, versus 0.000/0.319 for random blocks and 0.000/0.181 for least-contribution blocks.
+- Job `8911ca1f-ff9` regenerated localization and evaluation artifacts after fixing the localization probe to measure attention contribution on generated sampling trajectories. The post-fix scores match the validated core result: attention-contribution target suppression 0.528, conditional suppression 0.507, neutral-anchor replacement 1.000, clean target accuracy 0.931, and context preservation 0.618.
 
 ## Remaining
 
@@ -36,8 +37,8 @@
 - Final validation with `python validate.py --compare` passed. The workspace is packaged at `core_claim`.
 - Continuation audit found `scripts/evaluate.sh` failed outside the container because `eval/evaluate_localization.py` imported torch. The evaluator now uses only JSON artifacts and standard Python, preserving eval/method separation and making standalone scoring work.
 - The unfinished K-sweep extension is now opt-in via `LOCALIZATION_SWEEP_K`; default reproduction scripts run the completed single experiment so future users get the scored environment without triggering the failed long sweep path.
-- After adding the missing diagnostic metrics, `python validate.py --compare` passes locally. A CPU smoke job is being submitted to re-run packaged evaluation and validation in the scheduler environment.
-- A later audit found that `method.localize` ranked blocks from noised rendered targets instead of model-generated trajectories. This has been fixed to capture contribution during sampling. The prior `core_claim` scores are now treated as stale until the regeneration job completes.
+- After adding the missing diagnostic metrics, `python validate.py --compare` passes locally. A CPU smoke job re-ran packaged evaluation and validation in the scheduler environment.
+- A later audit found that `method.localize` ranked blocks from noised rendered targets instead of model-generated trajectories. This was fixed to capture contribution during sampling, and job `8911ca1f-ff9` regenerated artifacts successfully. The refreshed scores restore `core_claim`.
 
 ## Deviations from Paper
 
