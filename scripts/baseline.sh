@@ -17,4 +17,13 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+name="${1:-random_blocks}"
+case "$name" in
+  random_blocks)
+    python -m baseline.random_blocks --depth 8 --k 3 --output checkpoints/random_blocks.json
+    ;;
+  *)
+    echo "Unknown baseline: $name" >&2
+    exit 2
+    ;;
+esac

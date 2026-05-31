@@ -2,36 +2,28 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis completed for the localization method and the PixArt-alpha application settings.
+- Implemented a scaled synthetic LOCK-style benchmark with paired concept/neutral prompts.
+- Implemented a tiny text-conditioned diffusion transformer with cross-attention blocks.
+- Implemented the paper's attention-contribution block ranking and prompt-neutral block intervention.
+- Implemented a random-block baseline and method-agnostic evaluator that reads generated artifacts.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No compute job results yet. The first submitted job will train the tiny DiT, localize blocks, generate artifacts, and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the submitted reproduction job.
+- Inspect `scoring/scores.json`; if target suppression is weak or clean target accuracy is too low, adjust scale/training and resubmit.
+- If core claim is reached, add another setting such as a second K value or category split.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Full PixArt-alpha/FLUX/SANA reproduction is too large for an initial 30 GPU-hour budget. The current environment scales the model and data while preserving the paper's localization computation and intervention procedure.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Model scale: the paper evaluates PixArt-alpha, FLUX, and SANA; this reproduction uses a small cross-attention diffusion transformer so the localization procedure can be trained and evaluated within budget.
+- Data scale: the paper's LOCK dataset contains large prompt sets over real-world concepts; this reproduction uses procedural LOCK-style prompts and images with known concept/context factors for lightweight causal evaluation.
+- Metrics: the paper uses CLIP, LLaVA, CSD, and FID; this reproduction uses deterministic factor classification to measure the same target-removal and non-target-preservation roles on synthetic images.

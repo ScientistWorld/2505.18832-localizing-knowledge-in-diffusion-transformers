@@ -26,5 +26,5 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+artifacts="${1:-checkpoints/eval_artifacts.json}"
+python -m eval.evaluate_localization --artifacts "$artifacts" --scores scoring/scores.json
