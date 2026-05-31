@@ -26,4 +26,4 @@
 - `python validate.py --compare` passed in the scheduler container, including train/test split checks and method/eval separation checks.
 
 ## Stop Justification
-- Final verification passed at `core_claim`. Higher milestones would require additional settings beyond the validated scaled benchmark.
+- Completed at milestone `core_claim`.
