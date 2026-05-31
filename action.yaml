@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Reuse trained checkpoint, rerun attention-contribution localization with K=5 plus random and least-contribution controls, generate artifacts, evaluate, and validate scores."
+action: done
+gpus: 0
+test: false
+milestone: core_claim
+notes: "Core claim reproduced on the scaled synthetic LOCK benchmark: K=5 attention-contribution blocks suppress target concepts far more than random or least-contribution controls while preserving clean generation and context. Environment, evaluator, scripts, and scores are packaged."

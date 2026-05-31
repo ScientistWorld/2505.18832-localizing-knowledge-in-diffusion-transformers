@@ -14,12 +14,13 @@
 - Job `f5301a9a-0ad` completed end-to-end and wrote `scoring/scores.json`.
 - With K=3 localized blocks, clean target accuracy was 0.931 for both methods. Target suppression was weak: random blocks 0.014 and attention-contribution blocks 0.056. Context preservation was 0.597 for random blocks and 0.569 for attention-contribution blocks.
 - This reaches `method_runs` because the actual attention-contribution localization and intervention algorithm executes through evaluation, but it is not `core_claim` because the localized intervention does not yet remove target knowledge while preserving context.
+- Job `78cde192-bc2` reran the same trained DiT with K=5 localized blocks and a least-contribution control. Attention-contribution blocks achieved target suppression 0.528, versus 0.014 for random blocks and 0.000 for least-contribution blocks.
+- The clean generator remained accurate at 0.931 target accuracy. Context preservation was 0.611 for attention-contribution blocks, compared with 0.528 for random blocks and 0.542 for least-contribution blocks. This supports `core_claim` on the scaled benchmark.
 
 ## Remaining
 
-- Run the submitted K=5 reproduction job with the existing checkpoint.
-- Compare attention-contribution blocks against both random blocks and least-contribution blocks; if target suppression remains weak, adjust the scaled training setup rather than claiming the core result.
-- If core claim is reached, add another setting such as a second K value or category split.
+- Higher milestones would require additional axes such as a K sweep, a second random seed, or a larger model/data setting.
+- Full PixArt-alpha/FLUX reproduction remains outside the initial budget; the packaged environment is intended as a reusable scaled gym.
 
 ## Issues
 
@@ -27,6 +28,7 @@
 - Audit fixed two issues from the initial scaffold: the evaluator now classifies generated images itself instead of trusting method-produced labels, and the neutral anchor token is included in training so block intervention uses a learned neutral conditioning path.
 - Fixed the `prev_alpha.sqrt()` crash in sampling from job `9a0c96b1-de0`; the next job reuses the completed checkpoint and resumes at localization/artifact generation.
 - Job `f5301a9a-0ad` showed the first evaluated K=3 intervention is too weak. The next job increases K to 5 and adds a bottom-ranked block control to test whether the contribution ranking itself is meaningful at this scale.
+- Job `78cde192-bc2` confirmed that the ranking becomes causally useful at K=5: top-ranked blocks remove target factors substantially more than both controls without collapsing non-target factors.
 
 ## Deviations from Paper
 
