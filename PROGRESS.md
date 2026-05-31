@@ -13,7 +13,7 @@
 - Job `9a0c96b1-de0` trained for 160 epochs successfully and wrote `checkpoints/tiny_dit.pt`, `checkpoints/localization.json`, and `checkpoints/random_blocks.json`, but failed before evaluation due to a sampling bug.
 - Job `f5301a9a-0ad` completed end-to-end and wrote `scoring/scores.json`.
 - With K=3 localized blocks, clean target accuracy was 0.931 for both methods. Target suppression was weak: random blocks 0.014 and attention-contribution blocks 0.056. Context preservation was 0.597 for random blocks and 0.569 for attention-contribution blocks.
-- This reaches `method_runs` because the actual attention-contribution localization and intervention algorithm executes through evaluation, but it is not `core_claim` because the localized intervention does not yet remove target knowledge while preserving context.
+- Job `f5301a9a-0ad` reached `method_runs`: the actual attention-contribution localization and intervention algorithm executed through evaluation, but the K=3 intervention was too weak for the core claim.
 - Job `78cde192-bc2` reran the same trained DiT with K=5 localized blocks and a least-contribution control. Attention-contribution blocks achieved target suppression 0.528, versus 0.014 for random blocks and 0.000 for least-contribution blocks.
 - The clean generator remained accurate at 0.931 target accuracy. Context preservation was 0.611 for attention-contribution blocks, compared with 0.528 for random blocks and 0.542 for least-contribution blocks. This supports `core_claim` on the scaled benchmark.
 
@@ -29,6 +29,7 @@
 - Fixed the `prev_alpha.sqrt()` crash in sampling from job `9a0c96b1-de0`; the next job reuses the completed checkpoint and resumes at localization/artifact generation.
 - Job `f5301a9a-0ad` showed the first evaluated K=3 intervention is too weak. The next job increases K to 5 and adds a bottom-ranked block control to test whether the contribution ranking itself is meaningful at this scale.
 - Job `78cde192-bc2` confirmed that the ranking becomes causally useful at K=5: top-ranked blocks remove target factors substantially more than both controls without collapsing non-target factors.
+- Final validation with `python validate.py --compare` passed. The workspace is packaged at `core_claim`.
 
 ## Deviations from Paper
 
