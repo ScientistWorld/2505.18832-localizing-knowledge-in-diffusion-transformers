@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Continuation smoke job after audit fixes: train tiny DiT with learned neutral anchor, localize via attention contribution, generate image artifacts, evaluate, and validate scores."
+notes: "Resume after job 9a0c96b1-de0: reuse trained checkpoint, rerun localization/artifact generation with fixed sampler, evaluate, and validate scores."
