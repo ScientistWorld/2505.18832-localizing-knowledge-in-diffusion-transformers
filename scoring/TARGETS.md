@@ -30,5 +30,5 @@ bash scripts/evaluate.sh checkpoints/eval_artifacts.json
 ## Ablation: Ranking Specificity
 
 - **Experiment**: `synthetic_lock_localization`
-- **What it tests**: whether the selected blocks matter. The proposed `attention_contribution` result should suppress the target more than both `random_blocks` and `least_contribution` controls at comparable preservation.
-- **Primary comparison**: `attention_contribution.target_suppression` should exceed `random_blocks.target_suppression` and `least_contribution.target_suppression`.
+- **What it tests**: whether the selected blocks matter. A successful target-specific method should suppress the target more than both control selections at comparable preservation.
+- **Primary comparison**: the candidate method's `target_suppression` should exceed the control methods' `target_suppression` without lowering preservation metrics enough to indicate broad output damage.

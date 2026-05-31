@@ -1,7 +1,8 @@
 {
   "experiments": {
     "synthetic_lock_localization": {
-      "description": "Scaled reproduction target for the paper's localization/intervention claim on a procedural LOCK-style DiT benchmark. Appendix B.2 of the paper reports that attention-contribution localization is comparable to exhaustive brute-force localization at K=6 on PixArt-alpha while avoiding exhaustive block-window search; this environment measures the same target-removal and context-preservation roles on synthetic factors.",
+      "description": "Scaled reproduction target for the paper's localization/intervention claim on a procedural LOCK-style benchmark. This environment measures target removal and context preservation on synthetic factors rather than the paper's full image/text metrics.",
+      "notes": "The paper reports PixArt-alpha Appendix B.2 CLIP/CSD changes for full text-to-image generations; these target_suppression and preservation values are scaled benchmark targets computed from this workspace's procedural artifacts, not copied paper numbers.",
       "weight": 1.0,
       "primary_metric": "target_suppression",
       "metrics": {
