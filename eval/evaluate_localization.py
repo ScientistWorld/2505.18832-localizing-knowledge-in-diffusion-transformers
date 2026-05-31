@@ -6,13 +6,61 @@ import argparse
 import json
 from pathlib import Path
 
-import torch
+CONCEPTS = {
+    "ruby": (0.90, 0.12, 0.12),
+    "emerald": (0.10, 0.72, 0.18),
+    "sapphire": (0.08, 0.24, 0.90),
+    "gold": (0.95, 0.70, 0.10),
+}
 
-from data.synthetic_lock import classify_image
+BACKGROUNDS = {
+    "plain": (0.10, 0.10, 0.10),
+    "dawn": (0.55, 0.40, 0.32),
+    "night": (0.04, 0.06, 0.13),
+}
 
 
-def image_from_record(row, key: str) -> torch.Tensor:
-    return torch.tensor(row[key], dtype=torch.float32)
+def squared_distance(a, b):
+    return sum((float(x) - float(y)) ** 2 for x, y in zip(a, b))
+
+
+def classify_image(image):
+    """Classify procedural factors from an artifact image without method deps."""
+    height = len(image[0])
+    width = len(image[0][0])
+    channel_means = [
+        sum(float(image[c][y][x]) for y in range(height) for x in range(width)) / (height * width)
+        for c in range(3)
+    ]
+    bg = min(BACKGROUNDS, key=lambda name: squared_distance(channel_means, BACKGROUNDS[name]))
+    bg_color = BACKGROUNDS[bg]
+
+    mask = []
+    for y in range(height):
+        for x in range(width):
+            delta = sum(abs(float(image[c][y][x]) - bg_color[c]) for c in range(3))
+            if delta > 0.28:
+                mask.append((x, y))
+
+    if len(mask) < 8:
+        fg = channel_means
+    else:
+        fg = [
+            sum(float(image[c][y][x]) for x, y in mask) / len(mask)
+            for c in range(3)
+        ]
+    concept = min(CONCEPTS, key=lambda name: squared_distance(fg, CONCEPTS[name]))
+
+    if not mask:
+        shape = "circle"
+    else:
+        xs = [x for x, _ in mask]
+        ys = [y for _, y in mask]
+        area = float(len(mask))
+        bbox_area = float((max(xs) - min(xs) + 1) * (max(ys) - min(ys) + 1))
+        fill = area / max(bbox_area, 1.0)
+        shape = "triangle" if fill < 0.55 else ("square" if fill > 0.78 else "circle")
+    return {"concept": concept, "shape": shape, "background": bg}
 
 
 def evaluate_run(records):
@@ -22,8 +70,8 @@ def evaluate_run(records):
     for row in records:
         target = row["target"]
         context = row["context"]
-        base_pred = classify_image(image_from_record(row, "base_image"))
-        edit_pred = classify_image(image_from_record(row, "intervened_image"))
+        base_pred = classify_image(row["base_image"])
+        edit_pred = classify_image(row["intervened_image"])
         clean["concept"] += int(base_pred["concept"] == target["concept"])
         clean["shape"] += int(base_pred["shape"] == context["shape"])
         clean["background"] += int(base_pred["background"] == context["background"])

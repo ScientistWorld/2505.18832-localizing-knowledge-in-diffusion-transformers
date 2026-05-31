@@ -16,6 +16,7 @@
 - Job `f5301a9a-0ad` reached `method_runs`: the actual attention-contribution localization and intervention algorithm executed through evaluation, but the K=3 intervention was too weak for the core claim.
 - Job `78cde192-bc2` reran the same trained DiT with K=5 localized blocks and a least-contribution control. Attention-contribution blocks achieved target suppression 0.528, versus 0.014 for random blocks and 0.000 for least-contribution blocks.
 - The clean generator remained accurate at 0.931 target accuracy. Context preservation was 0.611 for attention-contribution blocks, compared with 0.528 for random blocks and 0.542 for least-contribution blocks. This supports `core_claim` on the scaled benchmark.
+- Continuation audit on 2026-05-31 verified the method implementation and fixed standalone evaluation. Recomputed scores are: attention-contribution target suppression 0.528, clean target accuracy 0.931, context preservation 0.618; random blocks target suppression 0.014, context preservation 0.528; least-contribution target suppression 0.000, context preservation 0.542.
 
 ## Remaining
 
@@ -30,6 +31,7 @@
 - Job `f5301a9a-0ad` showed the first evaluated K=3 intervention is too weak. The next job increases K to 5 and adds a bottom-ranked block control to test whether the contribution ranking itself is meaningful at this scale.
 - Job `78cde192-bc2` confirmed that the ranking becomes causally useful at K=5: top-ranked blocks remove target factors substantially more than both controls without collapsing non-target factors.
 - Final validation with `python validate.py --compare` passed. The workspace is packaged at `core_claim`.
+- Continuation audit found `scripts/evaluate.sh` failed outside the container because `eval/evaluate_localization.py` imported torch. The evaluator now uses only JSON artifacts and standard Python, preserving eval/method separation and making standalone scoring work.
 
 ## Deviations from Paper
 

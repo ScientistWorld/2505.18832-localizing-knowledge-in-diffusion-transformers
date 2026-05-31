@@ -5,9 +5,9 @@
         "attention_contribution": {
           "target_suppression": 0.5277777777777778,
           "clean_target_accuracy": 0.9305555555555556,
-          "shape_preservation": 0.5555555555555556,
+          "shape_preservation": 0.5694444444444444,
           "background_preservation": 0.6666666666666666,
-          "context_preservation": 0.6111111111111112
+          "context_preservation": 0.6180555555555556
         },
         "random_blocks": {
           "target_suppression": 0.01388888888888884,

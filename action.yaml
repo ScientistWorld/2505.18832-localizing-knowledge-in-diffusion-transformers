@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Reproduced the core localization/intervention claim on the scaled synthetic LOCK benchmark; validation passes and environment is packaged."
+notes: "Continuation audit fixed standalone evaluation and restored core_claim; scripts/evaluate.sh and validate.py --compare pass with real artifact-derived scores."
