@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Packaging audit passed: no external artifacts are required; download.sh creates data/downloads and validator passes."
+notes: "CPU smoke test after evaluator packaging refinement: rerun evaluate.sh, train/test split scorers, and validate.py --compare on frozen core-claim artifacts."
