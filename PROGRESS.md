@@ -18,6 +18,7 @@
 - The clean generator remained accurate at 0.931 target accuracy. Context preservation was 0.611 for attention-contribution blocks, compared with 0.528 for random blocks and 0.542 for least-contribution blocks. This supports `core_claim` on the scaled benchmark.
 - Continuation audit on 2026-05-31 verified the method implementation and fixed standalone evaluation. Recomputed scores are: attention-contribution target suppression 0.528, clean target accuracy 0.931, context preservation 0.618; random blocks target suppression 0.014, context preservation 0.528; least-contribution target suppression 0.000, context preservation 0.542.
 - Current turn extended artifact generation and evaluation to support a K sweep over K=3, K=5, and K=6. This keeps the same attention-contribution ranking and neutral-prompt intervention procedure while testing whether the localization effect strengthens as more top-ranked blocks are intervened.
+- Continuation audit restored `core_claim`: the implementation contains the paper's attention-contribution computation and neutral prompt intervention, and `eval/` remains method-independent. The K-sweep job had not yet produced results, so it is being resubmitted as a CPU test job.
 
 ## Remaining
 

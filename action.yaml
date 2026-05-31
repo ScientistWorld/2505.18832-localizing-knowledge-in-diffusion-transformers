@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
-gpus: 1
+gpus: 0
 test: true
 milestone: core_claim
-notes: "Run a K sweep (K=3,5,6) using the paper's attention-contribution localization and neutral-prompt intervention to test core_claim_plus."
+notes: "Audit restored core_claim. Run the K sweep (K=3,5,6) as a CPU test job to evaluate whether the scaled reproduction reaches core_claim_plus."
