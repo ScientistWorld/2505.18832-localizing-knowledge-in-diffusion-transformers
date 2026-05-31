@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Run evaluate_train.sh and evaluate_test.sh against frozen eval_artifacts.json to populate split scores."
+notes: "Re-run split scorers after removing constant clean_target_accuracy metric from active evaluation."

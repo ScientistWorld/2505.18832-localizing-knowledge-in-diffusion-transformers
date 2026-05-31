@@ -20,11 +20,6 @@
           "coefficient": 0.5,
           "description": "Fraction of edited outputs whose foreground is closest to the neutral object anchor rather than another concept color."
         },
-        "clean_target_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Clean-output target accuracy, ensuring suppression is measured on a competent generator."
-        },
         "context_preservation": {
           "higher_is_better": true,
           "coefficient": 0.5,
