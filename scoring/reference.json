@@ -5,11 +5,41 @@
       "weight": 1.0,
       "primary_metric": "target_suppression",
       "metrics": {
-        "target_suppression": {"higher_is_better": true, "coefficient": 1.0},
-        "clean_target_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "context_preservation": {"higher_is_better": true, "coefficient": 0.6},
-        "shape_preservation": {"higher_is_better": true, "coefficient": 0.3},
-        "background_preservation": {"higher_is_better": true, "coefficient": 0.3}
+        "target_suppression": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Fraction of edited outputs where the target concept is absent."
+        },
+        "conditional_target_suppression": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Target removal rate restricted to examples where the clean output contained the target."
+        },
+        "neutral_anchor_replacement": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of edited outputs whose foreground is closest to the neutral object anchor rather than another concept color."
+        },
+        "clean_target_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Clean-output target accuracy, ensuring suppression is measured on a competent generator."
+        },
+        "context_preservation": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Average preservation of non-target shape and background factors after intervention."
+        },
+        "shape_preservation": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Edited-output accuracy for the requested shape factor."
+        },
+        "background_preservation": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Edited-output accuracy for the requested background factor."
+        }
       },
       "results": {
         "random_blocks": {

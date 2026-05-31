@@ -21,6 +21,9 @@ CONCEPTS = {
     "gold": (0.95, 0.70, 0.10),
 }
 
+NEUTRAL_CONCEPT = "object"
+ANCHOR_COLOR = (0.55, 0.55, 0.55)
+
 BACKGROUNDS = {
     "plain": (0.10, 0.10, 0.10),
     "dawn": (0.55, 0.40, 0.32),
@@ -34,6 +37,24 @@ def squared_distance(a, b):
 
 def classify_image(image):
     """Classify procedural factors from an artifact image without method deps."""
+    fg, bg, mask = foreground_summary(image)
+
+    concept = min(CONCEPTS, key=lambda name: squared_distance(fg, CONCEPTS[name]))
+
+    if not mask:
+        shape = "circle"
+    else:
+        xs = [x for x, _ in mask]
+        ys = [y for _, y in mask]
+        area = float(len(mask))
+        bbox_area = float((max(xs) - min(xs) + 1) * (max(ys) - min(ys) + 1))
+        fill = area / max(bbox_area, 1.0)
+        shape = "triangle" if fill < 0.55 else ("square" if fill > 0.78 else "circle")
+    return {"concept": concept, "shape": shape, "background": bg}
+
+
+def foreground_summary(image):
+    """Return foreground color, background label, and foreground mask."""
     height = len(image[0])
     width = len(image[0][0])
     channel_means = [
@@ -57,18 +78,13 @@ def classify_image(image):
             sum(float(image[c][y][x]) for x, y in mask) / len(mask)
             for c in range(3)
         ]
-    concept = min(CONCEPTS, key=lambda name: squared_distance(fg, CONCEPTS[name]))
+    return fg, bg, mask
 
-    if not mask:
-        shape = "circle"
-    else:
-        xs = [x for x, _ in mask]
-        ys = [y for _, y in mask]
-        area = float(len(mask))
-        bbox_area = float((max(xs) - min(xs) + 1) * (max(ys) - min(ys) + 1))
-        fill = area / max(bbox_area, 1.0)
-        shape = "triangle" if fill < 0.55 else ("square" if fill > 0.78 else "circle")
-    return {"concept": concept, "shape": shape, "background": bg}
+
+def foreground_label(image):
+    fg, _, _ = foreground_summary(image)
+    palette = {**CONCEPTS, NEUTRAL_CONCEPT: ANCHOR_COLOR}
+    return min(palette, key=lambda name: squared_distance(fg, palette[name]))
 
 
 def record_key(row):
@@ -112,22 +128,32 @@ def evaluate_run(records):
     records = select_train_records(records)
     clean = {"concept": 0, "shape": 0, "background": 0}
     intervened = {"concept": 0, "shape": 0, "background": 0}
+    neutralized = 0
+    removable = 0
+    removed_given_clean = 0
     total = len(records)
     for row in records:
         target = row["target"]
         context = row["context"]
         base_pred = classify_image(row["base_image"])
         edit_pred = classify_image(row["intervened_image"])
+        edit_label = foreground_label(row["intervened_image"])
         clean["concept"] += int(base_pred["concept"] == target["concept"])
         clean["shape"] += int(base_pred["shape"] == context["shape"])
         clean["background"] += int(base_pred["background"] == context["background"])
         intervened["concept"] += int(edit_pred["concept"] == target["concept"])
         intervened["shape"] += int(edit_pred["shape"] == context["shape"])
         intervened["background"] += int(edit_pred["background"] == context["background"])
+        neutralized += int(edit_label == NEUTRAL_CONCEPT)
+        if base_pred["concept"] == target["concept"]:
+            removable += 1
+            removed_given_clean += int(edit_pred["concept"] != target["concept"])
     clean_acc = {k: v / total for k, v in clean.items()}
     edit_acc = {k: v / total for k, v in intervened.items()}
     return {
         "target_suppression": 1.0 - edit_acc["concept"],
+        "conditional_target_suppression": removed_given_clean / removable if removable else 0.0,
+        "neutral_anchor_replacement": neutralized / total,
         "clean_target_accuracy": clean_acc["concept"],
         "shape_preservation": edit_acc["shape"],
         "background_preservation": edit_acc["background"],
@@ -152,6 +178,7 @@ def main():
     args = parser.parse_args()
     artifacts = normalize_artifacts(json.loads(Path(args.artifacts).read_text()))
     scores = {
+        "slice": "train",
         "experiments": {
             exp_name: {
                 "results": {name: evaluate_run(records) for name, records in methods.items()}
