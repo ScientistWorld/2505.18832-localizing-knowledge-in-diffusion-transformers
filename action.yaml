@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Re-run split scorers after removing constant clean_target_accuracy metric from active evaluation."
+notes: "Balanced repeated-prompt split; 18 train metric values and 18 test metric values across 3 methods; proposed train/test gaps: suppression 0.000, conditional +0.015, context -0.014; neutral-anchor is saturated for proposed but separates baselines."
