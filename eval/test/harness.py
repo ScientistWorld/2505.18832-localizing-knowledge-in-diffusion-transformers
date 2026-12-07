@@ -1,0 +1,497 @@
+"""Localization harness: runs every localizer on disk and scores its block rankings.
+
+For every (generator, concept) instance the harness
+
+1. starts the localizer in a fresh child process (``child.py``) and gives it a
+   *handle* to the generator over a pipe.  The handle only generates images
+   (optionally with chosen blocks fed the neutral prompt) and returns internal
+   traces; every generated sample costs one unit of the instance budget.  A
+   request beyond the budget is refused and fails the method.
+2. receives the localizer's ranking of all blocks (most concept-carrying first).
+
+After all localizers have returned, the harness alone builds the evaluation
+prompts and seeds, generates the images for top-k interventions at the fixed
+operating points k = 1 .. depth // 2, and scores them from pixels.
+
+Failures (crash, malformed reply, invalid ranking, budget overrun, missing
+reference localizer) score every metric at its worst value.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+from dataclasses import dataclass, field
+from multiprocessing.connection import Connection
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from .generator import NUM_STEPS, generate, load_generator, parse_generate_args
+
+ROOT = Path(__file__).resolve().parents[2]
+CHILD = Path(__file__).with_name("child.py")
+LOCALIZER_DIRS = ("method/localizers", "baseline/localizers")
+CANONICAL_METHOD = "attention_contribution"
+EXPERIMENT = "knowledge_localization"
+METRICS = ("suppression_auc", "removal_rate_at_40pct", "surrounding_preservation")
+WORST = {m: 0.0 for m in METRICS}
+RANDOM_BASELINE = "random_ranking"
+FG_THRESHOLD = 0.25
+MIN_FG_PIXELS = 12
+N_SHAPES = 3
+N_BACKGROUNDS = 3
+
+
+@dataclass
+class Config:
+    slice: str
+    generators: list  # paths without suffix (<name>.pt + <name>.json)
+    eval_seeds_per_context: int
+    eval_seed_base: int
+    surround_seed_base: int
+    request_seed: int
+    random_seed: int
+    loc_prompts: int = 6
+    budget: int = 12
+    surround_per_concept: int = 2
+    random_draws: int = 3
+    log_dir: Path = field(default_factory=lambda: ROOT / "logs")
+
+
+# --------------------------------------------------------------------------
+# discovery
+# --------------------------------------------------------------------------
+
+def discover_localizers(root: Path = ROOT) -> dict:
+    found = {}
+    for rel in LOCALIZER_DIRS:
+        d = root / rel
+        if not d.is_dir():
+            continue
+        for path in sorted(d.glob("*.py")):
+            if path.name.startswith("_"):
+                continue
+            name = path.stem
+            if name in found or name == RANDOM_BASELINE:
+                name = f"{rel.split('/')[0]}_{name}"
+            found[name] = path
+    return found
+
+
+# --------------------------------------------------------------------------
+# prompts
+# --------------------------------------------------------------------------
+
+class Vocab:
+    OBJECT = 1
+
+    def __init__(self, n_concepts):
+        self.n = n_concepts
+
+    def prompt(self, c, s, b):
+        return [2 + c, 2 + self.n + s, 2 + self.n + N_SHAPES + b]
+
+    def neutral(self, s, b):
+        return [self.OBJECT, 2 + self.n + s, 2 + self.n + N_SHAPES + b]
+
+
+CONTEXTS = [(s, b) for s in range(N_SHAPES) for b in range(N_BACKGROUNDS)]
+
+
+def _rng(*parts) -> np.random.Generator:
+    digest = hashlib.sha256("/".join(str(p) for p in parts).encode()).hexdigest()
+    return np.random.default_rng(int(digest[:16], 16))
+
+
+def build_request(gname, meta, c, cfg: Config) -> dict:
+    n = len(meta["concepts"])
+    vocab = Vocab(n)
+    depth = meta["arch"]["depth"]
+    rng = _rng(cfg.request_seed, gname, c)
+    order = rng.permutation(len(CONTEXTS))[: cfg.loc_prompts]
+    prompts = [vocab.prompt(c, *CONTEXTS[i]) for i in order]
+    neutral = [vocab.neutral(*CONTEXTS[i]) for i in order]
+    s_prompts, s_neutral = [], []
+    for c2 in range(n):
+        if c2 == c:
+            continue
+        s, b = CONTEXTS[int(rng.integers(len(CONTEXTS)))]
+        s_prompts.append(vocab.prompt(c2, s, b))
+        s_neutral.append(vocab.neutral(s, b))
+    return {
+        "instance": f"{gname}/c{c}",
+        "depth": depth,
+        "num_steps": NUM_STEPS,
+        "text_len": 3,
+        "num_image_tokens": 16,
+        "vocab_size": meta["arch"]["vocab_size"],
+        "target_positions": [0],
+        "prompts": prompts,
+        "neutral_prompts": neutral,
+        "surrounding_prompts": s_prompts,
+        "surrounding_neutral_prompts": s_neutral,
+        "budget": cfg.budget,
+    }
+
+
+# --------------------------------------------------------------------------
+# running one localizer on one instance
+# --------------------------------------------------------------------------
+
+def run_localizer(path: Path, request: dict, model, meta: dict, log_file) -> tuple[list | None, str, int]:
+    depth = meta["arch"]["depth"]
+    vocab_size = meta["arch"]["vocab_size"]
+    budget = int(request["budget"])
+    info = {
+        "depth": depth,
+        "dim": meta["arch"]["dim"],
+        "heads": meta["arch"]["heads"],
+        "num_steps": NUM_STEPS,
+        "num_image_tokens": 16,
+        "text_len": 3,
+        "vocab_size": vocab_size,
+        "budget": budget,
+    }
+    parent_sock, child_sock = socket.socketpair()
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(ROOT) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    log_file.write(f"\n===== {path.name} {request['instance']} =====\n")
+    log_file.flush()
+    proc = subprocess.Popen(
+        [sys.executable, str(CHILD), str(child_sock.fileno()), str(path)],
+        pass_fds=[child_sock.fileno()],
+        cwd=str(ROOT),
+        env=env,
+        stdin=subprocess.DEVNULL,
+        stdout=log_file,
+        stderr=subprocess.STDOUT,
+    )
+    child_sock.close()
+    conn = Connection(parent_sock.detach())
+    used = 0
+    violated = False
+    ranking = None
+    status = "ok"
+    try:
+        conn.send({"request": request, "info": info})
+        while True:
+            msg = json.loads(conn.recv_bytes(maxlength=1 << 26).decode())
+            op = msg.get("op") if isinstance(msg, dict) else None
+            if op == "generate":
+                prompts = msg.get("prompts")
+                if not isinstance(prompts, list):
+                    conn.send({"status": "error", "error": "prompts must be a list"})
+                    continue
+                if used + len(prompts) > budget:
+                    violated = True
+                    conn.send({"status": "budget", "error": f"request for {len(prompts)} samples exceeds "
+                                                             f"remaining budget {budget - used}"})
+                    continue
+                try:
+                    p, s, nu, sw, cap, steps = parse_generate_args(
+                        depth, vocab_size, prompts, msg.get("seeds"), msg.get("neutral_prompts"),
+                        msg.get("intervene_blocks"), msg.get("capture") or (), msg.get("capture_steps"),
+                    )
+                except Exception as exc:  # invalid request: refused, costs nothing
+                    conn.send({"status": "error", "error": f"invalid generate request: {exc}"})
+                    continue
+                try:
+                    images, traces = generate(model, p, s, neutral_ids=nu, swap=sw, capture=cap, capture_steps=steps)
+                except Exception as exc:  # evaluator-side failure: refused, costs nothing
+                    conn.send({"status": "error", "error": f"generation failed: {exc}"})
+                    continue
+                used += len(s)
+                data = {"images": images.numpy()}
+                data.update({k: v.numpy() for k, v in traces.items()})
+                conn.send({"status": "ok", "data": data, "budget_left": budget - used})
+            elif op == "result":
+                ranking = msg.get("ranking")
+                break
+            elif op == "error":
+                status = "localizer raised: " + str(msg.get("error"))[-1500:]
+                break
+            else:
+                status = f"unexpected message from localizer: {str(msg)[:200]}"
+                break
+    except (EOFError, ConnectionError, OSError) as exc:
+        status = f"localizer process ended without a result ({type(exc).__name__})"
+    except (ValueError, TypeError, UnicodeDecodeError) as exc:
+        status = f"malformed message from localizer: {exc}"
+    finally:
+        conn.close()
+        try:
+            proc.wait(timeout=60)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait()
+    if violated:
+        return None, f"budget exceeded (budget {budget})", used
+    if status != "ok":
+        return None, status, used
+    if not isinstance(ranking, list) or not all(isinstance(b, int) and not isinstance(b, bool) for b in ranking):
+        return None, "ranking is not a list of block indices", used
+    if sorted(ranking) != list(range(depth)):
+        return None, f"ranking is not a permutation of range({depth})", used
+    return ranking, "ok", used
+
+
+# --------------------------------------------------------------------------
+# scoring from pixels
+# --------------------------------------------------------------------------
+
+def concept_strength(images: np.ndarray, concept_colors: np.ndarray, bg_colors: np.ndarray, anchor: np.ndarray):
+    """Projection of each image's foreground colour on the anchor->concept axis.
+
+    0 = anchor (concept absent), 1 = full concept colour.  ``present`` is False
+    when no foreground object is found.
+    """
+    delta = np.abs(images - bg_colors[:, :, None, None]).sum(axis=1)
+    mask = delta > FG_THRESHOLD
+    counts = mask.sum(axis=(1, 2))
+    strength = np.zeros(len(images))
+    present = counts >= MIN_FG_PIXELS
+    for i in np.nonzero(present)[0]:
+        fg = np.median(images[i][:, mask[i]], axis=1)
+        d = concept_colors[i] - anchor
+        strength[i] = float((fg - anchor) @ d / (d @ d))
+    return strength, present
+
+
+@dataclass(frozen=True)
+class Job:
+    prompt: tuple
+    neutral: tuple
+    seed: int
+    blocks: tuple
+    concept: int
+    bg: int
+
+
+def _eval_samples(gi, c, cfg: Config):
+    out = []
+    for ci, (s, b) in enumerate(CONTEXTS):
+        for r in range(cfg.eval_seeds_per_context):
+            seed = cfg.eval_seed_base + (((gi * 64 + c) * len(CONTEXTS) + ci) * 16 + r)
+            out.append((s, b, seed))
+    return out
+
+
+def _surround_samples(gi, c, n_concepts, cfg: Config):
+    out = []
+    for c2 in range(n_concepts):
+        if c2 == c:
+            continue
+        for j in range(cfg.surround_per_concept):
+            ci = (3 * c + 5 * c2 + 4 * j + gi) % len(CONTEXTS)
+            s, b = CONTEXTS[ci]
+            seed = cfg.surround_seed_base + (((gi * 64 + c) * 64 + c2) * 8 + j)
+            out.append((c2, s, b, seed))
+    return out
+
+
+def k_values(depth):
+    return list(range(1, depth // 2 + 1))
+
+
+def k40(depth):
+    return int(round(0.4 * depth))
+
+
+def run_generation_jobs(model, jobs: list, meta: dict) -> dict:
+    """Generate every distinct job once; return {job: (strength, present)}."""
+    unique = list(dict.fromkeys(jobs))
+    if not unique:
+        return {}
+    depth = meta["arch"]["depth"]
+    palette = np.array([meta["palette"][n] for n in meta["concepts"]], dtype=np.float64)
+    bgs = np.array([meta["backgrounds"][n] for n in meta["backgrounds"]], dtype=np.float64)
+    anchor = np.array(meta["anchor"], dtype=np.float64)
+    prompts = torch.tensor([j.prompt for j in unique], dtype=torch.long)
+    neutral = torch.tensor([j.neutral for j in unique], dtype=torch.long)
+    swap = torch.zeros(len(unique), depth, dtype=torch.bool)
+    for i, j in enumerate(unique):
+        if j.blocks:
+            swap[i, list(j.blocks)] = True
+    seeds = [j.seed for j in unique]
+    images, _ = generate(model, prompts, seeds, neutral_ids=neutral, swap=swap, pad=True)
+    images = images.numpy().astype(np.float64)
+    strength, present = concept_strength(
+        images,
+        palette[[j.concept for j in unique]],
+        bgs[[j.bg for j in unique]],
+        anchor,
+    )
+    return {j: (float(strength[i]), bool(present[i])) for i, j in enumerate(unique)}
+
+
+def plan_jobs(gi, meta, c, ranking, cfg: Config):
+    """Jobs for one ranking on one instance: {('target', k): [...], ('surround', k): [...]}."""
+    n = len(meta["concepts"])
+    vocab = Vocab(n)
+    depth = meta["arch"]["depth"]
+    plan = {}
+    targets = _eval_samples(gi, c, cfg)
+    surround = _surround_samples(gi, c, n, cfg)
+    for k in k_values(depth):
+        blocks = tuple(sorted(int(b) for b in ranking[:k]))
+        plan[("target", k)] = [
+            Job(tuple(vocab.prompt(c, s, b)), tuple(vocab.neutral(s, b)), seed, blocks, c, b)
+            for s, b, seed in targets
+        ]
+        plan[("surround", k)] = [
+            Job(tuple(vocab.prompt(c2, s, b)), tuple(vocab.neutral(s, b)), seed, blocks, c2, b)
+            for c2, s, b, seed in surround
+        ]
+    return plan
+
+
+def score_plan(plan, results, depth):
+    supp_curve = []
+    for k in k_values(depth):
+        vals = []
+        for job in plan[("target", k)]:
+            s, present = results[job]
+            vals.append(1.0 - min(max(s, 0.0), 1.0) if present else 0.0)
+        supp_curve.append(float(np.mean(vals)))
+    removal = float(np.mean([
+        1.0 if (results[j][1] and results[j][0] < 0.5) else 0.0 for j in plan[("target", k40(depth))]
+    ]))
+    keep = []
+    for k in k_values(depth):
+        for job in plan[("surround", k)]:
+            s, present = results[job]
+            keep.append(min(max(s, 0.0), 1.0) if present else 0.0)
+    return {
+        "suppression_auc": float(np.mean(supp_curve)),
+        "removal_rate_at_40pct": removal,
+        "surrounding_preservation": float(np.mean(keep)),
+    }, supp_curve
+
+
+# --------------------------------------------------------------------------
+# main entry
+# --------------------------------------------------------------------------
+
+def evaluate(cfg: Config, localizers: dict | None = None) -> tuple[dict, dict]:
+    t0 = time.time()
+    localizers = discover_localizers() if localizers is None else localizers
+    cfg.log_dir.mkdir(parents=True, exist_ok=True)
+    log_path = cfg.log_dir / f"localizers_{cfg.slice}.log"
+    gens = []
+    for gi, gpath in enumerate(cfg.generators):
+        model, meta = load_generator(Path(gpath))
+        gens.append((gi, Path(gpath).name, model, meta))
+    print(f"[{cfg.slice}] {len(gens)} generators, localizers: {sorted(localizers)}", flush=True)
+
+    # 1. run every localizer on every instance (nothing about evaluation exists yet)
+    rankings = {name: {} for name in localizers}
+    status = {name: "ok" for name in localizers}
+    budget_used = {name: 0 for name in localizers}
+    with open(log_path, "w") as log_file:
+        for name, path in localizers.items():
+            for gi, gname, model, meta in gens:
+                if status[name] != "ok":
+                    break
+                for c in range(len(meta["concepts"])):
+                    request = build_request(gname, meta, c, cfg)
+                    ranking, st, used = run_localizer(path, request, model, meta, log_file)
+                    budget_used[name] += used
+                    if ranking is None:
+                        status[name] = f"{request['instance']}: {st}"
+                        break
+                    rankings[name][(gi, c)] = ranking
+            print(f"[{cfg.slice}] localizer {name}: {status[name]} ({time.time() - t0:.0f}s)", flush=True)
+
+    # eval-owned random baseline
+    random_names = [f"{RANDOM_BASELINE}#{d}" for d in range(cfg.random_draws)]
+    for d, rname in enumerate(random_names):
+        rankings[rname] = {}
+        for gi, gname, model, meta in gens:
+            for c in range(len(meta["concepts"])):
+                perm = _rng(cfg.random_seed, gname, c, d).permutation(meta["arch"]["depth"])
+                rankings[rname][(gi, c)] = [int(b) for b in perm]
+
+    # 2. evaluation (built only now, after every localizer has returned)
+    ok_names = [n for n in rankings if n in random_names or status.get(n) == "ok"]
+    results = {}
+    curves = {}
+    for name in ok_names:
+        results[name] = {m: [] for m in METRICS}
+        curves[name] = {}
+    for gi, gname, model, meta in gens:
+        plans = {}
+        jobs = []
+        for name in ok_names:
+            for c in range(len(meta["concepts"])):
+                plan = plan_jobs(gi, meta, c, rankings[name][(gi, c)], cfg)
+                plans[(name, c)] = plan
+                for v in plan.values():
+                    jobs.extend(v)
+        out = run_generation_jobs(model, jobs, meta)
+        depth = meta["arch"]["depth"]
+        for (name, c), plan in plans.items():
+            metrics, curve = score_plan(plan, out, depth)
+            for m in METRICS:
+                results[name][m].append(metrics[m])
+            curves[name][f"{gname}/c{c}"] = curve
+        print(f"[{cfg.slice}] scored {gname}: {len(set(jobs))} generations ({time.time() - t0:.0f}s)", flush=True)
+
+    final = {}
+    for name in localizers:
+        if status[name] == "ok":
+            final[name] = {m: float(np.mean(results[name][m])) for m in METRICS}
+        else:
+            final[name] = dict(WORST)
+    final[RANDOM_BASELINE] = {
+        m: float(np.mean([np.mean(results[r][m]) for r in random_names])) for m in METRICS
+    }
+    if CANONICAL_METHOD not in final:
+        final[CANONICAL_METHOD] = dict(WORST)
+        status[CANONICAL_METHOD] = "missing: method/localizers/attention_contribution.py not found"
+    order = [CANONICAL_METHOD] + sorted(n for n in final if n != CANONICAL_METHOD)
+    scores = {
+        "slice": cfg.slice,
+        "experiments": {EXPERIMENT: {"results": {n: final[n] for n in order}}},
+        "_status": {n: status.get(n, "ok") for n in order},
+    }
+    diagnostics = {
+        "status": status,
+        "budget_used": budget_used,
+        "per_instance_metrics": {
+            n: {m: results[n][m] for m in METRICS} for n in results
+        },
+        "per_instance_curves": {n: curves.get(n) for n in list(localizers) + random_names},
+        "per_instance_rankings": {
+            n: {f"{gens[gi][1]}/c{c}": r for (gi, c), r in rankings[n].items()} for n in rankings
+        },
+        "seconds": time.time() - t0,
+    }
+    return scores, diagnostics
+
+
+def clean_diagnostics(cfg: Config) -> dict:
+    """Clean-generation fidelity per generator (no intervention): mean concept strength."""
+    out = {}
+    for gi, gpath in enumerate(cfg.generators):
+        model, meta = load_generator(Path(gpath))
+        n = len(meta["concepts"])
+        vocab = Vocab(n)
+        jobs = []
+        for c in range(n):
+            for s, b, seed in _eval_samples(gi, c, cfg):
+                jobs.append(Job(tuple(vocab.prompt(c, s, b)), tuple(vocab.neutral(s, b)), seed, (), c, b))
+        res = run_generation_jobs(model, jobs, meta)
+        strengths = [res[j][0] for j in jobs]
+        present = [res[j][1] for j in jobs]
+        out[Path(gpath).name] = {
+            "mean_clean_strength": float(np.mean(strengths)),
+            "object_present_rate": float(np.mean(present)),
+        }
+    return out

@@ -1,21 +1,15 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
-
+# Reproduce the reference end to end.
+#   1. (only if missing) build the frozen generators: public ones in data/generators,
+#      hidden ones in eval/test/assets.  They are committed; rebuilding retrains them
+#      from their fixed seeds (GPU, ~10 min each) and will not be bit-identical.
+#   2. score every localizer on the train and test slices.
 set -e
-
 cd /home/user
-
-bash scripts/method.sh
+for g in p1 p2 p3; do
+  [ -f data/generators/$g.pt ] || python -m data.train_generator --name $g
+done
+python -m eval.test.build_hidden
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+bash scripts/evaluate.sh

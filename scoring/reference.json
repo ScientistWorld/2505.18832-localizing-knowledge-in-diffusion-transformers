@@ -1,141 +1,70 @@
 {
+  "_paper_reported": {
+    "note": "Numbers reported by the paper on PixArt-alpha (28 blocks, real prompts, CLIP/CSD metrics). They are not on this gym's scale (procedural generators with 12-20 blocks, pixel-level concept strength) and are kept for reference only; nothing in the gym is fitted to them.",
+    "appendix_b2_style_localization_k6": {
+      "brute_force_window_search": {
+        "clip_score_before": 0.2255,
+        "clip_score_after": 0.2023,
+        "clip_score_drop": 0.0232,
+        "csd_score_before": 0.8481,
+        "csd_score_after": 0.7669,
+        "csd_score_drop": 0.0812,
+        "block_windows_evaluated": 28
+      },
+      "attention_contribution": {
+        "clip_score_before": 0.2255,
+        "clip_score_after": 0.2061,
+        "clip_score_drop": 0.0194,
+        "csd_score_before": 0.8481,
+        "csd_score_after": 0.7781,
+        "csd_score_drop": 0.07,
+        "block_windows_evaluated": 1
+      }
+    },
+    "operating_points": "Main heatmaps use K = 40% of blocks; K is swept from 0% to about 50% of blocks (Fig. 4, 12). Unlearning uses K = 5 of 28 blocks, personalization K = 9 of 28.",
+    "efficiency": "Attention-contribution localization is about B times cheaper than brute-force window search for a model with B blocks (28x on PixArt-alpha)."
+  },
   "experiments": {
-    "synthetic_lock_localization": {
-      "description": "Scaled reproduction target for the paper's localization/intervention claim on a procedural LOCK-style benchmark. This environment measures target removal and context preservation on synthetic factors rather than the paper's full image/text metrics.",
-      "notes": "The paper reports PixArt-alpha Appendix B.2 CLIP/CSD changes for full text-to-image generations; these target_suppression and preservation values are scaled benchmark targets computed from this workspace's procedural artifacts, not copied paper numbers.",
-      "weight": 0.7,
-      "primary_metric": "target_suppression",
+    "knowledge_localization": {
+      "description": "Scaled reproduction of the paper's localization experiment (Sec. 3.3, Fig. 4/12, App. B.2). For every concept of three hidden text-to-image DiT generators (12, 16 and 20 blocks), a localizer ranks the blocks from a fixed per-concept generation budget; the evaluator then feeds the neutral (anchor) prompt to the top-k blocks for k = 1 .. depth/2 and measures from pixels how much of the concept disappears, and how much of other concepts survives the same intervention.",
+      "notes": "Scaled setting: procedural concepts (foreground colours) with paired neutral prompts instead of LOCK prompts on PixArt/FLUX/SANA; a pixel-based concept-strength measure instead of CLIP/LLaVA/CSD. The values under `results` are this gym's own measurements of the reference and baselines on the hidden test, not paper numbers (the paper's numbers are under `_paper_reported`).",
+      "weight": 1.0,
+      "primary_metric": "suppression_auc",
       "metrics": {
-        "target_suppression": {
+        "suppression_auc": {
           "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "Fraction of edited outputs where the target concept is absent."
+          "coefficient": 1.0,
+          "description": "Mean over concepts and over k = 1 .. depth/2 of the fraction of the concept removed (1 - concept strength) when the top-k ranked blocks receive the neutral prompt. Area under the paper's suppression-vs-K curve."
         },
-        "conditional_target_suppression": {
-          "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "Target removal rate restricted to examples where the clean output contained the target."
-        },
-        "neutral_anchor_replacement": {
+        "removal_rate_at_40pct": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Fraction of edited outputs whose foreground is closest to the neutral object anchor rather than another concept color."
+          "description": "Fraction of generations whose concept is judged absent (strength < 0.5) when the top 40% of blocks receive the neutral prompt (the paper's main operating point)."
         },
-        "clean_target_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Gating/constraint metric: clean outputs must contain the target often enough for suppression to be meaningful."
-        },
-        "context_preservation": {
+        "surrounding_preservation": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Average preservation of non-target shape and background factors after intervention."
-        },
-        "shape_preservation": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Edited-output accuracy for the requested shape factor."
-        },
-        "background_preservation": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Edited-output accuracy for the requested background factor."
+          "description": "Constraint: mean strength of the other concepts of the same generator when the blocks selected for the target concept (top-k, k = 1 .. depth/2) receive the neutral prompt in their prompts. Measures collateral removal of surrounding knowledge."
         }
       },
       "results": {
-        "random_blocks": {
+        "attention_contribution": {
+          "type": "proposed",
+          "suppression_auc": 0.6,
+          "removal_rate_at_40pct": 0.6,
+          "surrounding_preservation": 0.7
+        },
+        "random_ranking": {
           "type": "baseline",
-          "target_suppression": 0.014,
-          "conditional_target_suppression": 0.000,
-          "neutral_anchor_replacement": 0.319,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.53,
-          "shape_preservation": 0.40,
-          "background_preservation": 0.65
+          "suppression_auc": 0.3,
+          "removal_rate_at_40pct": 0.3,
+          "surrounding_preservation": 0.7
         },
         "least_contribution": {
           "type": "baseline",
-          "target_suppression": 0.001,
-          "conditional_target_suppression": 0.000,
-          "neutral_anchor_replacement": 0.181,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.54,
-          "shape_preservation": 0.38,
-          "background_preservation": 0.71
-        },
-        "attention_contribution": {
-          "type": "proposed",
-          "target_suppression": 0.53,
-          "conditional_target_suppression": 0.507,
-          "neutral_anchor_replacement": 1.000,
-          "clean_target_accuracy": 0.80,
-          "context_preservation": 0.61,
-          "shape_preservation": 0.56,
-          "background_preservation": 0.67
-        }
-      }
-    },
-    "paper_pixart_style_bruteforce_k6": {
-      "description": "Paper Appendix B.2 comparison on PixArt-alpha style localization at K=6. Included as the reported-paper reference; this scaled reproduction does not score this full PixArt experiment.",
-      "weight": 0.3,
-      "primary_metric": "csd_score_drop",
-      "metrics": {
-        "clip_score_before": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Initial CLIP score before prompt intervention."
-        },
-        "clip_score_after": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "CLIP score after style-removal intervention."
-        },
-        "clip_score_drop": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "CLIP score reduction after intervention."
-        },
-        "csd_score_before": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Initial CSD style score before prompt intervention."
-        },
-        "csd_score_after": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "CSD style score after intervention."
-        },
-        "csd_score_drop": {
-          "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "CSD style score reduction after intervention."
-        },
-        "localization_trials": {
-          "higher_is_better": false,
-          "coefficient": -0.6,
-          "description": "Number of block-window evaluations needed to select the intervention."
-        }
-      },
-      "results": {
-        "brute_force": {
-          "type": "baseline",
-          "clip_score_before": 0.2255,
-          "clip_score_after": 0.2023,
-          "clip_score_drop": 0.0232,
-          "csd_score_before": 0.8481,
-          "csd_score_after": 0.7669,
-          "csd_score_drop": 0.0812,
-          "localization_trials": 28
-        },
-        "attention_contribution": {
-          "type": "proposed",
-          "clip_score_before": 0.2255,
-          "clip_score_after": 0.2061,
-          "clip_score_drop": 0.0194,
-          "csd_score_before": 0.8481,
-          "csd_score_after": 0.7781,
-          "csd_score_drop": 0.0700,
-          "localization_trials": 1
+          "suppression_auc": 0.15,
+          "removal_rate_at_40pct": 0.1,
+          "surrounding_preservation": 0.75
         }
       }
     }

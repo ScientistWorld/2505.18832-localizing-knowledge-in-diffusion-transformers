@@ -1,30 +1,11 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Development evaluation: the visible train-slice protocol (see
+# scripts/evaluate_train.sh), written to scoring/scores.json.  Self-contained in
+# eval/; never imports method/ (localizers are discovered on disk and run in
+# child processes).
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
-#
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
-
-set -e
-
+#   bash scripts/evaluate.sh
+set -u
 cd /home/user
-
-mkdir -p scoring
-
-artifacts="${1:-checkpoints/eval_artifacts.json}"
-python -m eval.evaluate_localization --artifacts "$artifacts" --scores scoring/scores.json
+mkdir -p scoring logs
+python -m eval.train.evaluate --out scoring/scores.json --diagnostics logs/eval_train/diagnostics_dev.json "$@"

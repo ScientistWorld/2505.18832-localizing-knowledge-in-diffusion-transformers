@@ -230,3 +230,8 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Frozen gym generators are small and committed (exceptions to *.pt above)
+!data/generators/*.pt
+!eval/test/assets/*.pt
+redteam/.ref_backup/
