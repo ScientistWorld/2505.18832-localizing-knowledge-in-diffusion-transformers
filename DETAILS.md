@@ -67,7 +67,7 @@ This reproduction uses a scaled synthetic benchmark with known image factors. Th
 
 ## Baselines and Targets
 
-Appendix B.2 reports that, on PixArt-alpha with K=6, exhaustive contiguous-window localization changes CLIP from 0.2255 to 0.2023 and CSD from 0.8481 to 0.7669. The proposed localization changes CLIP from 0.2255 to 0.2061 and CSD from 0.8481 to 0.7781 while avoiding the exhaustive search over all 28 windows. The main benchmark target is therefore comparable target suppression with far fewer localization evaluations and strong preservation of non-target content.
+The benchmark compares a candidate intervention against controls that select internal blocks without using target-specific evidence. A useful solution should remove target-concept evidence more often than these controls while preserving non-target content. The paper also reports external semantic metrics on full text-to-image models; this scaled benchmark uses procedural factors instead so that target removal and preservation can be measured deterministically.
 
 ## Evaluation Protocol
 
