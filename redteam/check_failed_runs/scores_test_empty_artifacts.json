@@ -1,0 +1,8 @@
+{
+  "slice": "test",
+  "experiments": {
+    "synthetic_lock_localization": {
+      "results": {}
+    }
+  }
+}

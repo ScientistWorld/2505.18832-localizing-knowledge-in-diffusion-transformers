@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate.py", line 214, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 201, in main
+    "results": {name: evaluate_run(methods[name]) for name in method_names}
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 127, in evaluate_run
+    records = select_test_records(records)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 122, in select_test_records
+    raise ValueError("test split is empty; artifacts need at least one scorable record")
+ValueError: test split is empty; artifacts need at least one scorable record

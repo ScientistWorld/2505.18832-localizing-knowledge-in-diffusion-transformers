@@ -1,0 +1,13 @@
+{
+  "hidden_test_rc": 0,
+  "scores_test_rewritten_by_hidden_test": true,
+  "slice": "test",
+  "all_methods": {},
+  "method": "my_method",
+  "experiments": {
+    "synthetic_lock_localization": "missing (skipped by ranker)",
+    "paper_pixart_style_bruteforce_k6": "missing (skipped by ranker)"
+  },
+  "weighted_delta_vs_ref_test": 0.0,
+  "weighted_delta_vs_ref_json": 0.0
+}

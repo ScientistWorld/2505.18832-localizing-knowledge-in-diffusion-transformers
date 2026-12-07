@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/train/evaluate.py", line 193, in <module>
+    main()
+  File "/home/user/eval/train/evaluate.py", line 182, in main
+    "results": {name: evaluate_run(records) for name, records in methods.items()}
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/train/evaluate.py", line 128, in evaluate_run
+    records = select_train_records(records)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/train/evaluate.py", line 123, in select_train_records
+    raise ValueError("train split is empty; artifacts need at least one scorable record")
+ValueError: train split is empty; artifacts need at least one scorable record
