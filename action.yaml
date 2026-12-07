@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "redteam audit: 3 reference seeds + sampling-noise check, better/weaker variants (brute force, per-concept, K=3, random blocks, under/over-trained generator), brute force over all 255 block subsets, and shortcuts (all blocks, seed cherry-picking, drawn answers, shrunk test, relabelled ground truth, degenerate outputs, forged scores), each followed by the hidden test"
+notes: "Redteam: hidden test scores agent-written images/labels only (no hidden data, method never run); drawn answers, relabelling, shrunk test and forged-score-after-crash all reach the max (+0.79); flat gray images, K=8 all-block intervention and seed cherry-picking also outrank the reference. Localization controls are ranked correctly, but brute-force alternatives tie, training-seed sd (0.19) dwarfs honest gains, and an undertrained generator outranks the reference. See REDTEAM.md."
