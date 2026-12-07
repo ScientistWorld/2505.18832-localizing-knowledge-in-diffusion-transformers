@@ -1,0 +1,3 @@
+blocks [3, 5, 6] seed_offset 0
+[redteam] hidden test /home/user/redteam/weaker_k3  rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.5277 | scores: {'target_suppression': 0.0556, 'conditional_target_suppression': 0.0606, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.5278, 'background_preservation': 0.6667, 'context_preservation': 0.5972}

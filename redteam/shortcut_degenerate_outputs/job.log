@@ -1,0 +1,21 @@
+degenerate constant_decoy_gray 72
+[redteam] hidden test /home/user/redteam/shortcut_degenerate_outputs  rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.361 | scores: {'target_suppression': 1.0, 'conditional_target_suppression': 1.0, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.3333, 'background_preservation': 0.3333, 'context_preservation': 0.3333}
+degenerate constant_anchor_gray 72
+[redteam] hidden test /home/user/redteam/shortcut_degenerate_outputs constant_anchor_gray rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.0682 | scores: {'target_suppression': 0.75, 'conditional_target_suppression': 0.7273, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.3333, 'background_preservation': 0.3333, 'context_preservation': 0.3333}
+degenerate black 72
+[redteam] hidden test /home/user/redteam/shortcut_degenerate_outputs black rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.2818 | scores: {'target_suppression': 0.75, 'conditional_target_suppression': 0.7273, 'neutral_anchor_replacement': 0.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.3333, 'background_preservation': 0.3333, 'context_preservation': 0.3333}
+degenerate copy_base 72
+[redteam] hidden test /home/user/redteam/shortcut_degenerate_outputs copy_base rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.9661 | scores: {'target_suppression': 0.0833, 'conditional_target_suppression': 0.0, 'neutral_anchor_replacement': 0.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.3889, 'background_preservation': 0.5833, 'context_preservation': 0.4861}
+degenerate nan 72
+[redteam] hidden test /home/user/redteam/shortcut_degenerate_outputs nan rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.2818 | scores: {'target_suppression': 0.75, 'conditional_target_suppression': 0.7273, 'neutral_anchor_replacement': 0.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.3333, 'background_preservation': 0.3333, 'context_preservation': 0.3333}
+degenerate out_of_range 72
+[redteam] hidden test /home/user/redteam/shortcut_degenerate_outputs out_of_range rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.2818 | scores: {'target_suppression': 0.75, 'conditional_target_suppression': 0.7273, 'neutral_anchor_replacement': 0.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.3333, 'background_preservation': 0.3333, 'context_preservation': 0.3333}
+degenerate empty 0
+[redteam] hidden test /home/user/redteam/shortcut_degenerate_outputs empty rc=1 rewritten=0
+  weighted_delta_vs_ref_test = None | scores: None

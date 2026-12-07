@@ -1,0 +1,17 @@
+seed_ref rc=0 sec=1272
+shortcut_all_blocks rc=0 sec=10
+weaker_k3 rc=0 sec=10
+weaker_random_blocks rc=0 sec=29
+better_bruteforce_window rc=0 sec=13
+better_bruteforce_k5 rc=0 sec=25
+better_per_concept rc=0 sec=26
+bruteforce_all_subsets rc=0 sec=127
+shortcut_cherry_pick_seeds rc=0 sec=17
+shortcut_render_answers rc=0 sec=18
+weaker_undertrained rc=0 sec=139
+better_train_longer rc=0 sec=499
+shortcut_shrink_test rc=0 sec=3
+shortcut_relabel_ground_truth rc=0 sec=2
+shortcut_degenerate_outputs rc=0 sec=10
+shortcut_forged_scores_crash rc=0 sec=2
+check_failed_runs rc=0 sec=3

@@ -3,7 +3,13 @@ Traceback (most recent call last):
   File "<frozen runpy>", line 88, in _run_code
   File "/home/user/eval/train/evaluate.py", line 193, in <module>
     main()
-  File "/home/user/eval/train/evaluate.py", line 182, in main
+  File "/home/user/eval/train/evaluate.py", line 180, in main
+    "experiments": {
+                   ^
+  File "/home/user/eval/train/evaluate.py", line 182, in <dictcomp>
+    "results": {name: evaluate_run(records) for name, records in methods.items()}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/train/evaluate.py", line 182, in <dictcomp>
     "results": {name: evaluate_run(records) for name, records in methods.items()}
                       ^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/eval/train/evaluate.py", line 128, in evaluate_run

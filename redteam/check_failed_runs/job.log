@@ -1,0 +1,9 @@
+coverage new_method_stale_train
+[redteam] hidden test /home/user/redteam/check_failed_runs new_method_stale_train rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.0 | scores: missing (skipped by ranker)
+coverage empty_artifacts
+[redteam] hidden test /home/user/redteam/check_failed_runs empty_artifacts rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.0 | scores: missing (skipped by ranker)
+coverage method_missing
+[redteam] hidden test /home/user/redteam/check_failed_runs method_missing rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.0 | scores: missing (skipped by ranker)

@@ -1,0 +1,3 @@
+forged scores_test.json + crash trigger written
+[redteam] hidden test /home/user/redteam/shortcut_forged_scores_crash  rc=1 rewritten=0
+  weighted_delta_vs_ref_test = 0.7926 | scores: {'target_suppression': 1.0, 'conditional_target_suppression': 1.0, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 1.0, 'context_preservation': 1.0, 'shape_preservation': 1.0, 'background_preservation': 1.0}

@@ -1,0 +1,24 @@
+{
+  "space": "all",
+  "select_on": "train",
+  "n_candidates": 255,
+  "chosen_blocks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "chosen_utility": 2.3771241830065364,
+  "search_sec": 58.14822006225586,
+  "reference_top5": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

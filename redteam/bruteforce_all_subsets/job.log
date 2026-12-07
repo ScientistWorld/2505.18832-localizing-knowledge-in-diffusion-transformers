@@ -1,0 +1,6 @@
+chosen [0, 1, 2, 3, 4, 5, 6, 7] utility 2.3771241830065364 of 255 candidates in 58.1 s
+[redteam] hidden test /home/user/redteam/bruteforce_all_subsets  rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.1932 | scores: {'target_suppression': 0.7222, 'conditional_target_suppression': 0.697, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.5, 'background_preservation': 0.6667, 'context_preservation': 0.5833}
+chosen [2, 3, 4, 5, 6] utility 2.092892156862745 of 218 candidates in 49.2 s
+[redteam] hidden test /home/user/redteam/bruteforce_all_subsets kle5 rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.0336 | scores: {'target_suppression': 0.5, 'conditional_target_suppression': 0.5455, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.4444, 'background_preservation': 0.6667, 'context_preservation': 0.5556}

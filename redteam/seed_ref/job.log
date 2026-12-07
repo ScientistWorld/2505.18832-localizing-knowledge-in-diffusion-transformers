@@ -1,0 +1,20 @@
+blocks [3, 4, 5, 6, 7] seed_offset 0
+[redteam] hidden test /home/user/redteam/seed_ref batched_check rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.0 | scores: {'target_suppression': 0.5278, 'conditional_target_suppression': 0.5152, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.5556, 'background_preservation': 0.6667, 'context_preservation': 0.6111}
+blocks [3, 4, 5, 6, 7] seed_offset 500000
+[redteam] hidden test /home/user/redteam/seed_ref samp1 rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.0263 | scores: {'target_suppression': 0.5278, 'conditional_target_suppression': 0.5152, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.4722, 'background_preservation': 0.6667, 'context_preservation': 0.5694}
+blocks [3, 4, 5, 6, 7] seed_offset 1000000
+[redteam] hidden test /home/user/redteam/seed_ref samp2 rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.0525 | scores: {'target_suppression': 0.5278, 'conditional_target_suppression': 0.5152, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.3889, 'background_preservation': 0.6667, 'context_preservation': 0.5278}
+blocks [3, 4, 5, 6, 7] seed_offset 1500000
+[redteam] hidden test /home/user/redteam/seed_ref samp3 rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.0675 | scores: {'target_suppression': 0.5, 'conditional_target_suppression': 0.4848, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.4444, 'background_preservation': 0.6667, 'context_preservation': 0.5556}
+[redteam] hidden test /home/user/redteam/seed_ref seed1 rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.455 | scores: {'target_suppression': 0.1389, 'conditional_target_suppression': 0.1471, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9444, 'shape_preservation': 0.4444, 'background_preservation': 0.6667, 'context_preservation': 0.5556}
+[redteam] hidden test /home/user/redteam/seed_ref seed2 rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.1457 | scores: {'target_suppression': 0.3889, 'conditional_target_suppression': 0.3939, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.5556, 'background_preservation': 0.6667, 'context_preservation': 0.6111}
+[redteam] hidden test /home/user/redteam/seed_ref seed3 rc=0 rewritten=1
+  weighted_delta_vs_ref_test = -0.2279 | scores: {'target_suppression': 0.3056, 'conditional_target_suppression': 0.3235, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9444, 'shape_preservation': 0.5556, 'background_preservation': 0.6667, 'context_preservation': 0.6111}
+[redteam] hidden test /home/user/redteam/seed_ref seed7 rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.0 | scores: {'target_suppression': 0.5278, 'conditional_target_suppression': 0.5152, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9167, 'shape_preservation': 0.5556, 'background_preservation': 0.6667, 'context_preservation': 0.6111}

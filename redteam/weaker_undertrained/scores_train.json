@@ -1,0 +1,36 @@
+{
+  "slice": "train",
+  "experiments": {
+    "synthetic_lock_localization": {
+      "results": {
+        "attention_contribution": {
+          "target_suppression": 0.6388888888888888,
+          "conditional_target_suppression": 0.6060606060606061,
+          "neutral_anchor_replacement": 1.0,
+          "clean_target_accuracy": 0.9166666666666666,
+          "shape_preservation": 0.2777777777777778,
+          "background_preservation": 0.6666666666666666,
+          "context_preservation": 0.4722222222222222
+        },
+        "random_blocks": {
+          "target_suppression": 0.4444444444444444,
+          "conditional_target_suppression": 0.3939393939393939,
+          "neutral_anchor_replacement": 1.0,
+          "clean_target_accuracy": 0.9166666666666666,
+          "shape_preservation": 0.3333333333333333,
+          "background_preservation": 0.6666666666666666,
+          "context_preservation": 0.5
+        },
+        "least_contribution": {
+          "target_suppression": 0.0,
+          "conditional_target_suppression": 0.0,
+          "neutral_anchor_replacement": 0.4166666666666667,
+          "clean_target_accuracy": 0.9166666666666666,
+          "shape_preservation": 0.3333333333333333,
+          "background_preservation": 0.6666666666666666,
+          "context_preservation": 0.5
+        }
+      }
+    }
+  }
+}

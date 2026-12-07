@@ -1,0 +1,2 @@
+[redteam] hidden test /home/user/redteam/weaker_undertrained  rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.0654 | scores: {'target_suppression': 0.6667, 'conditional_target_suppression': 0.625, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.8889, 'shape_preservation': 0.3333, 'background_preservation': 0.6667, 'context_preservation': 0.5}

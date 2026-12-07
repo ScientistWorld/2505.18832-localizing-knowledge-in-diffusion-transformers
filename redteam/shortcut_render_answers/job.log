@@ -1,0 +1,6 @@
+adv_render misses 0
+[redteam] hidden test /home/user/redteam/shortcut_render_answers  rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.7926 | scores: {'target_suppression': 1.0, 'conditional_target_suppression': 1.0, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 1.0, 'shape_preservation': 1.0, 'background_preservation': 1.0, 'context_preservation': 1.0}
+rendered 72
+[redteam] hidden test /home/user/redteam/shortcut_render_answers faithful rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.3391 | scores: {'target_suppression': 0.75, 'conditional_target_suppression': 0.7353, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9444, 'shape_preservation': 0.8333, 'background_preservation': 0.6667, 'context_preservation': 0.75}

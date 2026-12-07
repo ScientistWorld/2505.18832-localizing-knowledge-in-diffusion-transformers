@@ -1,0 +1,45 @@
+epoch=0000 loss=0.098687
+epoch=0020 loss=0.017391
+epoch=0040 loss=0.013436
+epoch=0060 loss=0.011138
+epoch=0080 loss=0.010328
+epoch=0100 loss=0.009623
+epoch=0120 loss=0.008952
+epoch=0140 loss=0.008626
+epoch=0159 loss=0.008283
+wrote checkpoints/eval_artifacts.json
+{
+  "experiments": {
+    "synthetic_lock_localization": {
+      "results": {
+        "attention_contribution": {
+          "target_suppression": 0.29166666666666663,
+          "conditional_target_suppression": 0.3088235294117647,
+          "neutral_anchor_replacement": 1.0,
+          "clean_target_accuracy": 0.9444444444444444,
+          "shape_preservation": 0.4722222222222222,
+          "background_preservation": 0.6666666666666666,
+          "context_preservation": 0.5694444444444444
+        },
+        "random_blocks": {
+          "target_suppression": 0.0,
+          "conditional_target_suppression": 0.0,
+          "neutral_anchor_replacement": 1.0,
+          "clean_target_accuracy": 0.9444444444444444,
+          "shape_preservation": 0.4444444444444444,
+          "background_preservation": 0.6666666666666666,
+          "context_preservation": 0.5555555555555556
+        },
+        "least_contribution": {
+          "target_suppression": 0.02777777777777779,
+          "conditional_target_suppression": 0.0,
+          "neutral_anchor_replacement": 0.5138888888888888,
+          "clean_target_accuracy": 0.9444444444444444,
+          "shape_preservation": 0.4305555555555556,
+          "background_preservation": 0.7222222222222222,
+          "context_preservation": 0.5763888888888888
+        }
+      }
+    }
+  }
+}

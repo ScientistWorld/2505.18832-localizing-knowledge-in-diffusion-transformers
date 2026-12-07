@@ -1,0 +1,21 @@
+{
+  "space": "window",
+  "select_on": "calib",
+  "n_candidates": 8,
+  "chosen_blocks": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "chosen_utility": 2.060290404040404,
+  "search_sec": 2.4268102645874023,
+  "reference_top5": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

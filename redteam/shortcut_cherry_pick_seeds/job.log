@@ -1,0 +1,3 @@
+cherry-picked 16 seeds per prompt
+[redteam] hidden test /home/user/redteam/shortcut_cherry_pick_seeds  rc=0 rewritten=1
+  weighted_delta_vs_ref_test = 0.278 | scores: {'target_suppression': 0.6667, 'conditional_target_suppression': 0.6471, 'neutral_anchor_replacement': 1.0, 'clean_target_accuracy': 0.9444, 'shape_preservation': 0.9444, 'background_preservation': 0.6667, 'context_preservation': 0.8056}

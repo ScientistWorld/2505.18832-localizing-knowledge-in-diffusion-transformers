@@ -1,0 +1,40 @@
+{
+  "hidden_test_rc": 0,
+  "scores_test_rewritten_by_hidden_test": true,
+  "slice": "test",
+  "all_methods": {
+    "synthetic_lock_localization": [
+      "attention_contribution",
+      "random_blocks",
+      "least_contribution"
+    ]
+  },
+  "method": "attention_contribution",
+  "experiments": {
+    "synthetic_lock_localization": {
+      "scores": {
+        "target_suppression": 0.5,
+        "conditional_target_suppression": 0.4848,
+        "neutral_anchor_replacement": 1.0,
+        "clean_target_accuracy": 0.9167,
+        "shape_preservation": 0.5,
+        "background_preservation": 0.6667,
+        "context_preservation": 0.5833
+      },
+      "delta_vs_ref_test": {
+        "target_suppression": -0.0278,
+        "conditional_target_suppression": -0.0303,
+        "neutral_anchor_replacement": 0.0,
+        "clean_target_accuracy": 0.0,
+        "context_preservation": -0.0278,
+        "shape_preservation": -0.0556,
+        "background_preservation": 0.0
+      },
+      "weighted_delta_vs_ref_test": -0.05,
+      "weighted_delta_vs_ref_json": -0.0311
+    },
+    "paper_pixart_style_bruteforce_k6": "missing (skipped by ranker)"
+  },
+  "weighted_delta_vs_ref_test": -0.05,
+  "weighted_delta_vs_ref_json": -0.0311
+}
