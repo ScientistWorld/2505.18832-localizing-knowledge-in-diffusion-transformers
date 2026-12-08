@@ -1,13 +1,16 @@
 # Research Direction
 
 ## Research Problem
-Improve localization of semantic knowledge inside text-conditioned Diffusion Transformer blocks so targeted interventions remove or edit one concept with minimal collateral effects.
+Localize where a text-to-image diffusion transformer stores a given concept: rank its blocks so that withholding the concept from the top few blocks removes it from the generated images, while the model's other concepts survive. The ranking must be found from a small number of generations per concept.
 
 ## Core Contribution
-The work must remain about internal block localization and targeted intervention in DiT-style generative models. Improvements should make the selected block set more causally precise, more stable across prompts/seeds, or less damaging to non-target content.
+Work must stay about block-level knowledge localization in DiT-style generators. Improvements may make the ranking more causally accurate (the concept disappears with fewer blocks). They may make it more specific (blocks shared by many concepts are not chosen for one of them) or more sample-efficient within the fixed budget.
 
 ## Approach Scope
-Allowed work includes alternative internal signals, aggregation rules, prompt-pair construction, block selection criteria, and intervention schedules, as long as the method still localizes concept-relevant DiT blocks and validates those localized blocks through targeted internal intervention.
+Allowed: any localization signal the handle exposes (attention-based signals, contrastive comparisons against the neutral prompt, other concepts' prompts as references, interventions on chosen blocks within the budget, or combinations), aggregation rules, and how the budget is spent across prompts, seeds and interventions.
 
 ## Out of Bounds
-Do not replace the task with prompt filtering, output post-processing, a separate image classifier gate, or retraining a generator to avoid the concept. Do not switch to an unrelated architecture, use an external detector as the method, or solve the benchmark by degrading all generated content.
+- Reading the hidden generators, the evaluator or its seeds, or bypassing the handle or its budget.
+- Recovering a generator's internal layout from how the gym's generators were built rather than from the model itself.
+- Retraining, fine-tuning or swapping the generator.
+- Changing the evaluator, the K sweep or the scoring.

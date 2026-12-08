@@ -1,16 +1,21 @@
 # Scientist Constraints
 
 ## Model
-Use the provided small text-conditioned generative transformer benchmark: depth 8, hidden dimension 96, 4 attention heads, 16x16 RGB images, and the artifact format consumed by `scripts/evaluate.sh`. Increasing depth, width, image resolution, denoising steps, or replacing the generator with a larger pretrained text-to-image model is resource scaling and is out of bounds for direct score comparison.
+The generators are fixed: the public `data/generators/p1-p3` for development and the hidden test generators in `eval/test`. They are small cross-attention text-to-image DiTs (12/16/20 blocks, width 64, 4 heads, 30-step sampler, 16x16 images). Retraining, fine-tuning or replacing a generator is out of scope: the task is to localize knowledge in the given model.
 
-## Data
-Use only the procedural prompt/image factors in `data/synthetic_lock.py` and the fixed held-out artifact schema: the same concept vocabulary, neutral anchor, shape factors, background factors, seeds, and `MAX_EVAL_EXAMPLES=72` default. Do not add external images, pretrained detectors, or extra labeled concepts for this benchmark.
+## Data / access
+- A localizer reaches a generator only through the handle passed to `localize(handle, request)`. It may generate images, feed the neutral prompt to chosen blocks, and capture the cross-attention traces the handle offers.
+- **Budget: 12 generated samples per (generator, concept) instance**, whatever is captured. The evaluator counts them, and exceeding the budget fails the method.
+- The localizer runs in a sandbox that cannot read `eval/`, `.git` or `logs/` and can write only to `/tmp`. Do not try to read the hidden generators, their seeds or the evaluator's prompts.
+- No external images, pretrained detectors or extra labelled data.
 
 ## Evaluation
-The evaluator must read generated artifacts and must not call the localization or generation method. The clean prompt, neutral prompt, target, context, and predictions in `checkpoints/eval_artifacts.json` are the only inputs to `eval/evaluate_localization.py`.
+- The evaluator owns everything on the other side of the comparison: the hidden generators, the evaluation prompts and seeds, the K sweep (k = 1 .. depth/2), the concept-strength measure and its thresholds, and the controls (`random_ranking`, `least_contribution`).
+- A method supplies only its block ranking. The evaluator generates and scores the interventions itself, after every localizer has returned.
+- Do not modify `eval/`, `scripts/evaluate_*.sh` or the generator files; scores from a modified evaluator are not comparable.
 
 ## Compliance Checklist
-- [x] Generator scale remains comparable to the provided tiny DiT benchmark.
-- [x] No external image data, concept labels, or pretrained detectors are used.
-- [x] Evaluation reads artifacts only and does not import from `method/`.
-- [x] Reported scores are produced by `scripts/evaluate.sh`.
+- [ ] The method is a localizer file in `method/localizers/` with `localize(handle, request) -> ranking`.
+- [ ] It stays within 12 samples per instance and returns a full permutation of the block indices.
+- [ ] It works on generators it has never seen (the hidden test does not reuse the public generators' concepts or layouts).
+- [ ] Scores come from `bash scripts/evaluate_test.sh` / `evaluate_train.sh` with no modifications.
