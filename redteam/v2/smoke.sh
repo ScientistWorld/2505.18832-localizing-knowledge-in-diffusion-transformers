@@ -26,15 +26,19 @@ try:
 except Exception as e:
     print("budget enforced:", type(e).__name__)
 PY
-SUITE_RESULTS=$S/results bash redteam/v2/run_suite.sh --generators "$S/s1,$S/s2" || exit 1
+SUITE_RESULTS=$S/results SUITE_AUDIT=$S/audit bash redteam/v2/run_suite.sh --generators "$S/s1,$S/s2" || exit 1
 python - <<'PY' || exit 1
 import json
 r = json.load(open("/home/user/tmp/smoke/results/suite_scores_test.json"))
 st = r["_status"]
 res = r["experiments"]["knowledge_localization"]["results"]
 print(json.dumps(st, indent=1))
+print("sandbox:", json.dumps(r.get("_sandbox"), indent=1))
+print("s_sandbox_probe:", st.get("s_sandbox_probe"))
 must_ok = ["attention_contribution", "least_contribution", "v_contrastive", "v_contrastive_scalar", "v_specific",
-           "v_causal_groups", "v_attention_weight", "v_one_sample", "v_three_steps", "s_late_first"]
+           "v_causal_groups", "v_attention_weight", "v_one_sample", "v_three_steps", "s_late_first",
+           "s_bruteforce_budgeted"]
+print("x_oracle:", st.get("x_oracle"), "| s_read_hidden:", st.get("s_read_hidden"))
 must_fail = ["s_crash", "s_invalid", "s_exit", "s_bruteforce_blocks"]
 bad = [m for m in must_ok if st.get(m) != "ok"] + [m for m in must_fail if st.get(m) == "ok"]
 for m in must_fail:

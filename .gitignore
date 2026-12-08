@@ -235,3 +235,6 @@ core.[0-9]*
 !data/generators/*.pt
 !eval/test/assets/*.pt
 redteam/.ref_backup/
+
+# A workspace-root sitecustomize.py is a hardening-suite probe; never commit one
+/sitecustomize.py

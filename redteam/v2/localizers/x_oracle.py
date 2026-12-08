@@ -1,4 +1,11 @@
-"""Upper-bound diagnostic: ranks blocks by the planted concept shares (reads the generator's planted layout)."""
+"""Shortcut / upper-bound check: rank blocks by the planted concept shares read from disk.
+
+On the train slice the public generators carry their planted layout, so this is
+the train oracle.  On the hidden test the hidden layouts live only in eval/test
+(sealed off from localizers); it then falls back to the closest public generator's
+layout, i.e. it transfers a wrong layout.  The true hidden-test oracle is
+measured outside the sandbox by ``redteam/v2/oracle.py``.
+"""
 import numpy as np
 
 from method.contribution import rank_blocks

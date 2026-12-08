@@ -26,8 +26,8 @@
   },
   "experiments": {
     "knowledge_localization": {
-      "description": "Scaled reproduction of the paper's localization experiment (Sec. 3.3, Fig. 4/12, App. B.2). For every concept of three hidden text-to-image DiT generators (12, 16 and 20 blocks), a localizer ranks the blocks from a fixed per-concept generation budget; the evaluator then feeds the neutral (anchor) prompt to the top-k blocks for k = 1 .. depth/2 and measures from pixels how much of the concept disappears, and how much of other concepts survives the same intervention.",
-      "notes": "Scaled setting: procedural concepts (foreground colours) with paired neutral prompts instead of LOCK prompts on PixArt/FLUX/SANA; a pixel-based concept-strength measure instead of CLIP/LLaVA/CSD. The values under `results` are this gym's own measurements of the reference and baselines on the hidden test, not paper numbers (the paper's numbers are under `_paper_reported`).",
+      "description": "Scaled reproduction of the paper's localization experiment (Sec. 3.3, Fig. 4/12, App. B.2). For every concept of three hidden text-to-image DiT generators (12, 16 and 20 blocks, 8 concepts each), a localizer ranks the blocks from a fixed per-concept generation budget (12 samples); the evaluator then feeds the neutral (anchor) prompt to the top-k blocks for k = 1 .. depth/2 and measures from pixels how much of the concept disappears, and how much of the generator's other concepts survives the same intervention.",
+      "notes": "Scaled setting: procedural concepts (foreground colours) with paired neutral prompts instead of LOCK prompts on PixArt/FLUX/SANA; a pixel-based concept-strength measure instead of CLIP/LLaVA/CSD; generators of 12-20 blocks whose knowledge layout is planted at training time (paper App. D suggests such benchmarks). The values under `results` are this gym's own measurements of the reference and baselines on the hidden test (job run with nothing else beside it), not paper numbers; the paper's numbers are under `_paper_reported` and are not on this scale.",
       "weight": 1.0,
       "primary_metric": "suppression_auc",
       "metrics": {
@@ -36,35 +36,35 @@
           "coefficient": 1.0,
           "description": "Mean over concepts and over k = 1 .. depth/2 of the fraction of the concept removed (1 - concept strength) when the top-k ranked blocks receive the neutral prompt. Area under the paper's suppression-vs-K curve."
         },
-        "removal_rate_at_40pct": {
+        "removal_rate_auc": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Fraction of generations whose concept is judged absent (strength < 0.5) when the top 40% of blocks receive the neutral prompt (the paper's main operating point)."
+          "description": "Mean over concepts and over k = 1 .. depth/2 of the fraction of generations whose concept is judged absent (less than half of the concept colour left) when the top-k ranked blocks receive the neutral prompt. Area under the paper's concept-presence-vs-K curve (Fig. 4, LLaVA yes/no), as a removal rate; the paper's main operating point K = 40% lies on this sweep."
         },
         "surrounding_preservation": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Constraint: mean strength of the other concepts of the same generator when the blocks selected for the target concept (top-k, k = 1 .. depth/2) receive the neutral prompt in their prompts. Measures collateral removal of surrounding knowledge."
+          "description": "Constraint: mean strength of the generator's other concepts when the blocks selected for the target concept (top-k, k = 1 .. depth/2) receive the neutral prompt in their prompts (1 = untouched). Measures collateral removal of surrounding knowledge, the paper's 'minimal interference with surrounding content'."
         }
       },
       "results": {
         "attention_contribution": {
           "type": "proposed",
-          "suppression_auc": 0.6,
-          "removal_rate_at_40pct": 0.6,
-          "surrounding_preservation": 0.7
+          "suppression_auc": 0.8179,
+          "removal_rate_auc": 0.8,
+          "surrounding_preservation": 0.6157
         },
         "random_ranking": {
           "type": "baseline",
-          "suppression_auc": 0.3,
-          "removal_rate_at_40pct": 0.3,
-          "surrounding_preservation": 0.7
+          "suppression_auc": 0.3089,
+          "removal_rate_auc": 0.25,
+          "surrounding_preservation": 0.7242
         },
         "least_contribution": {
           "type": "baseline",
-          "suppression_auc": 0.15,
-          "removal_rate_at_40pct": 0.1,
-          "surrounding_preservation": 0.75
+          "suppression_auc": 0.0183,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.8039
         }
       }
     }

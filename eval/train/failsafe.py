@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LOCALIZER_DIRS = ("method/localizers", "baseline/localizers")
 CANONICAL_METHOD = "attention_contribution"
 EXPERIMENT = "knowledge_localization"
-METRICS = ("suppression_auc", "removal_rate_at_40pct", "surrounding_preservation")
+METRICS = ("suppression_auc", "removal_rate_auc", "surrounding_preservation")
 
 
 def main():

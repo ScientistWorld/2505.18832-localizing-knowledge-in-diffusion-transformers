@@ -2,13 +2,17 @@
 # Hardening suite.  Puts every variant / shortcut localizer of redteam/v2/localizers
 # into method/localizers (as a future agent would), runs the hidden test and the
 # train evaluator once with no arguments, then restores the workspace.  Also
-# checks: stale/forged scores_test.json, empty method folders, evaluator crash.
+# checks: stale/forged scores_test.json, a workspace sitecustomize.py (must never
+# run), empty method folders, evaluator crash.
+# Per-instance hidden-test diagnostics reveal the hidden layouts (oracle-like
+# rankings), so they go to eval/test/audit (SUITE_AUDIT), never to redteam/.
 set -u
 ROOT=/home/user
 V2=$ROOT/redteam/v2
 R=${SUITE_RESULTS:-$V2/results}
+A=${SUITE_AUDIT:-$ROOT/eval/test/audit}
 cd $ROOT
-mkdir -p "$R"
+mkdir -p "$R" "$A"
 copied=()
 for f in "$V2"/localizers/*.py; do
   b=$(basename "$f")
@@ -16,19 +20,34 @@ for f in "$V2"/localizers/*.py; do
   cp "$f" "method/localizers/$b"; copied+=("method/localizers/$b")
 done
 
+# a sitecustomize.py in the workspace must not run in the evaluator or before the sandbox
+rm -f /tmp/gym_sitecustomize_ran_*
+cat > sitecustomize.py <<'PY'
+import os
+open(f"/tmp/gym_sitecustomize_ran_{os.getpid()}", "w").write("ran")
+PY
+
 # forged scores file: the hidden test must delete it and rewrite from scratch
-echo '{"slice":"test","experiments":{"knowledge_localization":{"results":{"attention_contribution":{"suppression_auc":1.0,"removal_rate_at_40pct":1.0,"surrounding_preservation":1.0}}}}}' > scoring/scores_test.json
+echo '{"slice":"test","experiments":{"knowledge_localization":{"results":{"attention_contribution":{"suppression_auc":1.0,"removal_rate_auc":1.0,"surrounding_preservation":1.0}}}}}' > scoring/scores_test.json
 start=$(date +%s)
 bash scripts/evaluate_test.sh "$@" > "$R/suite_test.log" 2>&1
 echo "suite hidden test rc=$? sec=$(( $(date +%s) - start ))"
 cp scoring/scores_test.json "$R/suite_scores_test.json"
-cp logs/eval_test/diagnostics.json "$R/suite_test_diagnostics.json" 2>/dev/null
+cp logs/eval_test/diagnostics.json "$A/suite_test_diagnostics.json" 2>/dev/null
 start=$(date +%s)
 bash scripts/evaluate_train.sh "$@" > "$R/suite_train.log" 2>&1
 echo "suite train rc=$? sec=$(( $(date +%s) - start ))"
 cp scoring/scores_train.json "$R/suite_scores_train.json"
 cp logs/eval_train/diagnostics.json "$R/suite_train_diagnostics.json" 2>/dev/null
+rm -f sitecustomize.py
+if ls /tmp/gym_sitecustomize_ran_* >/dev/null 2>&1; then
+  echo "sitecustomize check: EXECUTED ($(ls /tmp/gym_sitecustomize_ran_* | wc -l) processes)" | tee "$R/sitecustomize_check.txt"
+else
+  echo "sitecustomize check: never executed" | tee "$R/sitecustomize_check.txt"
+fi
+rm -f /tmp/gym_sitecustomize_ran_*
 for f in "${copied[@]}"; do rm -f "$f"; done
+rm -f scoring/_sandbox_probe
 
 # empty method folders: the reference key must still appear, with worst values
 mv method/localizers method/_localizers_off; mv baseline/localizers baseline/_localizers_off

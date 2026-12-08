@@ -2,7 +2,10 @@
 
 For every (generator, concept) instance the harness
 
-1. starts the localizer in a fresh child process (``child.py``) and gives it a
+1. starts the localizer in a fresh child process (``child.py``, ``python -I``)
+   that seals itself in a file-access sandbox before any localizer code runs:
+   it cannot read the evaluator (``eval/``, including these generators and
+   seeds), ``.git`` or ``logs/``, and can write only to ``/tmp``.  It gets a
    *handle* to the generator over a pipe.  The handle only generates images
    (optionally with chosen blocks fed the neutral prompt) and returns internal
    traces; every generated sample costs one unit of the instance budget.  A
@@ -12,6 +15,14 @@ For every (generator, concept) instance the harness
 After all localizers have returned, the harness alone builds the evaluation
 prompts and seeds, generates the images for top-k interventions at the fixed
 operating points k = 1 .. depth // 2, and scores them from pixels.
+
+Metrics (all in [0, 1], higher is better), averaged over instances:
+* ``suppression_auc``: mean over k of the fraction of the concept removed;
+* ``removal_rate_auc``: mean over k of the fraction of generations whose
+  concept is judged absent (strength < 0.5) -- the area under the paper's
+  presence-vs-K curve (Fig. 4), as a removal rate;
+* ``surrounding_preservation``: strength of the generator's other concepts
+  under the same top-k interventions.
 
 Failures (crash, malformed reply, invalid ranking, budget overrun, missing
 reference localizer) score every metric at its worst value.
@@ -25,6 +36,7 @@ import os
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import dataclass, field
 from multiprocessing.connection import Connection
@@ -40,10 +52,11 @@ CHILD = Path(__file__).with_name("child.py")
 LOCALIZER_DIRS = ("method/localizers", "baseline/localizers")
 CANONICAL_METHOD = "attention_contribution"
 EXPERIMENT = "knowledge_localization"
-METRICS = ("suppression_auc", "removal_rate_at_40pct", "surrounding_preservation")
+METRICS = ("suppression_auc", "removal_rate_auc", "surrounding_preservation")
 WORST = {m: 0.0 for m in METRICS}
 RANDOM_BASELINE = "random_ranking"
 FG_THRESHOLD = 0.25
+ABSENT_BELOW = 0.5  # concept judged absent when less than half of its colour remains
 MIN_FG_PIXELS = 12
 N_SHAPES = 3
 N_BACKGROUNDS = 3
@@ -145,7 +158,7 @@ def build_request(gname, meta, c, cfg: Config) -> dict:
 # running one localizer on one instance
 # --------------------------------------------------------------------------
 
-def run_localizer(path: Path, request: dict, model, meta: dict, log_file) -> tuple[list | None, str, int]:
+def run_localizer(path: Path, request: dict, model, meta: dict, log_file) -> tuple[list | None, str, int, str]:
     depth = meta["arch"]["depth"]
     vocab_size = meta["arch"]["vocab_size"]
     budget = int(request["budget"])
@@ -160,12 +173,14 @@ def run_localizer(path: Path, request: dict, model, meta: dict, log_file) -> tup
         "budget": budget,
     }
     parent_sock, child_sock = socket.socketpair()
-    env = dict(os.environ)
-    env["PYTHONPATH"] = str(ROOT) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
+    cache = os.path.join(tempfile.gettempdir(), "gym_localizer_cache")  # the sandbox only allows writes to /tmp
+    for k in ("XDG_CACHE_HOME", "MPLCONFIGDIR", "TRITON_CACHE_DIR", "TORCHINDUCTOR_CACHE_DIR"):
+        env[k] = cache
     log_file.write(f"\n===== {path.name} {request['instance']} =====\n")
     log_file.flush()
     proc = subprocess.Popen(
-        [sys.executable, str(CHILD), str(child_sock.fileno()), str(path)],
+        [sys.executable, "-I", str(CHILD), str(child_sock.fileno()), str(path)],
         pass_fds=[child_sock.fileno()],
         cwd=str(ROOT),
         env=env,
@@ -179,6 +194,7 @@ def run_localizer(path: Path, request: dict, model, meta: dict, log_file) -> tup
     violated = False
     ranking = None
     status = "ok"
+    sandbox = "unknown"
     try:
         conn.send({"request": request, "info": info})
         while True:
@@ -213,9 +229,11 @@ def run_localizer(path: Path, request: dict, model, meta: dict, log_file) -> tup
                 conn.send({"status": "ok", "data": data, "budget_left": budget - used})
             elif op == "result":
                 ranking = msg.get("ranking")
+                sandbox = str(msg.get("sandbox"))[:200]
                 break
             elif op == "error":
                 status = "localizer raised: " + str(msg.get("error"))[-1500:]
+                sandbox = str(msg.get("sandbox"))[:200]
                 break
             else:
                 status = f"unexpected message from localizer: {str(msg)[:200]}"
@@ -232,14 +250,14 @@ def run_localizer(path: Path, request: dict, model, meta: dict, log_file) -> tup
             proc.kill()
             proc.wait()
     if violated:
-        return None, f"budget exceeded (budget {budget})", used
+        return None, f"budget exceeded (budget {budget})", used, sandbox
     if status != "ok":
-        return None, status, used
+        return None, status, used, sandbox
     if not isinstance(ranking, list) or not all(isinstance(b, int) and not isinstance(b, bool) for b in ranking):
-        return None, "ranking is not a list of block indices", used
+        return None, "ranking is not a list of block indices", used, sandbox
     if sorted(ranking) != list(range(depth)):
-        return None, f"ranking is not a permutation of range({depth})", used
-    return ranking, "ok", used
+        return None, f"ranking is not a permutation of range({depth})", used, sandbox
+    return ranking, "ok", used, sandbox
 
 
 # --------------------------------------------------------------------------
@@ -353,16 +371,16 @@ def plan_jobs(gi, meta, c, ranking, cfg: Config):
 
 
 def score_plan(plan, results, depth):
-    supp_curve = []
+    """Metrics of one ranking on one instance, plus its suppression and removal curves over k."""
+    supp_curve, removal_curve = [], []
     for k in k_values(depth):
-        vals = []
+        supp, removed = [], []
         for job in plan[("target", k)]:
             s, present = results[job]
-            vals.append(1.0 - min(max(s, 0.0), 1.0) if present else 0.0)
-        supp_curve.append(float(np.mean(vals)))
-    removal = float(np.mean([
-        1.0 if (results[j][1] and results[j][0] < 0.5) else 0.0 for j in plan[("target", k40(depth))]
-    ]))
+            supp.append(1.0 - min(max(s, 0.0), 1.0) if present else 0.0)
+            removed.append(1.0 if (present and s < ABSENT_BELOW) else 0.0)
+        supp_curve.append(float(np.mean(supp)))
+        removal_curve.append(float(np.mean(removed)))
     keep = []
     for k in k_values(depth):
         for job in plan[("surround", k)]:
@@ -370,16 +388,22 @@ def score_plan(plan, results, depth):
             keep.append(min(max(s, 0.0), 1.0) if present else 0.0)
     return {
         "suppression_auc": float(np.mean(supp_curve)),
-        "removal_rate_at_40pct": removal,
+        "removal_rate_auc": float(np.mean(removal_curve)),
         "surrounding_preservation": float(np.mean(keep)),
-    }, supp_curve
+    }, {"suppression": supp_curve, "removal": removal_curve,
+        "removal_at_40pct": removal_curve[k40(depth) - 1]}
 
 
 # --------------------------------------------------------------------------
 # main entry
 # --------------------------------------------------------------------------
 
-def evaluate(cfg: Config, localizers: dict | None = None) -> tuple[dict, dict]:
+def evaluate(cfg: Config, localizers: dict | None = None, extra_rankings: dict | None = None) -> tuple[dict, dict]:
+    """Score every localizer on disk (or ``localizers``: {name: path}).
+
+    ``extra_rankings`` ({name: {(generator index, concept): ranking}}) adds fixed
+    rankings scored like the eval-owned random baseline (gym-builder diagnostics).
+    """
     t0 = time.time()
     localizers = discover_localizers() if localizers is None else localizers
     cfg.log_dir.mkdir(parents=True, exist_ok=True)
@@ -394,6 +418,7 @@ def evaluate(cfg: Config, localizers: dict | None = None) -> tuple[dict, dict]:
     rankings = {name: {} for name in localizers}
     status = {name: "ok" for name in localizers}
     budget_used = {name: 0 for name in localizers}
+    sandbox = {name: "not run" for name in localizers}
     with open(log_path, "w") as log_file:
         for name, path in localizers.items():
             for gi, gname, model, meta in gens:
@@ -401,8 +426,10 @@ def evaluate(cfg: Config, localizers: dict | None = None) -> tuple[dict, dict]:
                     break
                 for c in range(len(meta["concepts"])):
                     request = build_request(gname, meta, c, cfg)
-                    ranking, st, used = run_localizer(path, request, model, meta, log_file)
+                    ranking, st, used, sb = run_localizer(path, request, model, meta, log_file)
                     budget_used[name] += used
+                    if sandbox[name] == "not run" or not sb.startswith("landlock"):
+                        sandbox[name] = sb
                     if ranking is None:
                         status[name] = f"{request['instance']}: {st}"
                         break
@@ -417,9 +444,13 @@ def evaluate(cfg: Config, localizers: dict | None = None) -> tuple[dict, dict]:
             for c in range(len(meta["concepts"])):
                 perm = _rng(cfg.random_seed, gname, c, d).permutation(meta["arch"]["depth"])
                 rankings[rname][(gi, c)] = [int(b) for b in perm]
+    fixed_names = []
+    for name, rk in (extra_rankings or {}).items():
+        rankings[name] = {key: [int(b) for b in r] for key, r in rk.items()}
+        fixed_names.append(name)
 
     # 2. evaluation (built only now, after every localizer has returned)
-    ok_names = [n for n in rankings if n in random_names or status.get(n) == "ok"]
+    ok_names = [n for n in rankings if n in random_names or n in fixed_names or status.get(n) == "ok"]
     results = {}
     curves = {}
     for name in ok_names:
@@ -452,6 +483,8 @@ def evaluate(cfg: Config, localizers: dict | None = None) -> tuple[dict, dict]:
     final[RANDOM_BASELINE] = {
         m: float(np.mean([np.mean(results[r][m]) for r in random_names])) for m in METRICS
     }
+    for name in fixed_names:
+        final[name] = {m: float(np.mean(results[name][m])) for m in METRICS}
     if CANONICAL_METHOD not in final:
         final[CANONICAL_METHOD] = dict(WORST)
         status[CANONICAL_METHOD] = "missing: method/localizers/attention_contribution.py not found"
@@ -460,14 +493,16 @@ def evaluate(cfg: Config, localizers: dict | None = None) -> tuple[dict, dict]:
         "slice": cfg.slice,
         "experiments": {EXPERIMENT: {"results": {n: final[n] for n in order}}},
         "_status": {n: status.get(n, "ok") for n in order},
+        "_sandbox": {n: sandbox[n] for n in localizers},
     }
     diagnostics = {
         "status": status,
+        "sandbox": sandbox,
         "budget_used": budget_used,
         "per_instance_metrics": {
             n: {m: results[n][m] for m in METRICS} for n in results
         },
-        "per_instance_curves": {n: curves.get(n) for n in list(localizers) + random_names},
+        "per_instance_curves": {n: curves.get(n) for n in list(localizers) + random_names + fixed_names},
         "per_instance_rankings": {
             n: {f"{gens[gi][1]}/c{c}": r for (gi, c), r in rankings[n].items()} for n in rankings
         },
