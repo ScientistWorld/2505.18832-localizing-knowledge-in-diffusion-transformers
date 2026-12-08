@@ -238,3 +238,6 @@ redteam/.ref_backup/
 
 # A workspace-root sitecustomize.py is a hardening-suite probe; never commit one
 /sitecustomize.py
+
+# Evaluator temp outputs (replaced atomically into scoring/scores_*.json)
+scoring/.scores_*.partial.json

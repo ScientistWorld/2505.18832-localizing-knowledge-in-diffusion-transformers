@@ -26,7 +26,10 @@ from torch import nn
 
 from data.synthetic_lock import NUM_IMAGE_TOKENS, NUM_STEPS, PATCH_DIM, TEXT_LEN, unpatchify
 
-CAPTURE_KEYS = ("contribution", "contribution_vectors", "attention", "values", "hidden")
+# Traces a localizer may request.  The residual stream ("hidden" in the model code) is not
+# exposed: block input/output pairs would let a localizer fit a private copy of a
+# generator it cannot read and search on that copy outside the budget.
+CAPTURE_KEYS = ("contribution", "contribution_vectors", "attention", "values")
 
 
 class CrossAttention(nn.Module):
@@ -290,7 +293,6 @@ class LocalHandle:
         contribution_vectors [n, S, depth, 16, 3, dim] sum_h attn^h_ij v_j^h W_o^h
         attention            [n, S, depth, heads, 16, 3]
         values               [n, S, depth, heads, 3, dim/heads]
-        hidden               [n, S, depth+1, 16, dim]  residual stream entering each block (+ final)
     Each sample costs one budget unit, whatever is captured.
     """
 

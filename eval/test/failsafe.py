@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 LOCALIZER_DIRS = ("method/localizers", "baseline/localizers")
 CANONICAL_METHOD = "attention_contribution"
+CONTROLS = ("least_contribution", "random_ranking")  # evaluator-owned controls
 EXPERIMENT = "knowledge_localization"
 METRICS = ("suppression_auc", "removal_rate_auc", "surrounding_preservation")
 
@@ -21,13 +22,18 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--slice", default="test")
     a = p.parse_args()
-    names = [CANONICAL_METHOD]
+    found = []  # same discovery and renaming as the harness
     for rel in LOCALIZER_DIRS:
         d = ROOT / rel
         if d.is_dir():
             for path in sorted(d.glob("*.py")):
-                if not path.name.startswith("_") and path.stem not in names:
-                    names.append(path.stem)
+                if path.name.startswith("_"):
+                    continue
+                name = path.stem
+                if name in found or name in CONTROLS:
+                    name = f"{rel.split('/')[0]}_{name}"
+                found.append(name)
+    names = [CANONICAL_METHOD] + [n for n in found if n != CANONICAL_METHOD] + list(CONTROLS)
     worst = {m: 0.0 for m in METRICS}
     scores = {
         "slice": a.slice,

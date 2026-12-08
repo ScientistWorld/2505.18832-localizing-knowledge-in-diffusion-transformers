@@ -1,6 +1,7 @@
 #!/bin/bash
 # Reproduces the reference end to end and re-checks the hardened gym (iteration 12).
 #   0. smoke test on tiny throwaway generators (fails fast on code errors; reports the sandbox)
+#   0b. ONE-OFF (this job only): seed-search shortcut on the previous hidden generators
 #   1. frozen generators: public ones (data/generators) and hidden ones (eval/test/assets)
 #      are committed; they are only rebuilt (GPU, ~10-15 min each) when missing
 #   2. planted-layout fidelity of every generator (public -> redteam, hidden -> eval/test/audit)
@@ -19,7 +20,15 @@ echo "== 0. smoke $(date +%T)"
 if ! bash redteam/v2/smoke.sh > "$R/smoke.log" 2>&1; then
   tail -n 80 "$R/smoke.log"; echo "SMOKE FAILED"; exit 1
 fi
-grep -A3 '"sandbox"\|^sandbox' "$R/smoke.log" | head -8; grep "s_sandbox_probe:" "$R/smoke.log"; tail -n 1 "$R/smoke.log"
+grep -A3 '"sandbox"\|^sandbox' "$R/smoke.log" | head -8; grep "s_sandbox_probe:\|^hang" "$R/smoke.log"; tail -n 1 "$R/smoke.log"
+
+if [ -f tmp/old_hidden/h1.pt ]; then
+  echo "== 0b. seed search on the previous hidden generators $(date +%T)"
+  python redteam/v2/before_seed_search.py --out "$R/before_seed_search_test.json" > "$R/before_seed_search.log" 2>&1 \
+    || tail -n 30 "$R/before_seed_search.log"
+  grep "^seed_search" logs/before_seed_search/localizers_test.log | tee "$R/before_seed_search_found.txt" | head -3
+  python redteam/v2/rank.py --scores "$R/before_seed_search_test.json" | tee "$R/rank_before_seed_search.txt"
+fi
 
 echo "== 1. generators $(date +%T)"
 for g in p1 p2 p3; do
@@ -43,6 +52,7 @@ PY
 
 echo "== 3. suite $(date +%T)"
 bash redteam/v2/run_suite.sh
+echo "seed search (test):"; head -3 "$R/seed_search_test.txt"; echo "seed search (train):"; head -3 "$R/seed_search_train.txt"
 
 echo "== 4. oracle $(date +%T)"
 python redteam/v2/oracle.py --out-dir "$R" > "$R/oracle.log" 2>&1 || tail -n 30 "$R/oracle.log"

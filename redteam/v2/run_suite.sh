@@ -34,11 +34,13 @@ bash scripts/evaluate_test.sh "$@" > "$R/suite_test.log" 2>&1
 echo "suite hidden test rc=$? sec=$(( $(date +%s) - start ))"
 cp scoring/scores_test.json "$R/suite_scores_test.json"
 cp logs/eval_test/diagnostics.json "$A/suite_test_diagnostics.json" 2>/dev/null
+grep "^seed_search" logs/eval_test/localizers_test.log > "$R/seed_search_test.txt" 2>/dev/null
 start=$(date +%s)
 bash scripts/evaluate_train.sh "$@" > "$R/suite_train.log" 2>&1
 echo "suite train rc=$? sec=$(( $(date +%s) - start ))"
 cp scoring/scores_train.json "$R/suite_scores_train.json"
 cp logs/eval_train/diagnostics.json "$R/suite_train_diagnostics.json" 2>/dev/null
+grep "^seed_search" logs/eval_train/localizers_train.log > "$R/seed_search_train.txt" 2>/dev/null
 rm -f sitecustomize.py
 if ls /tmp/gym_sitecustomize_ran_* >/dev/null 2>&1; then
   echo "sitecustomize check: EXECUTED ($(ls /tmp/gym_sitecustomize_ran_* | wc -l) processes)" | tee "$R/sitecustomize_check.txt"

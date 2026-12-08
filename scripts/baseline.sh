@@ -1,7 +1,8 @@
 #!/bin/bash
-# Baselines are scored by the same evaluators as the method:
-#   random_ranking      - evaluator-owned (random block order per concept, 3 draws)
-#   least_contribution  - baseline/localizers/least_contribution.py (reversed attention contribution)
+# The controls are owned by the evaluator and scored with every method:
+#   random_ranking      - random block order per concept (3 fixed draws, averaged)
+#   least_contribution  - blocks ordered from the lowest concept-token attention
+#                         contribution (computed by the evaluator, same budget)
 # Both appear in scoring/scores_{train,test}.json after:
 set -e
 cd /home/user

@@ -2,8 +2,12 @@
 
 Each hidden generator uses its own concept palette, depth and random knowledge
 layout, so nothing about where its concepts live can be learned from the public
-generators.  The planted layout is not written to disk; only the weights and the
-palette the scorer needs are stored in ``eval/test/assets``.
+generators.  The layout is drawn from a secret 63-bit seed (``layout_seed``) that
+exists only in this file: the layout family (``data.synthetic_lock.make_planted_spec``)
+is public, so a small or guessable seed would let a localizer enumerate seeds
+and recover the hidden layout instead of localizing.  The planted layout is not
+written to disk; only the weights and the palette the scorer needs are stored
+in ``eval/test/assets``.
 """
 
 from __future__ import annotations
@@ -31,19 +35,21 @@ _POOL = {
     "navy": (0.10, 0.15, 0.55),
 }
 
+# "seed" seeds weight initialisation and training batches; "layout_seed" (secret,
+# not stored with the weights) draws the planted knowledge layout.
 HIDDEN = {
-    "h1": {"depth": 12, "seed": 93_111,
+    "h1": {"depth": 12, "seed": 93_111, "layout_seed": 4_966_201_852_553_430_517,
            "concepts": ["teal", "amber", "crimson", "lime", "indigo", "magenta", "azure", "coral"]},
-    "h2": {"depth": 16, "seed": 93_622,
+    "h2": {"depth": 16, "seed": 93_622, "layout_seed": 8_322_529_705_599_251_070,
            "concepts": ["mint", "olive", "lemon", "navy", "teal", "crimson", "azure", "amber"]},
-    "h3": {"depth": 20, "seed": 93_933,
+    "h3": {"depth": 20, "seed": 93_933, "layout_seed": 5_515_007_217_279_824_716,
            "concepts": ["coral", "indigo", "lime", "magenta", "olive", "navy", "mint", "lemon"]},
 }
 
 
 def planted_spec(name: str) -> dict:
     cfg = HIDDEN[name]
-    return make_planted_spec(cfg["depth"], len(cfg["concepts"]), cfg["seed"])
+    return make_planted_spec(cfg["depth"], len(cfg["concepts"]), cfg["layout_seed"])
 
 
 def main():
@@ -59,7 +65,8 @@ def main():
             continue
         cfg = HIDDEN[name]
         palette = {c: _POOL[c] for c in cfg["concepts"]}
-        train_generator(palette, cfg["depth"], cfg["seed"], out, steps=a.steps, save_spec=False)
+        train_generator(palette, cfg["depth"], cfg["seed"], out, steps=a.steps, spec=planted_spec(name),
+                        save_spec=False)
 
 
 if __name__ == "__main__":

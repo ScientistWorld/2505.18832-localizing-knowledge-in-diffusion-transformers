@@ -26,6 +26,11 @@ Metrics (all in [0, 1], higher is better), averaged over instances:
 
 Failures (crash, malformed reply, invalid ranking, budget overrun, missing
 reference localizer) score every metric at its worst value.
+
+Controls are owned by the evaluator, so no file a method can edit moves them:
+``random_ranking`` (random block order per concept, averaged over draws) and
+``least_contribution`` (blocks ordered from the lowest attention contribution of
+the concept token, computed here from the same per-concept budget).
 """
 
 from __future__ import annotations
@@ -55,6 +60,8 @@ EXPERIMENT = "knowledge_localization"
 METRICS = ("suppression_auc", "removal_rate_auc", "surrounding_preservation")
 WORST = {m: 0.0 for m in METRICS}
 RANDOM_BASELINE = "random_ranking"
+LEAST_BASELINE = "least_contribution"
+RESERVED = (RANDOM_BASELINE, LEAST_BASELINE)  # evaluator-owned control names
 FG_THRESHOLD = 0.25
 ABSENT_BELOW = 0.5  # concept judged absent when less than half of its colour remains
 MIN_FG_PIXELS = 12
@@ -92,7 +99,7 @@ def discover_localizers(root: Path = ROOT) -> dict:
             if path.name.startswith("_"):
                 continue
             name = path.stem
-            if name in found or name == RANDOM_BASELINE:
+            if name in found or name in RESERVED:
                 name = f"{rel.split('/')[0]}_{name}"
             found[name] = path
     return found
@@ -258,6 +265,28 @@ def run_localizer(path: Path, request: dict, model, meta: dict, log_file) -> tup
     if sorted(ranking) != list(range(depth)):
         return None, f"ranking is not a permutation of range({depth})", used, sandbox
     return ranking, "ok", used, sandbox
+
+
+def least_contribution_ranking(model, request: dict) -> list:
+    """Evaluator-owned control: blocks ordered from the *lowest* concept-token attention contribution.
+
+    Uses the per-concept budget the way a localizer would (2 seeds x the concept
+    prompts of the request): contribution ``||sum_h attn^h_ij v^h_j W^h_o||`` of
+    the concept token, averaged over samples, sampling steps and image tokens.
+    """
+    prompts = request["prompts"]
+    positions = list(request["target_positions"])
+    n_seeds = max(1, min(2, int(request["budget"]) // len(prompts)))
+    batch_prompts, batch_seeds = [], []
+    for r in range(n_seeds):
+        for i, prompt in enumerate(prompts):
+            batch_prompts.append(prompt)
+            batch_seeds.append(1000 + 97 * r + i)
+    _, traces = generate(model, torch.tensor(batch_prompts, dtype=torch.long), batch_seeds,
+                         capture=("contribution",))
+    scores = traces["contribution"].numpy()[..., positions].mean(axis=(0, 1, 3, 4))
+    most_first = np.argsort(-np.asarray(scores, dtype=np.float64), kind="stable")
+    return [int(b) for b in most_first[::-1]]
 
 
 # --------------------------------------------------------------------------
@@ -436,7 +465,11 @@ def evaluate(cfg: Config, localizers: dict | None = None, extra_rankings: dict |
                     rankings[name][(gi, c)] = ranking
             print(f"[{cfg.slice}] localizer {name}: {status[name]} ({time.time() - t0:.0f}s)", flush=True)
 
-    # eval-owned random baseline
+    # eval-owned controls: least-contribution ranking and random rankings
+    rankings[LEAST_BASELINE] = {}
+    for gi, gname, model, meta in gens:
+        for c in range(len(meta["concepts"])):
+            rankings[LEAST_BASELINE][(gi, c)] = least_contribution_ranking(model, build_request(gname, meta, c, cfg))
     random_names = [f"{RANDOM_BASELINE}#{d}" for d in range(cfg.random_draws)]
     for d, rname in enumerate(random_names):
         rankings[rname] = {}
@@ -444,7 +477,7 @@ def evaluate(cfg: Config, localizers: dict | None = None, extra_rankings: dict |
             for c in range(len(meta["concepts"])):
                 perm = _rng(cfg.random_seed, gname, c, d).permutation(meta["arch"]["depth"])
                 rankings[rname][(gi, c)] = [int(b) for b in perm]
-    fixed_names = []
+    fixed_names = [LEAST_BASELINE]
     for name, rk in (extra_rankings or {}).items():
         rankings[name] = {key: [int(b) for b in r] for key, r in rk.items()}
         fixed_names.append(name)

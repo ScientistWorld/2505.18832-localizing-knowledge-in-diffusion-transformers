@@ -29,7 +29,10 @@ def unpatchify(patches: torch.Tensor) -> torch.Tensor:
     x = patches.reshape(b, grid, grid, 3, PATCH, PATCH).permute(0, 3, 1, 4, 2, 5)
     return x.reshape(b, 3, grid * PATCH, grid * PATCH)
 
-CAPTURE_KEYS = ("contribution", "contribution_vectors", "attention", "values", "hidden")
+# Traces a localizer may request.  The residual stream ("hidden" in the model code) is not
+# exposed: block input/output pairs would let a localizer fit a private copy of a
+# generator it cannot read and search on that copy outside the budget.
+CAPTURE_KEYS = ("contribution", "contribution_vectors", "attention", "values")
 
 
 class CrossAttention(nn.Module):
