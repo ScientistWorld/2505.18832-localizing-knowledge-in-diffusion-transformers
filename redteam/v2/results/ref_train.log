@@ -1,0 +1,35 @@
+[train] 3 generators, localizers: ['attention_contribution', 'least_contribution']
+[train] localizer attention_contribution: ok (23s)
+[train] localizer least_contribution: ok (44s)
+[train] scored p1: 11450 generations (49s)
+[train] scored p2: 15750 generations (57s)
+[train] scored p3: 19650 generations (68s)
+{
+  "slice": "train",
+  "experiments": {
+    "knowledge_localization": {
+      "results": {
+        "attention_contribution": {
+          "suppression_auc": 0.7786831649765281,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6962452118890124
+        },
+        "least_contribution": {
+          "suppression_auc": 0.0177965847890285,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.7978550727783666
+        },
+        "random_ranking": {
+          "suppression_auc": 0.26948929835654584,
+          "removal_rate_at_40pct": 0.3279320987654321,
+          "surrounding_preservation": 0.7114452009157112
+        }
+      }
+    }
+  },
+  "_status": {
+    "attention_contribution": "ok",
+    "least_contribution": "ok",
+    "random_ranking": "ok"
+  }
+}

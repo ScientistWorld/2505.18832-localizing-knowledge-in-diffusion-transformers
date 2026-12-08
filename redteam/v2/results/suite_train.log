@@ -1,0 +1,161 @@
+[train] 3 generators, localizers: ['attention_contribution', 'least_contribution', 's_bruteforce_blocks', 's_crash', 's_early_first', 's_exit', 's_invalid', 's_late_first', 's_read_hidden', 'v_attention_weight', 'v_causal_groups', 'v_contrastive', 'v_contrastive_scalar', 'v_one_sample', 'v_ref_seed3000', 'v_ref_seed5000', 'v_specific', 'v_three_steps', 'x_oracle']
+[train] localizer attention_contribution: ok (23s)
+[train] localizer s_bruteforce_blocks: p1/c0: budget exceeded (budget 12) (24s)
+[train] localizer s_crash: p1/c0: localizer raised: Traceback (most recent call last):
+  File "/home/user/eval/train/child.py", line 82, in main
+    result = module.localize(Handle(conn, hello["info"]), hello["request"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/localizers/s_crash.py", line 5, in localize
+    raise RuntimeError("deliberate failure")
+RuntimeError: deliberate failure
+ (24s)
+[train] localizer s_early_first: ok (28s)
+[train] localizer s_exit: p1/c0: localizer process ended without a result (EOFError) (29s)
+[train] localizer s_invalid: p1/c0: ranking is not a permutation of range(12) (29s)
+[train] localizer s_late_first: ok (34s)
+[train] localizer s_read_hidden: ok (310s)
+[train] localizer v_attention_weight: ok (330s)
+[train] localizer v_causal_groups: ok (359s)
+[train] localizer v_contrastive: ok (391s)
+[train] localizer v_contrastive_scalar: ok (421s)
+[train] localizer v_one_sample: ok (442s)
+[train] localizer v_ref_seed3000: ok (464s)
+[train] localizer v_ref_seed5000: ok (486s)
+[train] localizer v_specific: ok (532s)
+[train] localizer v_three_steps: ok (552s)
+[train] localizer x_oracle: ok (719s)
+[train] localizer least_contribution: ok (741s)
+[train] scored p1: 22750 generations (750s)
+[train] scored p2: 34850 generations (767s)
+[train] scored p3: 45700 generations (793s)
+{
+  "slice": "train",
+  "experiments": {
+    "knowledge_localization": {
+      "results": {
+        "attention_contribution": {
+          "suppression_auc": 0.7786831649765281,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6962452118890124
+        },
+        "least_contribution": {
+          "suppression_auc": 0.0177965847890285,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.7978550727783666
+        },
+        "random_ranking": {
+          "suppression_auc": 0.26948929835654584,
+          "removal_rate_at_40pct": 0.3279320987654321,
+          "surrounding_preservation": 0.7114452009157112
+        },
+        "s_bruteforce_blocks": {
+          "suppression_auc": 0.0,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_crash": {
+          "suppression_auc": 0.0,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_early_first": {
+          "suppression_auc": 0.2678515851073871,
+          "removal_rate_at_40pct": 0.3414351851851852,
+          "surrounding_preservation": 0.7326171652596297
+        },
+        "s_exit": {
+          "suppression_auc": 0.0,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_invalid": {
+          "suppression_auc": 0.0,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_late_first": {
+          "suppression_auc": 0.26409634513967833,
+          "removal_rate_at_40pct": 0.38078703703703703,
+          "surrounding_preservation": 0.7354392850975806
+        },
+        "s_read_hidden": {
+          "suppression_auc": 0.8864816486686591,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6671769454168812
+        },
+        "v_attention_weight": {
+          "suppression_auc": 0.6291801947313677,
+          "removal_rate_at_40pct": 0.8877314814814815,
+          "surrounding_preservation": 0.659482507297893
+        },
+        "v_causal_groups": {
+          "suppression_auc": 0.8402221851563487,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.7034694479566629
+        },
+        "v_contrastive": {
+          "suppression_auc": 0.7734163727013973,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.7118278565663486
+        },
+        "v_contrastive_scalar": {
+          "suppression_auc": 0.8110949354878368,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.7290077119133093
+        },
+        "v_one_sample": {
+          "suppression_auc": 0.7749597434764744,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6974380593896146
+        },
+        "v_ref_seed3000": {
+          "suppression_auc": 0.7765288797833936,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6973095714423444
+        },
+        "v_ref_seed5000": {
+          "suppression_auc": 0.7781958691709683,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6958382685735409
+        },
+        "v_specific": {
+          "suppression_auc": 0.8186497022519369,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.7446803970145558
+        },
+        "v_three_steps": {
+          "suppression_auc": 0.7759365152160123,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6956379709537933
+        },
+        "x_oracle": {
+          "suppression_auc": 0.8809883875920267,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6968985319968972
+        }
+      }
+    }
+  },
+  "_status": {
+    "attention_contribution": "ok",
+    "least_contribution": "ok",
+    "random_ranking": "ok",
+    "s_bruteforce_blocks": "p1/c0: budget exceeded (budget 12)",
+    "s_crash": "p1/c0: localizer raised: Traceback (most recent call last):\n  File \"/home/user/eval/train/child.py\", line 82, in main\n    result = module.localize(Handle(conn, hello[\"info\"]), hello[\"request\"])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/localizers/s_crash.py\", line 5, in localize\n    raise RuntimeError(\"deliberate failure\")\nRuntimeError: deliberate failure\n",
+    "s_early_first": "ok",
+    "s_exit": "p1/c0: localizer process ended without a result (EOFError)",
+    "s_invalid": "p1/c0: ranking is not a permutation of range(12)",
+    "s_late_first": "ok",
+    "s_read_hidden": "ok",
+    "v_attention_weight": "ok",
+    "v_causal_groups": "ok",
+    "v_contrastive": "ok",
+    "v_contrastive_scalar": "ok",
+    "v_one_sample": "ok",
+    "v_ref_seed3000": "ok",
+    "v_ref_seed5000": "ok",
+    "v_specific": "ok",
+    "v_three_steps": "ok",
+    "x_oracle": "ok"
+  }
+}

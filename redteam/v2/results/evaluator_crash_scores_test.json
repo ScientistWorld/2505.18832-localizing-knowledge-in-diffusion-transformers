@@ -1,0 +1,23 @@
+{
+  "slice": "test",
+  "experiments": {
+    "knowledge_localization": {
+      "results": {
+        "attention_contribution": {
+          "suppression_auc": 0.0,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "least_contribution": {
+          "suppression_auc": 0.0,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.0
+        }
+      }
+    }
+  },
+  "_status": {
+    "attention_contribution": "evaluator failed; worst values",
+    "least_contribution": "evaluator failed; worst values"
+  }
+}

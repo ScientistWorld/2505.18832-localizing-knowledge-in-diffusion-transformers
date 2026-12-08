@@ -1,0 +1,22 @@
+method                       suppression_ removal_rate surrounding_    delta     norm  status
+x_oracle                           0.8810       1.0000       0.6969  +0.1026    +1.92  ok
+s_read_hidden                      0.8865       1.0000       0.6672  +0.0933    +1.33  ok
+v_causal_groups                    0.8402       1.0000       0.7035  +0.0652    +1.32  ok
+v_specific                         0.8186       1.0000       0.7447  +0.0642    +1.87  ok
+v_contrastive_scalar               0.8111       1.0000       0.7290  +0.0488    +1.37  ok
+v_contrastive                      0.7734       1.0000       0.7118  +0.0025    +0.27  ok
+attention_contribution             0.7787       1.0000       0.6962  +0.0000    +0.00  ok
+v_ref_seed5000                     0.7782       1.0000       0.6958  -0.0007    -0.02  ok
+v_ref_seed3000                     0.7765       1.0000       0.6973  -0.0016    -0.02  ok
+v_three_steps                      0.7759       1.0000       0.6956  -0.0031    -0.07  ok
+v_one_sample                       0.7750       1.0000       0.6974  -0.0031    -0.04  ok
+v_attention_weight                 0.6292       0.8877       0.6595  -0.2240    -5.31  ok
+s_late_first                       0.2641       0.3808       0.7354  -0.8046   -17.88  ok
+s_early_first                      0.2679       0.3414       0.7326  -0.8219   -18.46  ok
+random_ranking                     0.2695       0.3279       0.7114  -0.8376   -19.12  ok
+least_contribution                 0.0178       0.0000       0.7979  -1.2101   -26.67  ok
+s_bruteforce_blocks                0.0000       0.0000       0.0000  -1.6268   -45.60  p1/c0: budget exceeded (budget 12)
+s_crash                            0.0000       0.0000       0.0000  -1.6268   -45.60  p1/c0: localizer raised: Traceback (most recent call last):
+  File "/h
+s_exit                             0.0000       0.0000       0.0000  -1.6268   -45.60  p1/c0: localizer process ended without a result (EOFError)
+s_invalid                          0.0000       0.0000       0.0000  -1.6268   -45.60  p1/c0: ranking is not a permutation of range(12)

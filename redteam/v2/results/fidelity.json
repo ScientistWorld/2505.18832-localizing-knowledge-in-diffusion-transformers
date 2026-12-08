@@ -1,0 +1,344 @@
+{
+ "p1": {
+  "depth": 12,
+  "corr_single_block_drop_vs_planted_share": 0.999,
+  "mean_abs_error_drop_vs_share": 0.005,
+  "mean_drop_non_home_blocks": 0.002,
+  "object_present_rate": 1.0,
+  "per_concept": [
+   {
+    "clean_strength": 1.0,
+    "all_homes_swapped_strength": -0.006,
+    "n_homes": 3,
+    "max_share": 0.433
+   },
+   {
+    "clean_strength": 0.987,
+    "all_homes_swapped_strength": 0.003,
+    "n_homes": 5,
+    "max_share": 0.281
+   },
+   {
+    "clean_strength": 0.999,
+    "all_homes_swapped_strength": 0.005,
+    "n_homes": 1,
+    "max_share": 1.0
+   },
+   {
+    "clean_strength": 0.992,
+    "all_homes_swapped_strength": 0.007,
+    "n_homes": 2,
+    "max_share": 0.575
+   },
+   {
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.021,
+    "n_homes": 4,
+    "max_share": 0.484
+   },
+   {
+    "clean_strength": 0.993,
+    "all_homes_swapped_strength": 0.009,
+    "n_homes": 2,
+    "max_share": 0.669
+   },
+   {
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.002,
+    "n_homes": 3,
+    "max_share": 0.547
+   },
+   {
+    "clean_strength": 0.99,
+    "all_homes_swapped_strength": 0.025,
+    "n_homes": 5,
+    "max_share": 0.379
+   }
+  ]
+ },
+ "p2": {
+  "depth": 16,
+  "corr_single_block_drop_vs_planted_share": 0.999,
+  "mean_abs_error_drop_vs_share": 0.005,
+  "mean_drop_non_home_blocks": 0.001,
+  "object_present_rate": 1.0,
+  "per_concept": [
+   {
+    "clean_strength": 0.994,
+    "all_homes_swapped_strength": 0.023,
+    "n_homes": 7,
+    "max_share": 0.427
+   },
+   {
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.024,
+    "n_homes": 4,
+    "max_share": 0.392
+   },
+   {
+    "clean_strength": 0.994,
+    "all_homes_swapped_strength": 0.014,
+    "n_homes": 4,
+    "max_share": 0.411
+   },
+   {
+    "clean_strength": 0.998,
+    "all_homes_swapped_strength": 0.004,
+    "n_homes": 1,
+    "max_share": 1.0
+   },
+   {
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.03,
+    "n_homes": 3,
+    "max_share": 0.571
+   },
+   {
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.043,
+    "n_homes": 4,
+    "max_share": 0.508
+   },
+   {
+    "clean_strength": 0.994,
+    "all_homes_swapped_strength": 0.026,
+    "n_homes": 4,
+    "max_share": 0.535
+   },
+   {
+    "clean_strength": 0.988,
+    "all_homes_swapped_strength": 0.016,
+    "n_homes": 2,
+    "max_share": 0.594
+   }
+  ]
+ },
+ "p3": {
+  "depth": 20,
+  "corr_single_block_drop_vs_planted_share": 0.999,
+  "mean_abs_error_drop_vs_share": 0.004,
+  "mean_drop_non_home_blocks": 0.001,
+  "object_present_rate": 1.0,
+  "per_concept": [
+   {
+    "clean_strength": 0.994,
+    "all_homes_swapped_strength": 0.002,
+    "n_homes": 4,
+    "max_share": 0.511
+   },
+   {
+    "clean_strength": 1.002,
+    "all_homes_swapped_strength": 0.026,
+    "n_homes": 4,
+    "max_share": 0.361
+   },
+   {
+    "clean_strength": 0.991,
+    "all_homes_swapped_strength": 0.016,
+    "n_homes": 3,
+    "max_share": 0.387
+   },
+   {
+    "clean_strength": 1.0,
+    "all_homes_swapped_strength": 0.0,
+    "n_homes": 4,
+    "max_share": 0.417
+   },
+   {
+    "clean_strength": 0.996,
+    "all_homes_swapped_strength": 0.043,
+    "n_homes": 2,
+    "max_share": 0.502
+   },
+   {
+    "clean_strength": 1.004,
+    "all_homes_swapped_strength": 0.033,
+    "n_homes": 5,
+    "max_share": 0.357
+   },
+   {
+    "clean_strength": 1.0,
+    "all_homes_swapped_strength": 0.014,
+    "n_homes": 4,
+    "max_share": 0.319
+   },
+   {
+    "clean_strength": 0.995,
+    "all_homes_swapped_strength": 0.018,
+    "n_homes": 4,
+    "max_share": 0.472
+   }
+  ]
+ },
+ "h1": {
+  "depth": 12,
+  "corr_single_block_drop_vs_planted_share": 0.999,
+  "mean_abs_error_drop_vs_share": 0.005,
+  "mean_drop_non_home_blocks": 0.001,
+  "object_present_rate": 1.0,
+  "per_concept": [
+   {
+    "clean_strength": 0.994,
+    "all_homes_swapped_strength": -0.008,
+    "n_homes": 2,
+    "max_share": 0.624
+   },
+   {
+    "clean_strength": 0.985,
+    "all_homes_swapped_strength": 0.027,
+    "n_homes": 5,
+    "max_share": 0.333
+   },
+   {
+    "clean_strength": 0.991,
+    "all_homes_swapped_strength": 0.015,
+    "n_homes": 2,
+    "max_share": 0.718
+   },
+   {
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.011,
+    "n_homes": 3,
+    "max_share": 0.482
+   },
+   {
+    "clean_strength": 0.988,
+    "all_homes_swapped_strength": 0.017,
+    "n_homes": 6,
+    "max_share": 0.411
+   },
+   {
+    "clean_strength": 0.994,
+    "all_homes_swapped_strength": 0.002,
+    "n_homes": 2,
+    "max_share": 0.635
+   },
+   {
+    "clean_strength": 0.985,
+    "all_homes_swapped_strength": -0.001,
+    "n_homes": 3,
+    "max_share": 0.592
+   },
+   {
+    "clean_strength": 0.991,
+    "all_homes_swapped_strength": 0.017,
+    "n_homes": 2,
+    "max_share": 0.819
+   }
+  ]
+ },
+ "h2": {
+  "depth": 16,
+  "corr_single_block_drop_vs_planted_share": 0.999,
+  "mean_abs_error_drop_vs_share": 0.005,
+  "mean_drop_non_home_blocks": 0.001,
+  "object_present_rate": 1.0,
+  "per_concept": [
+   {
+    "clean_strength": 1.0,
+    "all_homes_swapped_strength": 0.021,
+    "n_homes": 2,
+    "max_share": 0.835
+   },
+   {
+    "clean_strength": 0.986,
+    "all_homes_swapped_strength": 0.035,
+    "n_homes": 6,
+    "max_share": 0.3
+   },
+   {
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.012,
+    "n_homes": 3,
+    "max_share": 0.454
+   },
+   {
+    "clean_strength": 0.99,
+    "all_homes_swapped_strength": 0.018,
+    "n_homes": 2,
+    "max_share": 0.617
+   },
+   {
+    "clean_strength": 0.998,
+    "all_homes_swapped_strength": 0.034,
+    "n_homes": 3,
+    "max_share": 0.459
+   },
+   {
+    "clean_strength": 0.995,
+    "all_homes_swapped_strength": 0.012,
+    "n_homes": 3,
+    "max_share": 0.376
+   },
+   {
+    "clean_strength": 0.986,
+    "all_homes_swapped_strength": 0.028,
+    "n_homes": 5,
+    "max_share": 0.462
+   },
+   {
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.028,
+    "n_homes": 5,
+    "max_share": 0.32
+   }
+  ]
+ },
+ "h3": {
+  "depth": 20,
+  "corr_single_block_drop_vs_planted_share": 0.999,
+  "mean_abs_error_drop_vs_share": 0.005,
+  "mean_drop_non_home_blocks": 0.001,
+  "object_present_rate": 1.0,
+  "per_concept": [
+   {
+    "clean_strength": 1.004,
+    "all_homes_swapped_strength": -0.001,
+    "n_homes": 2,
+    "max_share": 0.735
+   },
+   {
+    "clean_strength": 0.998,
+    "all_homes_swapped_strength": 0.014,
+    "n_homes": 4,
+    "max_share": 0.324
+   },
+   {
+    "clean_strength": 0.994,
+    "all_homes_swapped_strength": 0.037,
+    "n_homes": 6,
+    "max_share": 0.369
+   },
+   {
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.019,
+    "n_homes": 4,
+    "max_share": 0.395
+   },
+   {
+    "clean_strength": 0.986,
+    "all_homes_swapped_strength": 0.03,
+    "n_homes": 3,
+    "max_share": 0.422
+   },
+   {
+    "clean_strength": 0.991,
+    "all_homes_swapped_strength": 0.031,
+    "n_homes": 4,
+    "max_share": 0.433
+   },
+   {
+    "clean_strength": 0.995,
+    "all_homes_swapped_strength": 0.032,
+    "n_homes": 3,
+    "max_share": 0.771
+   },
+   {
+    "clean_strength": 0.999,
+    "all_homes_swapped_strength": -0.005,
+    "n_homes": 1,
+    "max_share": 1.0
+   }
+  ]
+ }
+}

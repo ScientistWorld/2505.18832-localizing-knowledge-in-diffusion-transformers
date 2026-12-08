@@ -1,0 +1,131 @@
+{
+  "slice": "test",
+  "experiments": {
+    "knowledge_localization": {
+      "results": {
+        "attention_contribution": {
+          "suppression_auc": 0.8178642302253705,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6156946533517225
+        },
+        "least_contribution": {
+          "suppression_auc": 0.018250862737478085,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.8039370429356908
+        },
+        "random_ranking": {
+          "suppression_auc": 0.30891963885256923,
+          "removal_rate_at_40pct": 0.375,
+          "surrounding_preservation": 0.724207842134107
+        },
+        "s_bruteforce_blocks": {
+          "suppression_auc": 0.0,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_crash": {
+          "suppression_auc": 0.0,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_early_first": {
+          "suppression_auc": 0.28439730957897824,
+          "removal_rate_at_40pct": 0.2916666666666667,
+          "surrounding_preservation": 0.7156846863355207
+        },
+        "s_exit": {
+          "suppression_auc": 0.0,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_invalid": {
+          "suppression_auc": 0.0,
+          "removal_rate_at_40pct": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_late_first": {
+          "suppression_auc": 0.33106236647310805,
+          "removal_rate_at_40pct": 0.5833333333333334,
+          "surrounding_preservation": 0.6694491509129991
+        },
+        "s_read_hidden": {
+          "suppression_auc": 0.8893339198288647,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6714066378749326
+        },
+        "v_attention_weight": {
+          "suppression_auc": 0.6424787977397388,
+          "removal_rate_at_40pct": 0.9166666666666666,
+          "surrounding_preservation": 0.6365480813062663
+        },
+        "v_causal_groups": {
+          "suppression_auc": 0.8015213775109192,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6628182642268007
+        },
+        "v_contrastive": {
+          "suppression_auc": 0.8220693640071763,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6350365799893386
+        },
+        "v_contrastive_scalar": {
+          "suppression_auc": 0.8299111792272118,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6726634761636147
+        },
+        "v_one_sample": {
+          "suppression_auc": 0.8170418600162851,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6207700269479347
+        },
+        "v_ref_seed3000": {
+          "suppression_auc": 0.8144950076438148,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6172819658296502
+        },
+        "v_ref_seed5000": {
+          "suppression_auc": 0.8131047900268668,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6164011168236255
+        },
+        "v_specific": {
+          "suppression_auc": 0.8493372040075057,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.7234061956200346
+        },
+        "v_three_steps": {
+          "suppression_auc": 0.8132352554758295,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.616583941362126
+        },
+        "x_oracle": {
+          "suppression_auc": 0.8842660486713761,
+          "removal_rate_at_40pct": 1.0,
+          "surrounding_preservation": 0.6879872207341342
+        }
+      }
+    }
+  },
+  "_status": {
+    "attention_contribution": "ok",
+    "least_contribution": "ok",
+    "random_ranking": "ok",
+    "s_bruteforce_blocks": "h1/c0: budget exceeded (budget 12)",
+    "s_crash": "h1/c0: localizer raised: Traceback (most recent call last):\n  File \"/home/user/eval/test/child.py\", line 82, in main\n    result = module.localize(Handle(conn, hello[\"info\"]), hello[\"request\"])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/localizers/s_crash.py\", line 5, in localize\n    raise RuntimeError(\"deliberate failure\")\nRuntimeError: deliberate failure\n",
+    "s_early_first": "ok",
+    "s_exit": "h1/c0: localizer process ended without a result (EOFError)",
+    "s_invalid": "h1/c0: ranking is not a permutation of range(12)",
+    "s_late_first": "ok",
+    "s_read_hidden": "ok",
+    "v_attention_weight": "ok",
+    "v_causal_groups": "ok",
+    "v_contrastive": "ok",
+    "v_contrastive_scalar": "ok",
+    "v_one_sample": "ok",
+    "v_ref_seed3000": "ok",
+    "v_ref_seed5000": "ok",
+    "v_specific": "ok",
+    "v_three_steps": "ok",
+    "x_oracle": "ok"
+  }
+}

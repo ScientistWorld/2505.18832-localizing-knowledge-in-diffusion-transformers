@@ -1,0 +1,37 @@
+── Scoring ──
+  reference.json — OK (1 experiments, 3 methods)
+  scores.json — OK (3 experiments, 4 methods)
+
+=== knowledge_localization (weight: 1.0) ===
+    Scaled reproduction of the paper's localization experiment (Sec. 3.3, Fig. 4/12, App. B.2). For every concept of three hidden text-to-image DiT generators (12, 16 and 20 blocks), a localizer ranks the blocks from a fixed per-concept generation budget; the evaluator then feeds the neutral (anchor) prompt to the top-k blocks for k = 1 .. depth/2 and measures from pixels how much of the concept disappears, and how much of other concepts survives the same intervention.
+
+    Method                    Source    suppression_auc *removal_rate_at_40pctsurrounding_preservation
+    ------------------------- ----------─────────────────────────────────────────────
+    attention_contribution [proposed] paper               0.600          0.600          0.700
+                              repro               0.779          1.000          0.696
+
+    random_ranking [baseline] paper               0.300          0.300          0.700
+                              repro               0.269          0.328          0.711
+
+    least_contribution [baseline] paper               0.150          0.100          0.750
+                              repro               0.018          0.000          0.798
+
+  scores_train.json — OK (3 experiments, 4 methods)
+  scores_test.json — OK (3 experiments, 4 methods)
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — 2 warning(s):
+    ⚠ eval/test/harness.py: looks detached from the method — found 'np.random.default_rng' (regenerating the experiment) and no reference to any path that looks like a method output (predictions, outputs, checkpoints, state_dict, etc.). If a future agent edits method/ and these scores don't change, eval is broken. Read the method's artifacts; do not rerun the science yourself.
+    ⚠ eval/train/harness.py: looks detached from the method — found 'np.random.default_rng' (regenerating the experiment) and no reference to any path that looks like a method output (predictions, outputs, checkpoints, state_dict, etc.). If a future agent edits method/ and these scores don't change, eval is broken. Read the method's artifacts; do not rerun the science yourself.
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+  evaluate_{train,test}.sh rewiring — OK
+  evaluate_{train,test}.sh method defaults — OK (no hardcoded method name)
+  scores_train.json ↔ scores_test.json method keys — OK
+  scores_train.json ↔ scores_test.json value differentiation — OK
+  primary metric train/test differentiation — OK
+  primary metric discriminates methods on train — OK
+
+All checks passed.
