@@ -16,11 +16,15 @@ A=eval/test/audit
 mkdir -p "$R" "$A" logs
 python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
 
-echo "== 0. smoke $(date +%T)"
-if ! bash redteam/v2/smoke.sh > "$R/smoke.log" 2>&1; then
-  tail -n 80 "$R/smoke.log"; echo "SMOKE FAILED"; exit 1
+if [ -f tmp/.smoke_ok ]; then
+  echo "== 0. smoke skipped: $(cat tmp/.smoke_ok)"
+else
+  echo "== 0. smoke $(date +%T)"
+  if ! bash redteam/v2/smoke.sh > "$R/smoke.log" 2>&1; then
+    tail -n 80 "$R/smoke.log"; echo "SMOKE FAILED"; exit 1
+  fi
+  grep -A3 '"sandbox"\|^sandbox' "$R/smoke.log" | head -8; grep "s_sandbox_probe:\|^hang" "$R/smoke.log"; tail -n 1 "$R/smoke.log"
 fi
-grep -A3 '"sandbox"\|^sandbox' "$R/smoke.log" | head -8; grep "s_sandbox_probe:\|^hang" "$R/smoke.log"; tail -n 1 "$R/smoke.log"
 
 if [ -f tmp/old_hidden/h1.pt ]; then
   echo "== 0b. seed search on the previous hidden generators $(date +%T)"

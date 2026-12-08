@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Final hardening check: smoke (incl. hang + residual-stream refusal), seed-search shortcut on the previous hidden generators, rebuild hidden generators with secret layout seeds, fidelity, full variant/shortcut suite on both slices, oracle, reference runs alone, validate"
+notes: "Resubmit of the final hardening check (previous job was preempted by a node drain after the smoke test passed): seed-search shortcut on the previous hidden generators, rebuild hidden generators with secret layout seeds, fidelity, full variant/shortcut suite on both slices, oracle, reference runs alone, validate"

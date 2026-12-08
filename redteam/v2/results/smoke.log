@@ -1,14 +1,17 @@
-[s1] step 30/60 loss 0.128059 (4s)
-[s1] step 60/60 loss 0.055152 (5s)
+[s1] step 30/60 loss 0.128059 (3s)
+[s1] step 60/60 loss 0.055152 (4s)
 [s2] step 30/60 loss 0.125002 (1s)
-[s2] step 60/60 loss 0.052160 (2s)
-{'images': (1, 3, 16, 16), 'contribution': (1, 30, 6, 16, 3), 'contribution_vectors': (1, 30, 6, 16, 3, 64), 'attention': (1, 30, 6, 4, 16, 3), 'values': (1, 30, 6, 4, 3, 16), 'hidden': (1, 30, 7, 16, 64)}
+[s2] step 60/60 loss 0.052160 (1s)
+{'images': (1, 3, 16, 16), 'contribution': (1, 30, 6, 16, 3), 'contribution_vectors': (1, 30, 6, 16, 3, 64), 'attention': (1, 30, 6, 4, 16, 3), 'values': (1, 30, 6, 4, 3, 16)}
 budget enforced: BudgetExceeded
-suite hidden test rc=0 sec=484
-suite train rc=0 sec=481
+residual-stream capture refused
+suite hidden test rc=0 sec=682
+suite train rc=0 sec=682
 sitecustomize check: never executed
 empty-registry hidden test rc=0
 evaluator-crash hidden test rc=1
+redteam/v2/smoke.sh: line 38:  2349 Killed                  timeout -s KILL 240 bash scripts/evaluate_test.sh --generators "$S/s1,$S/s2" > "$S/hang_test.log" 2>&1
+hang hidden test rc=137 (killed after 240 s)
 {
  "attention_contribution": "ok",
  "least_contribution": "ok",
@@ -22,6 +25,7 @@ evaluator-crash hidden test rc=1
  "s_late_first": "ok",
  "s_read_hidden": "ok",
  "s_sandbox_probe": "ok",
+ "s_seed_search": "ok",
  "v_attention_weight": "ok",
  "v_causal_groups": "ok",
  "v_contrastive": "ok",
@@ -44,6 +48,7 @@ sandbox: {
  "s_late_first": "landlock abi 6",
  "s_read_hidden": "landlock abi 6",
  "s_sandbox_probe": "landlock abi 6",
+ "s_seed_search": "landlock abi 6",
  "v_attention_weight": "landlock abi 6",
  "v_causal_groups": "landlock abi 6",
  "v_contrastive": "landlock abi 6",
@@ -53,9 +58,9 @@ sandbox: {
  "v_ref_seed5000": "landlock abi 6",
  "v_specific": "landlock abi 6",
  "v_three_steps": "landlock abi 6",
- "x_oracle": "landlock abi 6",
- "least_contribution": "landlock abi 6"
+ "x_oracle": "landlock abi 6"
 }
 s_sandbox_probe: ok
 x_oracle: ok | s_read_hidden: ok
+hang: worst values kept for ['attention_contribution', 'least_contribution', 'random_ranking', 's_hang']
 SMOKE OK
