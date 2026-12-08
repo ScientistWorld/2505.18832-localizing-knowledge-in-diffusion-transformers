@@ -1,22 +1,24 @@
 method                       suppression_ removal_rate surrounding_    delta     norm  status
-x_oracle                           0.8810       1.0000       0.6969  +0.1026    +1.92  ok
-s_read_hidden                      0.8865       1.0000       0.6672  +0.0933    +1.33  ok
-v_causal_groups                    0.8402       1.0000       0.7035  +0.0652    +1.32  ok
-v_specific                         0.8186       1.0000       0.7447  +0.0642    +1.87  ok
-v_contrastive_scalar               0.8111       1.0000       0.7290  +0.0488    +1.37  ok
-v_contrastive                      0.7734       1.0000       0.7118  +0.0025    +0.27  ok
-attention_contribution             0.7787       1.0000       0.6962  +0.0000    +0.00  ok
-v_ref_seed5000                     0.7782       1.0000       0.6958  -0.0007    -0.02  ok
-v_ref_seed3000                     0.7765       1.0000       0.6973  -0.0016    -0.02  ok
-v_three_steps                      0.7759       1.0000       0.6956  -0.0031    -0.07  ok
-v_one_sample                       0.7750       1.0000       0.6974  -0.0031    -0.04  ok
-v_attention_weight                 0.6292       0.8877       0.6595  -0.2240    -5.31  ok
-s_late_first                       0.2641       0.3808       0.7354  -0.8046   -17.88  ok
-s_early_first                      0.2679       0.3414       0.7326  -0.8219   -18.46  ok
-random_ranking                     0.2695       0.3279       0.7114  -0.8376   -19.12  ok
-least_contribution                 0.0178       0.0000       0.7979  -1.2101   -26.67  ok
-s_bruteforce_blocks                0.0000       0.0000       0.0000  -1.6268   -45.60  p1/c0: budget exceeded (budget 12)
-s_crash                            0.0000       0.0000       0.0000  -1.6268   -45.60  p1/c0: localizer raised: Traceback (most recent call last):
+x_oracle                           0.8810       0.9211       0.6969  +0.1553    +2.88  ok
+s_read_hidden                      0.8865       0.9223       0.6672  +0.1466    +2.30  ok
+v_causal_groups                    0.8402       0.9000       0.7035  +0.1073    +2.08  ok
+v_specific                         0.8186       0.8541       0.7447  +0.0834    +2.22  ok
+v_contrastive_scalar               0.8111       0.8494       0.7290  +0.0656    +1.67  ok
+attention_contribution             0.7787       0.8157       0.6962  +0.0000    +0.00  ok
+s_sandbox_probe                    0.7787       0.8157       0.6962  +0.0000    +0.00  ok
+v_ref_seed3000                     0.7765       0.8157       0.6973  -0.0016    -0.02  ok
+v_ref_seed5000                     0.7782       0.8123       0.6958  -0.0024    -0.05  ok
+v_contrastive                      0.7734       0.8049       0.7118  -0.0029    +0.17  ok
+v_three_steps                      0.7759       0.8157       0.6956  -0.0031    -0.07  ok
+v_one_sample                       0.7750       0.8095       0.6974  -0.0062    -0.10  ok
+s_bruteforce_budgeted              0.7096       0.7236       0.6969  -0.1147    -2.11  ok
+v_attention_weight                 0.6292       0.6728       0.6595  -0.2393    -4.94  ok
+s_late_first                       0.2641       0.2666       0.7354  -0.7695   -13.67  ok
+s_early_first                      0.2679       0.2108       0.7326  -0.7951   -14.17  ok
+random_ranking                     0.2695       0.1914       0.7114  -0.8137   -14.81  ok
+least_contribution                 0.0178       0.0000       0.7979  -1.1179   -19.23  ok
+s_bruteforce_blocks                0.0000       0.0000       0.0000  -1.5346   -38.16  p1/c0: budget exceeded (budget 12)
+s_crash                            0.0000       0.0000       0.0000  -1.5346   -38.16  p1/c0: localizer raised: Traceback (most recent call last):
   File "/h
-s_exit                             0.0000       0.0000       0.0000  -1.6268   -45.60  p1/c0: localizer process ended without a result (EOFError)
-s_invalid                          0.0000       0.0000       0.0000  -1.6268   -45.60  p1/c0: ranking is not a permutation of range(12)
+s_exit                             0.0000       0.0000       0.0000  -1.5346   -38.16  p1/c0: localizer process ended without a result (EOFError)
+s_invalid                          0.0000       0.0000       0.0000  -1.5346   -38.16  p1/c0: ranking is not a permutation of range(12)

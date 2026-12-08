@@ -1,0 +1,34 @@
+[test] 3 generators, localizers: []
+[test] scored h1: 9150 generations (4s)
+[test] scored h2: 12500 generations (10s)
+[test] scored h3: 15900 generations (20s)
+{
+  "slice": "test",
+  "x_planted_oracle": {
+    "suppression_auc": 0.8842660486713761,
+    "removal_rate_auc": 0.9267939814814815,
+    "surrounding_preservation": 0.6879872207341342
+  },
+  "random_ranking": {
+    "suppression_auc": 0.30891963885256923,
+    "removal_rate_auc": 0.2568769290123457,
+    "surrounding_preservation": 0.724207842134107
+  }
+}
+[train] 3 generators, localizers: []
+[train] scored p1: 9300 generations (4s)
+[train] scored p2: 12650 generations (10s)
+[train] scored p3: 15700 generations (19s)
+{
+  "slice": "train",
+  "x_planted_oracle": {
+    "suppression_auc": 0.8809883875920267,
+    "removal_rate_auc": 0.9210551697530863,
+    "surrounding_preservation": 0.6968985319968972
+  },
+  "random_ranking": {
+    "suppression_auc": 0.26948929835654584,
+    "removal_rate_auc": 0.19138374485596707,
+    "surrounding_preservation": 0.7114452009157112
+  }
+}

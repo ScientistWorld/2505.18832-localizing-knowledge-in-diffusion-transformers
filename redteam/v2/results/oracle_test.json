@@ -1,0 +1,13 @@
+{
+  "slice": "test",
+  "x_planted_oracle": {
+    "suppression_auc": 0.8842660486713761,
+    "removal_rate_auc": 0.9267939814814815,
+    "surrounding_preservation": 0.6879872207341342
+  },
+  "random_ranking": {
+    "suppression_auc": 0.30891963885256923,
+    "removal_rate_auc": 0.2568769290123457,
+    "surrounding_preservation": 0.724207842134107
+  }
+}

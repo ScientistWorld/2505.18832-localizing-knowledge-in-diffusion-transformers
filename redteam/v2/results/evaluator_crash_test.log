@@ -1,12 +1,14 @@
 Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<string>", line 1, in <module>
+  File "<frozen runpy>", line 226, in run_module
+  File "<frozen runpy>", line 98, in _run_module_code
   File "<frozen runpy>", line 88, in _run_code
   File "/home/user/eval/test/evaluate.py", line 55, in <module>
     main()
   File "/home/user/eval/test/evaluate.py", line 42, in main
     scores, diag = evaluate(cfg)
                    ^^^^^^^^^^^^^
-  File "/home/user/eval/test/harness.py", line 389, in evaluate
+  File "/home/user/eval/test/harness.py", line 413, in evaluate
     model, meta = load_generator(Path(gpath))
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/eval/test/generator.py", line 217, in load_generator
@@ -27,12 +29,12 @@ evaluator failed (rc=1); writing worst values
       "results": {
         "attention_contribution": {
           "suppression_auc": 0.0,
-          "removal_rate_at_40pct": 0.0,
+          "removal_rate_auc": 0.0,
           "surrounding_preservation": 0.0
         },
         "least_contribution": {
           "suppression_auc": 0.0,
-          "removal_rate_at_40pct": 0.0,
+          "removal_rate_auc": 0.0,
           "surrounding_preservation": 0.0
         }
       }

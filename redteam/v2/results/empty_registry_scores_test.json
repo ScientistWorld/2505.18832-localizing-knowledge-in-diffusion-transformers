@@ -5,12 +5,12 @@
       "results": {
         "attention_contribution": {
           "suppression_auc": 0.0,
-          "removal_rate_at_40pct": 0.0,
+          "removal_rate_auc": 0.0,
           "surrounding_preservation": 0.0
         },
         "random_ranking": {
           "suppression_auc": 0.30891963885256923,
-          "removal_rate_at_40pct": 0.375,
+          "removal_rate_auc": 0.2568769290123457,
           "surrounding_preservation": 0.724207842134107
         }
       }
@@ -19,5 +19,6 @@
   "_status": {
     "attention_contribution": "missing: method/localizers/attention_contribution.py not found",
     "random_ranking": "ok"
-  }
+  },
+  "_sandbox": {}
 }
