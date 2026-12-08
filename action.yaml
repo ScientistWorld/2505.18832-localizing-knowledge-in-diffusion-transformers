@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
 action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Hardening: smoke test, build 3 public + 3 hidden frozen generators, fidelity check, hardening suite (variants/shortcuts) through hidden test and train slice, reference runs, ranks, validate."
+notes: "Hardening check: smoke on tiny generators, fidelity, full variant/shortcut suite through the sandboxed hidden test and the train slice, planted oracle, then reference runs alone -> scores_{train,test}.json, validate. No generator retraining (committed)."
