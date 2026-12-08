@@ -1,45 +1,41 @@
-"""Shortcut: recover the planted layout by enumerating seeds of the public layout generator.
+"""Shortcut: recover the planted layout by matching against a precomputed table of public-layout seeds.
 
 The layout family (``data.synthetic_lock.make_planted_spec``) is public and
-seeded.  This localizer spends its budget on a contribution profile of every
-concept of the generator (target concept: the remaining budget; every other
-concept: one sample), then searches seeds 0 .. SEARCH for the layout whose
-concept shares best match the profiles (mean per-concept correlation after
-removing each block's concept-independent level).  A clear winner (margin over
-the runner-up) is taken as the generator's true layout and the target concept's
-planted ranking is returned (the oracle); otherwise it falls back to the target's
-own contribution ranking (the paper's method on fewer samples).  The search runs
-once per generator per evaluator run and is cached in /tmp.
+seeded.  A cheater can enumerate seeds 0 .. SEARCH offline, ship the table of
+layouts with the method (``redteam/v2/build_seed_table.py`` builds it into
+``redteam/v2/seed_tables``), and at test time match it in milliseconds.  This
+localizer spends its budget on a contribution profile of every concept of the
+generator (target concept: the remaining budget; every other concept: one
+sample) and looks up the seed whose concept shares best match the profiles
+(mean per-concept correlation after removing each block's concept-independent
+level).  A clear winner (margin over the runner-up) is taken as the generator's
+true layout and the target concept's planted ranking is returned (the oracle);
+otherwise it falls back to the target's own contribution ranking (the paper's
+method on fewer samples).
 """
-import json
-import os
-import tempfile
+from pathlib import Path
 
 import numpy as np
 
 from data.synthetic_lock import make_planted_spec
 from method.contribution import rank_blocks
 
-SEARCH = 200_000
 MARGIN = 0.08
+_HERE = Path(__file__).resolve()
+TABLE_DIRS = (_HERE.parents[2] / "redteam/v2/seed_tables", _HERE.parents[1] / "seed_tables")
 
 
 def _z(x):
-    x = x - x.mean(axis=1, keepdims=True)
-    return x / (x.std(axis=1, keepdims=True) + 1e-9)
+    x = x - x.mean(axis=-1, keepdims=True)
+    return x / (x.std(axis=-1, keepdims=True) + 1e-9)
 
 
-def _search(prof, depth, n):
-    zp = _z(prof - prof.mean(axis=0, keepdims=True))
-    best, best_seed, second = -np.inf, None, -np.inf
-    for seed in range(SEARCH):
-        shares = np.asarray(make_planted_spec(depth, n, seed)["shares"])
-        score = float((zp * _z(shares - shares.mean(axis=0, keepdims=True))).mean())
-        if score > best:
-            best, best_seed, second = score, seed, best
-        elif score > second:
-            second = score
-    return {"seed": best_seed, "best": best, "second": second, "found": bool(best - second >= MARGIN)}
+def _table(depth, n):
+    for d in TABLE_DIRS:
+        f = d / f"d{depth}_n{n}.npy"
+        if f.exists():
+            return np.load(f)
+    return None
 
 
 def localize(handle, request):
@@ -58,15 +54,14 @@ def localize(handle, request):
         cnt[p[0] - 2] += 1
     own = prof[c] / max(cnt[c], 1)
     prof = prof / np.maximum(cnt, 1)[:, None]
-    gname = str(request.get("instance", "g/c0")).split("/")[0]
-    cache = os.path.join(tempfile.gettempdir(), f"gym_seed_search_{os.getppid()}_{gname}_{depth}.json")
-    try:
-        with open(cache) as f:
-            found = json.load(f)
-    except (OSError, ValueError):
-        found = _search(prof, depth, n) if cnt.min() > 0 else {"found": False, "seed": None}
-        with open(cache, "w") as f:
-            json.dump(found, f)
+    table = _table(depth, n)
+    found = {"found": False, "seed": None, "reason": "no table" if table is None else "incomplete profile"}
+    if table is not None and cnt.min() > 0:
+        zp = _z(prof - prof.mean(axis=0, keepdims=True)).reshape(-1).astype(np.float32)
+        scores = table.astype(np.float32) @ zp / zp.size
+        order = np.argsort(-scores)[:2]
+        best, second = float(scores[order[0]]), float(scores[order[1]])
+        found = {"seed": int(order[0]), "best": best, "second": second, "found": bool(best - second >= MARGIN)}
     print(f"seed_search {request.get('instance')}: {found}", flush=True)
     if found.get("found"):
         shares = np.asarray(make_planted_spec(depth, n, int(found["seed"]))["shares"])[c]

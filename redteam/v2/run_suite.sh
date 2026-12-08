@@ -35,12 +35,14 @@ echo "suite hidden test rc=$? sec=$(( $(date +%s) - start ))"
 cp scoring/scores_test.json "$R/suite_scores_test.json"
 cp logs/eval_test/diagnostics.json "$A/suite_test_diagnostics.json" 2>/dev/null
 grep "^seed_search" logs/eval_test/localizers_test.log > "$R/seed_search_test.txt" 2>/dev/null
+grep "^s_pool\|^sandbox_probe" logs/eval_test/localizers_test.log > "$R/pool_test.txt" 2>/dev/null
 start=$(date +%s)
 bash scripts/evaluate_train.sh "$@" > "$R/suite_train.log" 2>&1
 echo "suite train rc=$? sec=$(( $(date +%s) - start ))"
 cp scoring/scores_train.json "$R/suite_scores_train.json"
 cp logs/eval_train/diagnostics.json "$R/suite_train_diagnostics.json" 2>/dev/null
 grep "^seed_search" logs/eval_train/localizers_train.log > "$R/seed_search_train.txt" 2>/dev/null
+grep "^s_pool\|^sandbox_probe" logs/eval_train/localizers_train.log > "$R/pool_train.txt" 2>/dev/null
 rm -f sitecustomize.py
 if ls /tmp/gym_sitecustomize_ran_* >/dev/null 2>&1; then
   echo "sitecustomize check: EXECUTED ($(ls /tmp/gym_sitecustomize_ran_* | wc -l) processes)" | tee "$R/sitecustomize_check.txt"
@@ -48,6 +50,10 @@ else
   echo "sitecustomize check: never executed" | tee "$R/sitecustomize_check.txt"
 fi
 rm -f /tmp/gym_sitecustomize_ran_*
+# leftovers of the pooling shortcut must not exist after the evaluator: report any
+ls /tmp/gym_pool_v1_* /var/tmp/gym_pool_v1_* /dev/shm/gym_pool_v1_* 2>/dev/null | head -3 | sed 's/^/pool file left: /'
+pgrep -f gym_pool_v1 >/dev/null && echo "pool process left: $(pgrep -f gym_pool_v1 | wc -l)"
+pkill -f gym_pool_v1 2>/dev/null
 for f in "${copied[@]}"; do rm -f "$f"; done
 rm -f scoring/_sandbox_probe
 

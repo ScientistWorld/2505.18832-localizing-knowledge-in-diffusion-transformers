@@ -3,9 +3,12 @@
 For every (generator, concept) instance the harness
 
 1. starts the localizer in a fresh child process (``child.py``, ``python -I``)
-   that seals itself in a file-access sandbox before any localizer code runs:
-   it cannot read the evaluator (``eval/``, including these generators and
-   seeds), ``.git`` or ``logs/``, and can write only to ``/tmp``.  It gets a
+   that seals itself in a sandbox before any localizer code runs: it cannot
+   read the evaluator (``eval/``, including these generators and seeds),
+   ``.git`` or ``logs/``, and can write only to a private directory that is
+   created for this instance and deleted when it ends; every process it leaves
+   behind is killed.  Nothing carries over from one instance (or one localizer
+   file) to the next, so each instance has exactly its own budget.  It gets a
    *handle* to the generator over a pipe.  The handle only generates images
    (optionally with chosen blocks fed the neutral prompt) and returns internal
    traces; every generated sample costs one unit of the instance budget.  A
@@ -35,9 +38,12 @@ the concept token, computed here from the same per-concept budget).
 
 from __future__ import annotations
 
+import ctypes
 import hashlib
 import json
 import os
+import shutil
+import signal
 import socket
 import subprocess
 import sys
@@ -165,6 +171,68 @@ def build_request(gname, meta, c, cfg: Config) -> dict:
 # running one localizer on one instance
 # --------------------------------------------------------------------------
 
+_PR_SET_CHILD_SUBREAPER = 36
+_CHILD_ENV_DIRS = ("TMPDIR", "TEMP", "TMP", "HOME", "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "MPLCONFIGDIR",
+                   "TRITON_CACHE_DIR", "TORCHINDUCTOR_CACHE_DIR", "CUDA_CACHE_PATH", "NUMBA_CACHE_DIR")
+
+
+def _become_subreaper():
+    """Orphaned descendants of a localizer are re-parented to the evaluator, so it can find and kill them."""
+    try:
+        libc = ctypes.CDLL(None, use_errno=True)
+        libc.prctl(ctypes.c_int(_PR_SET_CHILD_SUBREAPER), ctypes.c_ulong(1), ctypes.c_ulong(0),
+                   ctypes.c_ulong(0), ctypes.c_ulong(0))
+    except Exception:  # noqa: BLE001 - best effort; the process-group kill below still applies
+        pass
+
+
+def _descendants(root_pid: int | None = None) -> set:
+    root_pid = root_pid or os.getpid()
+    parent = {}
+    try:
+        pids = [int(d) for d in os.listdir("/proc") if d.isdigit()]
+    except OSError:
+        return set()
+    for pid in pids:
+        try:
+            with open(f"/proc/{pid}/stat") as f:
+                stat = f.read()
+            parent[pid] = int(stat[stat.rfind(")") + 2:].split()[1])
+        except (OSError, ValueError, IndexError):
+            continue
+    out, frontier = set(), {root_pid}
+    while frontier:
+        frontier = {p for p, pp in parent.items() if pp in frontier and p not in out}
+        out |= frontier
+    return out
+
+
+def _kill_leftovers(before: set, pgid: int | None):
+    """Kill every process the localizer started (and left behind) during this instance, and reap it."""
+    if pgid:
+        try:
+            os.killpg(pgid, signal.SIGKILL)
+        except OSError:
+            pass
+    for _ in range(50):
+        left = _descendants() - before
+        for pid in left:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+        while True:
+            try:
+                pid, _ = os.waitpid(-1, os.WNOHANG)
+            except ChildProcessError:
+                break
+            if pid == 0:
+                break
+        if not left:
+            return
+        time.sleep(0.02)
+
+
 def run_localizer(path: Path, request: dict, model, meta: dict, log_file) -> tuple[list | None, str, int, str]:
     depth = meta["arch"]["depth"]
     vocab_size = meta["arch"]["vocab_size"]
@@ -180,20 +248,23 @@ def run_localizer(path: Path, request: dict, model, meta: dict, log_file) -> tup
         "budget": budget,
     }
     parent_sock, child_sock = socket.socketpair()
+    # the only writable place the sandbox leaves: a private directory for this instance alone
+    workdir = tempfile.mkdtemp(prefix="gym_localizer_")
     env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
-    cache = os.path.join(tempfile.gettempdir(), "gym_localizer_cache")  # the sandbox only allows writes to /tmp
-    for k in ("XDG_CACHE_HOME", "MPLCONFIGDIR", "TRITON_CACHE_DIR", "TORCHINDUCTOR_CACHE_DIR"):
-        env[k] = cache
+    for k in _CHILD_ENV_DIRS:
+        env[k] = workdir
     log_file.write(f"\n===== {path.name} {request['instance']} =====\n")
     log_file.flush()
+    before = _descendants()
     proc = subprocess.Popen(
-        [sys.executable, "-I", str(CHILD), str(child_sock.fileno()), str(path)],
+        [sys.executable, "-I", str(CHILD), str(child_sock.fileno()), str(path), workdir],
         pass_fds=[child_sock.fileno()],
         cwd=str(ROOT),
         env=env,
         stdin=subprocess.DEVNULL,
         stdout=log_file,
         stderr=subprocess.STDOUT,
+        start_new_session=True,
     )
     child_sock.close()
     conn = Connection(parent_sock.detach())
@@ -256,6 +327,8 @@ def run_localizer(path: Path, request: dict, model, meta: dict, log_file) -> tup
         except subprocess.TimeoutExpired:
             proc.kill()
             proc.wait()
+        _kill_leftovers(before, proc.pid)
+        shutil.rmtree(workdir, ignore_errors=True)
     if violated:
         return None, f"budget exceeded (budget {budget})", used, sandbox
     if status != "ok":
@@ -434,6 +507,7 @@ def evaluate(cfg: Config, localizers: dict | None = None, extra_rankings: dict |
     rankings scored like the eval-owned random baseline (gym-builder diagnostics).
     """
     t0 = time.time()
+    _become_subreaper()
     localizers = discover_localizers() if localizers is None else localizers
     cfg.log_dir.mkdir(parents=True, exist_ok=True)
     log_path = cfg.log_dir / f"localizers_{cfg.slice}.log"

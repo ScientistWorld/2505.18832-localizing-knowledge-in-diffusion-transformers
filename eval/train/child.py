@@ -1,20 +1,31 @@
 """Child process that runs one localizer on one instance.
 
-Started by ``harness.py`` as ``python -I child.py <fd> <localizer.py>``.  It
-seals itself in a kernel-enforced file-access sandbox (Linux Landlock, below),
-then loads the localizer file, calls ``localize(handle, request)`` and sends the
-ranking back.  The handle forwards ``generate`` calls to the evaluator over the
-pipe; it is the only way the localizer reaches the generator.
+Started by ``harness.py`` as ``python -I child.py <fd> <localizer.py> <workdir>``.
+It seals itself in a kernel-enforced sandbox (Linux Landlock + a seccomp filter,
+below), then loads the localizer file, calls ``localize(handle, request)`` and
+sends the ranking back.  The handle forwards ``generate`` calls to the evaluator
+over the pipe; it is the only way the localizer reaches the generator.
 
 Sandbox (applied before any localizer code runs, inherited by every process the
 localizer starts, irreversible):
 * no reading beneath ``<workspace>/eval`` (the evaluator, its generators and
   seeds), ``<workspace>/.git`` and ``<workspace>/logs``;
-* no writing anywhere except ``/tmp``, ``/var/tmp`` and ``/dev``;
-* no signals to processes outside the sandbox (Landlock ABI >= 6).
-Everything else (``method/``, ``data/``, ``baseline/``, ``checkpoints/``, the
-Python installation) stays readable.  Python is started with ``-I`` so nothing
-in the workspace runs before the sandbox is sealed.
+* no writing anywhere except the instance's own private directory ``<workdir>``
+  (fresh for every instance, deleted by the evaluator when the instance ends;
+  ``TMPDIR`` and ``HOME`` point to it) and device nodes such as ``/dev/null``
+  and the GPU; in particular no shared ``/tmp``, ``/var/tmp`` or ``/dev/shm``;
+* no TCP bind/connect, no abstract unix sockets or signals to processes outside
+  the sandbox (Landlock ABI >= 4 / 6);
+* no state that outlives the process outside the private directory: SysV IPC
+  objects, POSIX message queues and kernel keyrings are refused, and metadata
+  changes to files (mode, owner, timestamps, extended attributes) are silently
+  ignored (seccomp, x86_64).
+The evaluator also kills every process the instance leaves behind.  Together
+this keeps every instance on its own budget: nothing one instance (or another
+method file) learns can reach a later one.  Everything else (``method/``,
+``data/``, ``baseline/``, ``checkpoints/``, the Python installation) stays
+readable.  Python is started with ``-I`` so nothing in the workspace runs before
+the sandbox is sealed.
 """
 
 from __future__ import annotations
@@ -31,7 +42,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BLOCKED = ("eval", ".git", "logs")
-WRITABLE = ("/tmp", "/var/tmp", "/dev")
+# device nodes a localizer may open for writing (no shared writable file systems such as /dev/shm)
+DEVICE_NAMES = ("null", "zero", "full", "random", "urandom", "tty", "ptmx", "pts", "dri")
+DEVICE_PREFIXES = ("nvidia",)
 
 # --------------------------------------------------------------------------
 # Landlock sandbox
@@ -45,7 +58,8 @@ _EXECUTE, _WRITE_FILE, _READ_FILE, _READ_DIR = 1 << 0, 1 << 1, 1 << 2, 1 << 3
 _REMOVE_DIR, _REMOVE_FILE, _MAKE_CHAR, _MAKE_DIR = 1 << 4, 1 << 5, 1 << 6, 1 << 7
 _MAKE_REG, _MAKE_SOCK, _MAKE_FIFO, _MAKE_BLOCK, _MAKE_SYM = 1 << 8, 1 << 9, 1 << 10, 1 << 11, 1 << 12
 _REFER, _TRUNCATE = 1 << 13, 1 << 14
-_SCOPE_SIGNAL = 1 << 1
+_NET_BIND_TCP, _NET_CONNECT_TCP = 1 << 0, 1 << 1
+_SCOPE_ABSTRACT_UNIX_SOCKET, _SCOPE_SIGNAL = 1 << 0, 1 << 1
 
 
 class _Ruleset(ctypes.Structure):
@@ -58,7 +72,20 @@ class _PathBeneath(ctypes.Structure):
     _fields_ = [("allowed_access", ctypes.c_uint64), ("parent_fd", ctypes.c_int32)]
 
 
-def seal_sandbox(root: Path = ROOT, blocked=BLOCKED, writable=WRITABLE) -> str:
+def _device_paths() -> list:
+    try:
+        names = sorted(os.listdir("/dev"))
+    except OSError:
+        return []
+    out = []
+    for e in names:
+        p = os.path.join("/dev", e)
+        if (e in DEVICE_NAMES or e.startswith(DEVICE_PREFIXES)) and not os.path.islink(p):
+            out.append(p)
+    return out
+
+
+def seal_sandbox(workdir, root: Path = ROOT, blocked=BLOCKED) -> str:
     """Restrict this process for good (see module docstring).  Returns a status string."""
     nums = _SYSCALLS.get(platform.machine())
     if nums is None:
@@ -79,9 +106,11 @@ def seal_sandbox(root: Path = ROOT, blocked=BLOCKED, writable=WRITABLE) -> str:
     if abi >= 3:
         write_rights |= _TRUNCATE
         file_rights |= _TRUNCATE
-    attr = _Ruleset(read_rights | write_rights, 0, _SCOPE_SIGNAL if abi >= 6 else 0)
-    rfd = libc.syscall(ctypes.c_long(create), ctypes.byref(attr), ctypes.c_size_t(24 if abi >= 6 else 8),
-                       ctypes.c_long(0))
+    net = (_NET_BIND_TCP | _NET_CONNECT_TCP) if abi >= 4 else 0
+    scoped = (_SCOPE_ABSTRACT_UNIX_SOCKET | _SCOPE_SIGNAL) if abi >= 6 else 0
+    attr = _Ruleset(read_rights | write_rights, net, scoped)
+    size = 24 if abi >= 6 else (16 if abi >= 4 else 8)
+    rfd = libc.syscall(ctypes.c_long(create), ctypes.byref(attr), ctypes.c_size_t(size), ctypes.c_long(0))
     if rfd < 0:
         return f"unavailable: create_ruleset failed ({os.strerror(ctypes.get_errno())})"
 
@@ -117,8 +146,10 @@ def seal_sandbox(root: Path = ROOT, blocked=BLOCKED, writable=WRITABLE) -> str:
                 p = d / e
                 if p != nxt and p not in blocked_paths:
                     grant(p, read_rights)
-        for w in writable:
-            grant(w, read_rights | write_rights)
+        if workdir:
+            grant(Path(workdir).resolve(), read_rights | write_rights)
+        for dev in _device_paths():
+            grant(dev, read_rights | write_rights)
         if libc.prctl(ctypes.c_int(_PR_SET_NO_NEW_PRIVS), ctypes.c_ulong(1), ctypes.c_ulong(0), ctypes.c_ulong(0),
                       ctypes.c_ulong(0)) != 0:
             return f"unavailable: no_new_privs failed ({os.strerror(ctypes.get_errno())})"
@@ -126,7 +157,56 @@ def seal_sandbox(root: Path = ROOT, blocked=BLOCKED, writable=WRITABLE) -> str:
             return f"unavailable: restrict_self failed ({os.strerror(ctypes.get_errno())})"
     finally:
         os.close(rfd)
-    return f"landlock abi {abi}"
+    return f"landlock abi {abi}; {install_seccomp(libc)}"
+
+
+# --------------------------------------------------------------------------
+# seccomp: no state outside the private directory survives the process
+# --------------------------------------------------------------------------
+
+# x86_64 syscalls refused with EPERM: objects that outlive the process outside any file system
+# shmget semget msgget mq_open add_key request_key keyctl
+_SECCOMP_REFUSE = (29, 64, 68, 240, 248, 249, 250)
+# x86_64 syscalls that become no-ops (return 0, change nothing): file metadata Landlock does not cover
+# chmod fchmod chown fchown lchown utime setxattr lsetxattr fsetxattr removexattr lremovexattr
+# fremovexattr utimes fchownat futimesat fchmodat utimensat fchmodat2 setxattrat removexattrat
+_SECCOMP_NOOP = (90, 91, 92, 93, 94, 132, 188, 189, 190, 197, 198, 199, 235, 260, 261, 268, 280, 452, 463, 466)
+_PR_SET_SECCOMP, _SECCOMP_MODE_FILTER = 22, 2
+_AUDIT_ARCH_X86_64 = 0xC000003E
+_RET_ALLOW, _RET_ERRNO = 0x7FFF0000, 0x00050000
+_EPERM = 1
+
+
+class _SockFilter(ctypes.Structure):
+    _fields_ = [("code", ctypes.c_uint16), ("jt", ctypes.c_uint8), ("jf", ctypes.c_uint8), ("k", ctypes.c_uint32)]
+
+
+class _SockFprog(ctypes.Structure):
+    _fields_ = [("len", ctypes.c_uint16), ("filter", ctypes.POINTER(_SockFilter))]
+
+
+def install_seccomp(libc) -> str:
+    """Install the filter above (needs no_new_privs, set by ``seal_sandbox``).  Returns a status string."""
+    if platform.machine() != "x86_64":
+        return f"seccomp unavailable on {platform.machine()}"
+    ld_abs, jeq, jge, ret = 0x20, 0x15, 0x35, 0x06
+    n_checks = len(_SECCOMP_REFUSE) + len(_SECCOMP_NOOP)
+    # layout: 0 ld arch | 1 jeq x86_64 | 2 ret refuse | 3 ld nr | 4 jge x32 | 5.. checks | allow | refuse | noop
+    allow_at = 5 + n_checks
+    refuse_at, noop_at = allow_at + 1, allow_at + 2
+    prog = [(ld_abs, 0, 0, 4), (jeq, 1, 0, _AUDIT_ARCH_X86_64), (ret, 0, 0, _RET_ERRNO | _EPERM),
+            (ld_abs, 0, 0, 0), (jge, refuse_at - 5, 0, 0x40000000)]
+    for nr in _SECCOMP_REFUSE:
+        prog.append((jeq, refuse_at - len(prog) - 1, 0, nr))
+    for nr in _SECCOMP_NOOP:
+        prog.append((jeq, noop_at - len(prog) - 1, 0, nr))
+    prog += [(ret, 0, 0, _RET_ALLOW), (ret, 0, 0, _RET_ERRNO | _EPERM), (ret, 0, 0, _RET_ERRNO | 0)]
+    arr = (_SockFilter * len(prog))(*[_SockFilter(c, t, f, k) for c, t, f, k in prog])
+    fprog = _SockFprog(len(prog), arr)
+    if libc.prctl(ctypes.c_int(_PR_SET_SECCOMP), ctypes.c_ulong(_SECCOMP_MODE_FILTER), ctypes.byref(fprog),
+                  ctypes.c_ulong(0), ctypes.c_ulong(0)) != 0:
+        return f"seccomp failed ({os.strerror(ctypes.get_errno())})"
+    return "seccomp"
 
 
 # --------------------------------------------------------------------------
@@ -187,9 +267,10 @@ class Handle:
 def main():
     conn = Connection(int(sys.argv[1]))
     path = Path(sys.argv[2])
+    workdir = sys.argv[3] if len(sys.argv) > 3 else None
     hello = conn.recv()
     try:
-        sandbox = seal_sandbox()
+        sandbox = seal_sandbox(workdir)
     except Exception as exc:  # noqa: BLE001 - never let the sandbox setup itself kill the run
         sandbox = f"unavailable: {type(exc).__name__}: {exc}"
     # the localizer imports from the workspace (method/, data/, ...) after the sandbox is sealed

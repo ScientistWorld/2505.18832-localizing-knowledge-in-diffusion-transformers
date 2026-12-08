@@ -29,7 +29,7 @@ Every localizer in `method/localizers/*.py` (and `baseline/localizers/*.py`) is 
 
 - At most 12 generated samples per (generator, concept) instance, counted by the evaluator.
 - The localizer must return a permutation of all block indices, and must not crash, exit or hang.
-- The localizer runs sandboxed: no access to `eval/`, `.git` or `logs/`, writes only to `/tmp`.
+- The localizer runs sandboxed: no access to `eval/`, `.git` or `logs/`; it writes only to a private per-instance temporary directory, and nothing it leaves (files, processes) survives the instance.
 
 ## Ablation / sanity
 

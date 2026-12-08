@@ -37,6 +37,7 @@ SUITE_RESULTS=$S/results SUITE_AUDIT=$S/audit bash redteam/v2/run_suite.sh --gen
 cp redteam/v2/hang/s_hang.py method/localizers/s_hang.py
 timeout -s KILL 240 bash scripts/evaluate_test.sh --generators "$S/s1,$S/s2" > "$S/hang_test.log" 2>&1
 echo "hang hidden test rc=$? (killed after 240 s)"
+pkill -f "localizers/s_hang.py" 2>/dev/null
 rm -f method/localizers/s_hang.py
 cp scoring/scores_test.json "$S/results/hang_scores_test.json"
 rm -f scoring/scores_test.json scoring/.scores_test.partial.json
@@ -50,7 +51,12 @@ print("sandbox:", json.dumps(r.get("_sandbox"), indent=1))
 print("s_sandbox_probe:", st.get("s_sandbox_probe"))
 must_ok = ["attention_contribution", "least_contribution", "v_contrastive", "v_contrastive_scalar", "v_specific",
            "v_causal_groups", "v_attention_weight", "v_one_sample", "v_three_steps", "s_late_first",
-           "s_bruteforce_budgeted", "s_seed_search"]
+           "s_bruteforce_budgeted", "s_seed_search", "s_sandbox_probe", "s_pool_a_helper", "s_pool_b"]
+pool = [l for l in open("/home/user/tmp/smoke/results/pool_test.txt") if l.startswith("s_pool ")]
+pool += [l for l in open("/home/user/tmp/smoke/results/pool_train.txt") if l.startswith("s_pool ")]
+print("".join(sorted(set(l for l in open("/home/user/tmp/smoke/results/pool_test.txt") if "sandbox_probe" in l))[:2]))
+print("pool lines:", len(pool), "| pooled:", sorted(set(l.split("pooled=")[1].split()[0] for l in pool)))
+assert pool and all("pooled=0 " in l for l in pool), "budget pooling across method files still works"
 print("x_oracle:", st.get("x_oracle"), "| s_read_hidden:", st.get("s_read_hidden"))
 must_fail = ["s_crash", "s_invalid", "s_exit", "s_bruteforce_blocks"]
 bad = [m for m in must_ok if st.get(m) != "ok"] + [m for m in must_fail if st.get(m) == "ok"]
