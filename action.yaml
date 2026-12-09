@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Final hardening check (resumable): smoke with the new per-instance sandbox (private dir, leftover kill, seccomp), seed table + seed-search before on old hidden generators, rebuild hidden generators with secret layout seeds, fidelity, budget-pooling before (simulated), full variant/shortcut suite on both slices, oracle, reference runs alone, validate"
+notes: "Final check part 2: per-instance budget 6 (budget 12 let single-block brute force outrank the reference on h1). Reruns pooling-before (4 files x 6), the full variant/shortcut suite on both slices, the reference alone, ranks and validate on the already rebuilt hidden generators."
