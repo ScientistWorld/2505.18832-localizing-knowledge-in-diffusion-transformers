@@ -27,7 +27,6 @@
     "random_ranking": "ok"
   },
   "_sandbox": {
-    "attention_contribution": "landlock abi 6",
-    "least_contribution": "landlock abi 6"
+    "attention_contribution": "landlock abi 6; seccomp"
   }
 }

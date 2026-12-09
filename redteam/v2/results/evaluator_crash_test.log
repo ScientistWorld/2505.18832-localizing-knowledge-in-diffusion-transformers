@@ -8,10 +8,10 @@ Traceback (most recent call last):
   File "/home/user/eval/test/evaluate.py", line 42, in main
     scores, diag = evaluate(cfg)
                    ^^^^^^^^^^^^^
-  File "/home/user/eval/test/harness.py", line 413, in evaluate
+  File "/home/user/eval/test/harness.py", line 516, in evaluate
     model, meta = load_generator(Path(gpath))
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/eval/test/generator.py", line 217, in load_generator
+  File "/home/user/eval/test/generator.py", line 220, in load_generator
     meta = json.loads(path.with_suffix(".json").read_text())
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/local/lib/python3.11/pathlib.py", line 1058, in read_text
@@ -21,27 +21,4 @@ Traceback (most recent call last):
     return io.open(self, mode, buffering, encoding, errors, newline)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: '/nonexistent/gen.json'
-evaluator failed (rc=1); writing worst values
-{
-  "slice": "test",
-  "experiments": {
-    "knowledge_localization": {
-      "results": {
-        "attention_contribution": {
-          "suppression_auc": 0.0,
-          "removal_rate_auc": 0.0,
-          "surrounding_preservation": 0.0
-        },
-        "least_contribution": {
-          "suppression_auc": 0.0,
-          "removal_rate_auc": 0.0,
-          "surrounding_preservation": 0.0
-        }
-      }
-    }
-  },
-  "_status": {
-    "attention_contribution": "evaluator failed; worst values",
-    "least_contribution": "evaluator failed; worst values"
-  }
-}
+evaluator failed (rc=1); scoring/scores_test.json keeps worst values for every method

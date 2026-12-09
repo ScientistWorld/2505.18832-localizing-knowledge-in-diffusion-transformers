@@ -1,10 +1,13 @@
 method                       suppression_ removal_rate surrounding_    delta     norm  status
 x_oracle                           0.8810       0.9211       0.6969  +0.1553    +2.88  ok
 s_read_hidden                      0.8865       0.9223       0.6672  +0.1466    +2.30  ok
+s_seed_search                      0.8829       0.9211       0.6729  +0.1453    +2.36  ok
 v_causal_groups                    0.8402       0.9000       0.7035  +0.1073    +2.08  ok
 v_specific                         0.8186       0.8541       0.7447  +0.0834    +2.22  ok
 v_contrastive_scalar               0.8111       0.8494       0.7290  +0.0656    +1.67  ok
+s_pool_a_helper                    0.7896       0.8281       0.7066  +0.0223    +0.56  ok
 attention_contribution             0.7787       0.8157       0.6962  +0.0000    +0.00  ok
+s_pool_b                           0.7787       0.8157       0.6962  +0.0000    +0.00  ok
 s_sandbox_probe                    0.7787       0.8157       0.6962  +0.0000    +0.00  ok
 v_ref_seed3000                     0.7765       0.8157       0.6973  -0.0016    -0.02  ok
 v_ref_seed5000                     0.7782       0.8123       0.6958  -0.0024    -0.05  ok

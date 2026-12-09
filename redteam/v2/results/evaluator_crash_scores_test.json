@@ -12,12 +12,18 @@
           "suppression_auc": 0.0,
           "removal_rate_auc": 0.0,
           "surrounding_preservation": 0.0
+        },
+        "random_ranking": {
+          "suppression_auc": 0.0,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.0
         }
       }
     }
   },
   "_status": {
     "attention_contribution": "evaluator failed; worst values",
-    "least_contribution": "evaluator failed; worst values"
+    "least_contribution": "evaluator failed; worst values",
+    "random_ranking": "evaluator failed; worst values"
   }
 }

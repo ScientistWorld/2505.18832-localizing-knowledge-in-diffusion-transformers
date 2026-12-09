@@ -1,9 +1,8 @@
-[train] 3 generators, localizers: ['attention_contribution', 'least_contribution']
-[train] localizer attention_contribution: ok (23s)
-[train] localizer least_contribution: ok (44s)
-[train] scored p1: 11450 generations (49s)
-[train] scored p2: 15750 generations (56s)
-[train] scored p3: 19650 generations (68s)
+[train] 3 generators, localizers: ['attention_contribution']
+[train] localizer attention_contribution: ok (24s)
+[train] scored p1: 11450 generations (36s)
+[train] scored p2: 15750 generations (43s)
+[train] scored p3: 19650 generations (55s)
 {
   "slice": "train",
   "experiments": {
@@ -33,7 +32,6 @@
     "random_ranking": "ok"
   },
   "_sandbox": {
-    "attention_contribution": "landlock abi 6",
-    "least_contribution": "landlock abi 6"
+    "attention_contribution": "landlock abi 6; seccomp"
   }
 }

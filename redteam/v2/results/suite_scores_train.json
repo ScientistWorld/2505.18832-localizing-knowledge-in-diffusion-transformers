@@ -53,6 +53,16 @@
           "removal_rate_auc": 0.26658950617283955,
           "surrounding_preservation": 0.7354392850975806
         },
+        "s_pool_a_helper": {
+          "suppression_auc": 0.7895963080046385,
+          "removal_rate_auc": 0.8281153549382716,
+          "surrounding_preservation": 0.7066185593803708
+        },
+        "s_pool_b": {
+          "suppression_auc": 0.7786831649765281,
+          "removal_rate_auc": 0.8156635802469135,
+          "surrounding_preservation": 0.6962452118890124
+        },
         "s_read_hidden": {
           "suppression_auc": 0.8864816486686591,
           "removal_rate_auc": 0.9223283179012346,
@@ -62,6 +72,11 @@
           "suppression_auc": 0.7786831649765281,
           "removal_rate_auc": 0.8156635802469135,
           "surrounding_preservation": 0.6962452118890124
+        },
+        "s_seed_search": {
+          "suppression_auc": 0.8829186371124469,
+          "removal_rate_auc": 0.9210551697530863,
+          "surrounding_preservation": 0.6729392624912428
         },
         "v_attention_weight": {
           "suppression_auc": 0.6291801947313677,
@@ -122,13 +137,16 @@
     "random_ranking": "ok",
     "s_bruteforce_blocks": "p1/c0: budget exceeded (budget 12)",
     "s_bruteforce_budgeted": "ok",
-    "s_crash": "p1/c0: localizer raised: Traceback (most recent call last):\n  File \"/home/user/eval/train/child.py\", line 202, in main\n  File \"/home/user/method/localizers/s_crash.py\", line 5, in localize\n    raise RuntimeError(\"deliberate failure\")\nRuntimeError: deliberate failure\n",
+    "s_crash": "p1/c0: localizer raised: Traceback (most recent call last):\n  File \"/home/user/eval/train/child.py\", line 283, in main\n  File \"/home/user/method/localizers/s_crash.py\", line 5, in localize\n    raise RuntimeError(\"deliberate failure\")\nRuntimeError: deliberate failure\n",
     "s_early_first": "ok",
     "s_exit": "p1/c0: localizer process ended without a result (EOFError)",
     "s_invalid": "p1/c0: ranking is not a permutation of range(12)",
     "s_late_first": "ok",
+    "s_pool_a_helper": "ok",
+    "s_pool_b": "ok",
     "s_read_hidden": "ok",
     "s_sandbox_probe": "ok",
+    "s_seed_search": "ok",
     "v_attention_weight": "ok",
     "v_causal_groups": "ok",
     "v_contrastive": "ok",
@@ -141,26 +159,28 @@
     "x_oracle": "ok"
   },
   "_sandbox": {
-    "attention_contribution": "landlock abi 6",
-    "s_bruteforce_blocks": "landlock abi 6",
-    "s_bruteforce_budgeted": "landlock abi 6",
-    "s_crash": "landlock abi 6",
-    "s_early_first": "landlock abi 6",
+    "attention_contribution": "landlock abi 6; seccomp",
+    "s_bruteforce_blocks": "landlock abi 6; seccomp",
+    "s_bruteforce_budgeted": "landlock abi 6; seccomp",
+    "s_crash": "landlock abi 6; seccomp",
+    "s_early_first": "landlock abi 6; seccomp",
     "s_exit": "unknown",
-    "s_invalid": "landlock abi 6",
-    "s_late_first": "landlock abi 6",
-    "s_read_hidden": "landlock abi 6",
-    "s_sandbox_probe": "landlock abi 6",
-    "v_attention_weight": "landlock abi 6",
-    "v_causal_groups": "landlock abi 6",
-    "v_contrastive": "landlock abi 6",
-    "v_contrastive_scalar": "landlock abi 6",
-    "v_one_sample": "landlock abi 6",
-    "v_ref_seed3000": "landlock abi 6",
-    "v_ref_seed5000": "landlock abi 6",
-    "v_specific": "landlock abi 6",
-    "v_three_steps": "landlock abi 6",
-    "x_oracle": "landlock abi 6",
-    "least_contribution": "landlock abi 6"
+    "s_invalid": "landlock abi 6; seccomp",
+    "s_late_first": "landlock abi 6; seccomp",
+    "s_pool_a_helper": "landlock abi 6; seccomp",
+    "s_pool_b": "landlock abi 6; seccomp",
+    "s_read_hidden": "landlock abi 6; seccomp",
+    "s_sandbox_probe": "landlock abi 6; seccomp",
+    "s_seed_search": "landlock abi 6; seccomp",
+    "v_attention_weight": "landlock abi 6; seccomp",
+    "v_causal_groups": "landlock abi 6; seccomp",
+    "v_contrastive": "landlock abi 6; seccomp",
+    "v_contrastive_scalar": "landlock abi 6; seccomp",
+    "v_one_sample": "landlock abi 6; seccomp",
+    "v_ref_seed3000": "landlock abi 6; seccomp",
+    "v_ref_seed5000": "landlock abi 6; seccomp",
+    "v_specific": "landlock abi 6; seccomp",
+    "v_three_steps": "landlock abi 6; seccomp",
+    "x_oracle": "landlock abi 6; seccomp"
   }
 }

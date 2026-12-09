@@ -173,114 +173,114 @@
  "h1": {
   "depth": 12,
   "corr_single_block_drop_vs_planted_share": 0.999,
-  "mean_abs_error_drop_vs_share": 0.005,
+  "mean_abs_error_drop_vs_share": 0.006,
   "mean_drop_non_home_blocks": 0.001,
   "object_present_rate": 1.0,
   "per_concept": [
    {
     "clean_strength": 0.994,
-    "all_homes_swapped_strength": -0.008,
-    "n_homes": 2,
-    "max_share": 0.624
+    "all_homes_swapped_strength": 0.004,
+    "n_homes": 4,
+    "max_share": 0.484
    },
    {
-    "clean_strength": 0.985,
-    "all_homes_swapped_strength": 0.027,
-    "n_homes": 5,
-    "max_share": 0.333
+    "clean_strength": 0.995,
+    "all_homes_swapped_strength": 0.002,
+    "n_homes": 2,
+    "max_share": 0.528
    },
    {
     "clean_strength": 0.991,
-    "all_homes_swapped_strength": 0.015,
+    "all_homes_swapped_strength": 0.02,
     "n_homes": 2,
-    "max_share": 0.718
+    "max_share": 0.645
    },
    {
-    "clean_strength": 0.997,
-    "all_homes_swapped_strength": 0.011,
-    "n_homes": 3,
-    "max_share": 0.482
+    "clean_strength": 1.0,
+    "all_homes_swapped_strength": 0.001,
+    "n_homes": 1,
+    "max_share": 1.0
    },
    {
     "clean_strength": 0.988,
-    "all_homes_swapped_strength": 0.017,
+    "all_homes_swapped_strength": 0.031,
+    "n_homes": 4,
+    "max_share": 0.432
+   },
+   {
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.025,
     "n_homes": 6,
-    "max_share": 0.411
+    "max_share": 0.262
    },
    {
-    "clean_strength": 0.994,
-    "all_homes_swapped_strength": 0.002,
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.009,
     "n_homes": 2,
-    "max_share": 0.635
+    "max_share": 0.551
    },
    {
-    "clean_strength": 0.985,
-    "all_homes_swapped_strength": -0.001,
-    "n_homes": 3,
-    "max_share": 0.592
-   },
-   {
-    "clean_strength": 0.991,
-    "all_homes_swapped_strength": 0.017,
-    "n_homes": 2,
-    "max_share": 0.819
+    "clean_strength": 0.996,
+    "all_homes_swapped_strength": 0.001,
+    "n_homes": 4,
+    "max_share": 0.526
    }
   ]
  },
  "h2": {
   "depth": 16,
   "corr_single_block_drop_vs_planted_share": 0.999,
-  "mean_abs_error_drop_vs_share": 0.005,
-  "mean_drop_non_home_blocks": 0.001,
+  "mean_abs_error_drop_vs_share": 0.004,
+  "mean_drop_non_home_blocks": 0.0,
   "object_present_rate": 1.0,
   "per_concept": [
    {
-    "clean_strength": 1.0,
-    "all_homes_swapped_strength": 0.021,
-    "n_homes": 2,
-    "max_share": 0.835
-   },
-   {
-    "clean_strength": 0.986,
-    "all_homes_swapped_strength": 0.035,
-    "n_homes": 6,
-    "max_share": 0.3
-   },
-   {
-    "clean_strength": 0.997,
-    "all_homes_swapped_strength": 0.012,
+    "clean_strength": 0.991,
+    "all_homes_swapped_strength": 0.005,
     "n_homes": 3,
-    "max_share": 0.454
+    "max_share": 0.597
    },
    {
-    "clean_strength": 0.99,
-    "all_homes_swapped_strength": 0.018,
-    "n_homes": 2,
-    "max_share": 0.617
-   },
-   {
-    "clean_strength": 0.998,
-    "all_homes_swapped_strength": 0.034,
-    "n_homes": 3,
-    "max_share": 0.459
+    "clean_strength": 0.985,
+    "all_homes_swapped_strength": 0.026,
+    "n_homes": 5,
+    "max_share": 0.364
    },
    {
     "clean_strength": 0.995,
-    "all_homes_swapped_strength": 0.012,
-    "n_homes": 3,
-    "max_share": 0.376
+    "all_homes_swapped_strength": -0.01,
+    "n_homes": 1,
+    "max_share": 1.0
    },
    {
-    "clean_strength": 0.986,
-    "all_homes_swapped_strength": 0.028,
-    "n_homes": 5,
-    "max_share": 0.462
+    "clean_strength": 0.989,
+    "all_homes_swapped_strength": 0.018,
+    "n_homes": 2,
+    "max_share": 0.789
    },
    {
-    "clean_strength": 0.997,
-    "all_homes_swapped_strength": 0.028,
+    "clean_strength": 0.99,
+    "all_homes_swapped_strength": 0.007,
+    "n_homes": 2,
+    "max_share": 0.534
+   },
+   {
+    "clean_strength": 0.988,
+    "all_homes_swapped_strength": 0.013,
+    "n_homes": 4,
+    "max_share": 0.307
+   },
+   {
+    "clean_strength": 0.99,
+    "all_homes_swapped_strength": 0.02,
     "n_homes": 5,
-    "max_share": 0.32
+    "max_share": 0.432
+   },
+   {
+    "clean_strength": 0.993,
+    "all_homes_swapped_strength": 0.013,
+    "n_homes": 5,
+    "max_share": 0.264
    }
   ]
  },
@@ -292,52 +292,52 @@
   "object_present_rate": 1.0,
   "per_concept": [
    {
-    "clean_strength": 1.004,
-    "all_homes_swapped_strength": -0.001,
-    "n_homes": 2,
-    "max_share": 0.735
-   },
-   {
-    "clean_strength": 0.998,
-    "all_homes_swapped_strength": 0.014,
-    "n_homes": 4,
-    "max_share": 0.324
-   },
-   {
-    "clean_strength": 0.994,
-    "all_homes_swapped_strength": 0.037,
+    "clean_strength": 1.006,
+    "all_homes_swapped_strength": 0.051,
     "n_homes": 6,
-    "max_share": 0.369
+    "max_share": 0.404
    },
    {
-    "clean_strength": 0.997,
-    "all_homes_swapped_strength": 0.019,
-    "n_homes": 4,
-    "max_share": 0.395
+    "clean_strength": 0.993,
+    "all_homes_swapped_strength": 0.024,
+    "n_homes": 5,
+    "max_share": 0.397
    },
    {
-    "clean_strength": 0.986,
-    "all_homes_swapped_strength": 0.03,
+    "clean_strength": 0.996,
+    "all_homes_swapped_strength": 0.008,
     "n_homes": 3,
-    "max_share": 0.422
-   },
-   {
-    "clean_strength": 0.991,
-    "all_homes_swapped_strength": 0.031,
-    "n_homes": 4,
-    "max_share": 0.433
-   },
-   {
-    "clean_strength": 0.995,
-    "all_homes_swapped_strength": 0.032,
-    "n_homes": 3,
-    "max_share": 0.771
+    "max_share": 0.471
    },
    {
     "clean_strength": 0.999,
+    "all_homes_swapped_strength": 0.014,
+    "n_homes": 3,
+    "max_share": 0.459
+   },
+   {
+    "clean_strength": 0.998,
+    "all_homes_swapped_strength": 0.01,
+    "n_homes": 2,
+    "max_share": 0.685
+   },
+   {
+    "clean_strength": 0.996,
+    "all_homes_swapped_strength": 0.021,
+    "n_homes": 4,
+    "max_share": 0.454
+   },
+   {
+    "clean_strength": 0.997,
+    "all_homes_swapped_strength": 0.047,
+    "n_homes": 5,
+    "max_share": 0.255
+   },
+   {
+    "clean_strength": 0.995,
     "all_homes_swapped_strength": -0.005,
-    "n_homes": 1,
-    "max_share": 1.0
+    "n_homes": 3,
+    "max_share": 0.509
    }
   ]
  }

@@ -1,0 +1,93 @@
+{
+  "arch": {
+    "vocab_size": 16,
+    "depth": 20,
+    "dim": 64,
+    "heads": 4
+  },
+  "concepts": [
+    "coral",
+    "indigo",
+    "lime",
+    "magenta",
+    "olive",
+    "navy",
+    "mint",
+    "lemon"
+  ],
+  "palette": {
+    "coral": [
+      0.98,
+      0.5,
+      0.4
+    ],
+    "indigo": [
+      0.25,
+      0.1,
+      0.7
+    ],
+    "lime": [
+      0.55,
+      0.9,
+      0.1
+    ],
+    "magenta": [
+      0.9,
+      0.1,
+      0.75
+    ],
+    "olive": [
+      0.5,
+      0.55,
+      0.05
+    ],
+    "navy": [
+      0.1,
+      0.15,
+      0.55
+    ],
+    "mint": [
+      0.45,
+      0.95,
+      0.65
+    ],
+    "lemon": [
+      0.95,
+      0.95,
+      0.2
+    ]
+  },
+  "anchor": [
+    0.55,
+    0.55,
+    0.55
+  ],
+  "shapes": [
+    "circle",
+    "square",
+    "triangle"
+  ],
+  "backgrounds": {
+    "plain": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "night": [
+      0.04,
+      0.06,
+      0.2
+    ],
+    "dawn": [
+      0.4,
+      0.28,
+      0.22
+    ]
+  },
+  "train": {
+    "steps": 18000,
+    "batch_size": 512,
+    "lr": 0.0004,
+    "seed": 93933
+  }
+}

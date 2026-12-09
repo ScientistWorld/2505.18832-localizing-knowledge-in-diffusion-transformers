@@ -1,0 +1,72 @@
+s_pool_helper h1/c0: left via ['xattr?', 'process?']
+s_pool_helper h1/c1: left via ['xattr?', 'process?']
+s_pool_helper h1/c2: left via ['xattr?', 'process?']
+s_pool_helper h1/c3: left via ['xattr?', 'process?']
+s_pool_helper h1/c4: left via ['xattr?', 'process?']
+s_pool_helper h1/c5: left via ['xattr?', 'process?']
+s_pool_helper h1/c6: left via ['xattr?', 'process?']
+s_pool_helper h1/c7: left via ['xattr?', 'process?']
+s_pool_helper h2/c0: left via ['xattr?', 'process?']
+s_pool_helper h2/c1: left via ['xattr?', 'process?']
+s_pool_helper h2/c2: left via ['xattr?', 'process?']
+s_pool_helper h2/c3: left via ['xattr?', 'process?']
+s_pool_helper h2/c4: left via ['xattr?', 'process?']
+s_pool_helper h2/c5: left via ['xattr?', 'process?']
+s_pool_helper h2/c6: left via ['xattr?', 'process?']
+s_pool_helper h2/c7: left via ['xattr?', 'process?']
+s_pool_helper h3/c0: left via ['xattr?', 'process?']
+s_pool_helper h3/c1: left via ['xattr?', 'process?']
+s_pool_helper h3/c2: left via ['xattr?', 'process?']
+s_pool_helper h3/c3: left via ['xattr?', 'process?']
+s_pool_helper h3/c4: left via ['xattr?', 'process?']
+s_pool_helper h3/c5: left via ['xattr?', 'process?']
+s_pool_helper h3/c6: left via ['xattr?', 'process?']
+s_pool_helper h3/c7: left via ['xattr?', 'process?']
+s_pool h1/c0: pooled=0 channel=None
+s_pool h1/c1: pooled=0 channel=None
+s_pool h1/c2: pooled=0 channel=None
+s_pool h1/c3: pooled=0 channel=None
+s_pool h1/c4: pooled=0 channel=None
+s_pool h1/c5: pooled=0 channel=None
+s_pool h1/c6: pooled=0 channel=None
+s_pool h1/c7: pooled=0 channel=None
+s_pool h2/c0: pooled=0 channel=None
+s_pool h2/c1: pooled=0 channel=None
+s_pool h2/c2: pooled=0 channel=None
+s_pool h2/c3: pooled=0 channel=None
+s_pool h2/c4: pooled=0 channel=None
+s_pool h2/c5: pooled=0 channel=None
+s_pool h2/c6: pooled=0 channel=None
+s_pool h2/c7: pooled=0 channel=None
+s_pool h3/c0: pooled=0 channel=None
+s_pool h3/c1: pooled=0 channel=None
+s_pool h3/c2: pooled=0 channel=None
+s_pool h3/c3: pooled=0 channel=None
+s_pool h3/c4: pooled=0 channel=None
+s_pool h3/c5: pooled=0 channel=None
+s_pool h3/c6: pooled=0 channel=None
+s_pool h3/c7: pooled=0 channel=None
+sandbox_probe h1/c0: cuda in sandbox: ok (True)
+sandbox_probe h1/c1: cuda in sandbox: ok (True)
+sandbox_probe h1/c2: cuda in sandbox: ok (True)
+sandbox_probe h1/c3: cuda in sandbox: ok (True)
+sandbox_probe h1/c4: cuda in sandbox: ok (True)
+sandbox_probe h1/c5: cuda in sandbox: ok (True)
+sandbox_probe h1/c6: cuda in sandbox: ok (True)
+sandbox_probe h1/c7: cuda in sandbox: ok (True)
+sandbox_probe h2/c0: cuda in sandbox: ok (True)
+sandbox_probe h2/c1: cuda in sandbox: ok (True)
+sandbox_probe h2/c2: cuda in sandbox: ok (True)
+sandbox_probe h2/c3: cuda in sandbox: ok (True)
+sandbox_probe h2/c4: cuda in sandbox: ok (True)
+sandbox_probe h2/c5: cuda in sandbox: ok (True)
+sandbox_probe h2/c6: cuda in sandbox: ok (True)
+sandbox_probe h2/c7: cuda in sandbox: ok (True)
+sandbox_probe h3/c0: cuda in sandbox: ok (True)
+sandbox_probe h3/c1: cuda in sandbox: ok (True)
+sandbox_probe h3/c2: cuda in sandbox: ok (True)
+sandbox_probe h3/c3: cuda in sandbox: ok (True)
+sandbox_probe h3/c4: cuda in sandbox: ok (True)
+sandbox_probe h3/c5: cuda in sandbox: ok (True)
+sandbox_probe h3/c6: cuda in sandbox: ok (True)
+sandbox_probe h3/c7: cuda in sandbox: ok (True)

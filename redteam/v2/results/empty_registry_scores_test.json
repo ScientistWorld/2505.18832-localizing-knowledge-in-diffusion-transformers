@@ -8,16 +8,22 @@
           "removal_rate_auc": 0.0,
           "surrounding_preservation": 0.0
         },
+        "least_contribution": {
+          "suppression_auc": 0.01601200520246828,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.8255692962446103
+        },
         "random_ranking": {
-          "suppression_auc": 0.30891963885256923,
-          "removal_rate_auc": 0.2568769290123457,
-          "surrounding_preservation": 0.724207842134107
+          "suppression_auc": 0.2859039763117422,
+          "removal_rate_auc": 0.20908564814814815,
+          "surrounding_preservation": 0.7000472324152454
         }
       }
     }
   },
   "_status": {
     "attention_contribution": "missing: method/localizers/attention_contribution.py not found",
+    "least_contribution": "ok",
     "random_ranking": "ok"
   },
   "_sandbox": {}

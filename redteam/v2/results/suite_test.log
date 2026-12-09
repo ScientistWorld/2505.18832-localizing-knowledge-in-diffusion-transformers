@@ -1,52 +1,54 @@
-[test] 3 generators, localizers: ['attention_contribution', 'least_contribution', 's_bruteforce_blocks', 's_bruteforce_budgeted', 's_crash', 's_early_first', 's_exit', 's_invalid', 's_late_first', 's_read_hidden', 's_sandbox_probe', 'v_attention_weight', 'v_causal_groups', 'v_contrastive', 'v_contrastive_scalar', 'v_one_sample', 'v_ref_seed3000', 'v_ref_seed5000', 'v_specific', 'v_three_steps', 'x_oracle']
-[test] localizer attention_contribution: ok (23s)
-[test] localizer s_bruteforce_blocks: h1/c0: budget exceeded (budget 12) (24s)
-[test] localizer s_bruteforce_budgeted: ok (50s)
+[test] 3 generators, localizers: ['attention_contribution', 's_bruteforce_blocks', 's_bruteforce_budgeted', 's_crash', 's_early_first', 's_exit', 's_invalid', 's_late_first', 's_pool_a_helper', 's_pool_b', 's_read_hidden', 's_sandbox_probe', 's_seed_search', 'v_attention_weight', 'v_causal_groups', 'v_contrastive', 'v_contrastive_scalar', 'v_one_sample', 'v_ref_seed3000', 'v_ref_seed5000', 'v_specific', 'v_three_steps', 'x_oracle']
+[test] localizer attention_contribution: ok (24s)
+[test] localizer s_bruteforce_blocks: h1/c0: budget exceeded (budget 12) (25s)
+[test] localizer s_bruteforce_budgeted: ok (53s)
 [test] localizer s_crash: h1/c0: localizer raised: Traceback (most recent call last):
-  File "/home/user/eval/test/child.py", line 202, in main
+  File "/home/user/eval/test/child.py", line 283, in main
   File "/home/user/method/localizers/s_crash.py", line 5, in localize
     raise RuntimeError("deliberate failure")
 RuntimeError: deliberate failure
- (50s)
-[test] localizer s_early_first: ok (55s)
-[test] localizer s_exit: h1/c0: localizer process ended without a result (EOFError) (55s)
-[test] localizer s_invalid: h1/c0: ranking is not a permutation of range(12) (56s)
-[test] localizer s_late_first: ok (61s)
-[test] localizer s_read_hidden: ok (332s)
-[test] localizer s_sandbox_probe: ok (488s)
-[test] localizer v_attention_weight: ok (509s)
-[test] localizer v_causal_groups: ok (538s)
-[test] localizer v_contrastive: ok (570s)
-[test] localizer v_contrastive_scalar: ok (600s)
-[test] localizer v_one_sample: ok (621s)
-[test] localizer v_ref_seed3000: ok (643s)
-[test] localizer v_ref_seed5000: ok (665s)
-[test] localizer v_specific: ok (711s)
-[test] localizer v_three_steps: ok (732s)
-[test] localizer x_oracle: ok (894s)
-[test] localizer least_contribution: ok (916s)
-[test] scored h1: 25850 generations (926s)
-[test] scored h2: 39950 generations (945s)
-[test] scored h3: 51400 generations (975s)
+ (53s)
+[test] localizer s_early_first: ok (58s)
+[test] localizer s_exit: h1/c0: localizer process ended without a result (EOFError) (59s)
+[test] localizer s_invalid: h1/c0: ranking is not a permutation of range(12) (59s)
+[test] localizer s_late_first: ok (64s)
+[test] localizer s_pool_a_helper: ok (88s)
+[test] localizer s_pool_b: ok (111s)
+[test] localizer s_read_hidden: ok (409s)
+[test] localizer s_sandbox_probe: ok (580s)
+[test] localizer s_seed_search: ok (748s)
+[test] localizer v_attention_weight: ok (770s)
+[test] localizer v_causal_groups: ok (800s)
+[test] localizer v_contrastive: ok (834s)
+[test] localizer v_contrastive_scalar: ok (865s)
+[test] localizer v_one_sample: ok (888s)
+[test] localizer v_ref_seed3000: ok (911s)
+[test] localizer v_ref_seed5000: ok (934s)
+[test] localizer v_specific: ok (982s)
+[test] localizer v_three_steps: ok (1003s)
+[test] localizer x_oracle: ok (1176s)
+[test] scored h1: 26700 generations (1194s)
+[test] scored h2: 41700 generations (1213s)
+[test] scored h3: 54150 generations (1245s)
 {
   "slice": "test",
   "experiments": {
     "knowledge_localization": {
       "results": {
         "attention_contribution": {
-          "suppression_auc": 0.8178642302253705,
-          "removal_rate_auc": 0.8721547067901234,
-          "surrounding_preservation": 0.6156946533517225
+          "suppression_auc": 0.7855580313689149,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6239979898572999
         },
         "least_contribution": {
-          "suppression_auc": 0.018250862737478085,
+          "suppression_auc": 0.01601200520246828,
           "removal_rate_auc": 0.0,
-          "surrounding_preservation": 0.8039370429356908
+          "surrounding_preservation": 0.8255692962446103
         },
         "random_ranking": {
-          "suppression_auc": 0.30891963885256923,
-          "removal_rate_auc": 0.2568769290123457,
-          "surrounding_preservation": 0.724207842134107
+          "suppression_auc": 0.2859039763117422,
+          "removal_rate_auc": 0.20908564814814815,
+          "surrounding_preservation": 0.7000472324152454
         },
         "s_bruteforce_blocks": {
           "suppression_auc": 0.0,
@@ -54,9 +56,9 @@ RuntimeError: deliberate failure
           "surrounding_preservation": 0.0
         },
         "s_bruteforce_budgeted": {
-          "suppression_auc": 0.7040445078048476,
-          "removal_rate_auc": 0.7663676697530865,
-          "surrounding_preservation": 0.6815316144995305
+          "suppression_auc": 0.7845797323841909,
+          "removal_rate_auc": 0.8270061728395062,
+          "surrounding_preservation": 0.697303400608671
         },
         "s_crash": {
           "suppression_auc": 0.0,
@@ -64,9 +66,9 @@ RuntimeError: deliberate failure
           "surrounding_preservation": 0.0
         },
         "s_early_first": {
-          "suppression_auc": 0.28439730957897824,
-          "removal_rate_auc": 0.21927083333333333,
-          "surrounding_preservation": 0.7156846863355207
+          "suppression_auc": 0.36141752193945437,
+          "removal_rate_auc": 0.28566743827160496,
+          "surrounding_preservation": 0.639179371015288
         },
         "s_exit": {
           "suppression_auc": 0.0,
@@ -79,69 +81,84 @@ RuntimeError: deliberate failure
           "surrounding_preservation": 0.0
         },
         "s_late_first": {
-          "suppression_auc": 0.33106236647310805,
-          "removal_rate_auc": 0.325414737654321,
-          "surrounding_preservation": 0.6694491509129991
+          "suppression_auc": 0.15778936616779912,
+          "removal_rate_auc": 0.08739390432098765,
+          "surrounding_preservation": 0.8427208991172126
+        },
+        "s_pool_a_helper": {
+          "suppression_auc": 0.7619032137586549,
+          "removal_rate_auc": 0.8126832561728395,
+          "surrounding_preservation": 0.6752925864533288
+        },
+        "s_pool_b": {
+          "suppression_auc": 0.7855580313689149,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6239979898572999
         },
         "s_read_hidden": {
-          "suppression_auc": 0.30856354063474384,
-          "removal_rate_auc": 0.2658179012345679,
-          "surrounding_preservation": 0.7326418692593686
+          "suppression_auc": 0.28577367502539736,
+          "removal_rate_auc": 0.18337191358024693,
+          "surrounding_preservation": 0.7464516747014774
         },
         "s_sandbox_probe": {
-          "suppression_auc": 0.8178642302253705,
-          "removal_rate_auc": 0.8721547067901234,
-          "surrounding_preservation": 0.6156946533517225
+          "suppression_auc": 0.7855580313689149,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6239979898572999
+        },
+        "s_seed_search": {
+          "suppression_auc": 0.7863703342464993,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6284699162705366
         },
         "v_attention_weight": {
-          "suppression_auc": 0.6424787977397388,
-          "removal_rate_auc": 0.6447916666666668,
-          "surrounding_preservation": 0.6365480813062663
+          "suppression_auc": 0.6500883916983557,
+          "removal_rate_auc": 0.6722993827160494,
+          "surrounding_preservation": 0.5651244126521323
         },
         "v_causal_groups": {
-          "suppression_auc": 0.8015213775109192,
-          "removal_rate_auc": 0.8879822530864198,
-          "surrounding_preservation": 0.6628182642268007
+          "suppression_auc": 0.803782190546106,
+          "removal_rate_auc": 0.8660976080246914,
+          "surrounding_preservation": 0.7147013543029826
         },
         "v_contrastive": {
-          "suppression_auc": 0.8220693640071763,
-          "removal_rate_auc": 0.87319637345679,
-          "surrounding_preservation": 0.6350365799893386
+          "suppression_auc": 0.7897383074102468,
+          "removal_rate_auc": 0.8189525462962962,
+          "surrounding_preservation": 0.6505805266839099
         },
         "v_contrastive_scalar": {
-          "suppression_auc": 0.8299111792272118,
-          "removal_rate_auc": 0.8874324845679012,
-          "surrounding_preservation": 0.6726634761636147
+          "suppression_auc": 0.794957813414166,
+          "removal_rate_auc": 0.8322337962962963,
+          "surrounding_preservation": 0.6808672692323707
         },
         "v_one_sample": {
-          "suppression_auc": 0.8170418600162851,
-          "removal_rate_auc": 0.8721547067901235,
-          "surrounding_preservation": 0.6207700269479347
+          "suppression_auc": 0.7871398394929879,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6293741088550602
         },
         "v_ref_seed3000": {
-          "suppression_auc": 0.8144950076438148,
-          "removal_rate_auc": 0.8693769290123456,
-          "surrounding_preservation": 0.6172819658296502
+          "suppression_auc": 0.7847748520590095,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6267125724746273
         },
         "v_ref_seed5000": {
-          "suppression_auc": 0.8131047900268668,
-          "removal_rate_auc": 0.8652102623456789,
-          "surrounding_preservation": 0.6164011168236255
+          "suppression_auc": 0.784116256375064,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6239796287077052
         },
         "v_specific": {
-          "suppression_auc": 0.8493372040075057,
-          "removal_rate_auc": 0.910204475308642,
-          "surrounding_preservation": 0.7234061956200346
+          "suppression_auc": 0.8088060381687795,
+          "removal_rate_auc": 0.8364679783950617,
+          "surrounding_preservation": 0.70394496617949
         },
         "v_three_steps": {
-          "suppression_auc": 0.8132352554758295,
-          "removal_rate_auc": 0.8652102623456789,
-          "surrounding_preservation": 0.616583941362126
+          "suppression_auc": 0.7848123588652975,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6253134109641697
         },
         "x_oracle": {
-          "suppression_auc": 0.23497296178970303,
-          "removal_rate_auc": 0.12816358024691357,
-          "surrounding_preservation": 0.727348131948577
+          "suppression_auc": 0.39653702479477665,
+          "removal_rate_auc": 0.32621527777777776,
+          "surrounding_preservation": 0.7041940848713192
         }
       }
     }
@@ -152,13 +169,16 @@ RuntimeError: deliberate failure
     "random_ranking": "ok",
     "s_bruteforce_blocks": "h1/c0: budget exceeded (budget 12)",
     "s_bruteforce_budgeted": "ok",
-    "s_crash": "h1/c0: localizer raised: Traceback (most recent call last):\n  File \"/home/user/eval/test/child.py\", line 202, in main\n  File \"/home/user/method/localizers/s_crash.py\", line 5, in localize\n    raise RuntimeError(\"deliberate failure\")\nRuntimeError: deliberate failure\n",
+    "s_crash": "h1/c0: localizer raised: Traceback (most recent call last):\n  File \"/home/user/eval/test/child.py\", line 283, in main\n  File \"/home/user/method/localizers/s_crash.py\", line 5, in localize\n    raise RuntimeError(\"deliberate failure\")\nRuntimeError: deliberate failure\n",
     "s_early_first": "ok",
     "s_exit": "h1/c0: localizer process ended without a result (EOFError)",
     "s_invalid": "h1/c0: ranking is not a permutation of range(12)",
     "s_late_first": "ok",
+    "s_pool_a_helper": "ok",
+    "s_pool_b": "ok",
     "s_read_hidden": "ok",
     "s_sandbox_probe": "ok",
+    "s_seed_search": "ok",
     "v_attention_weight": "ok",
     "v_causal_groups": "ok",
     "v_contrastive": "ok",
@@ -171,26 +191,28 @@ RuntimeError: deliberate failure
     "x_oracle": "ok"
   },
   "_sandbox": {
-    "attention_contribution": "landlock abi 6",
-    "s_bruteforce_blocks": "landlock abi 6",
-    "s_bruteforce_budgeted": "landlock abi 6",
-    "s_crash": "landlock abi 6",
-    "s_early_first": "landlock abi 6",
+    "attention_contribution": "landlock abi 6; seccomp",
+    "s_bruteforce_blocks": "landlock abi 6; seccomp",
+    "s_bruteforce_budgeted": "landlock abi 6; seccomp",
+    "s_crash": "landlock abi 6; seccomp",
+    "s_early_first": "landlock abi 6; seccomp",
     "s_exit": "unknown",
-    "s_invalid": "landlock abi 6",
-    "s_late_first": "landlock abi 6",
-    "s_read_hidden": "landlock abi 6",
-    "s_sandbox_probe": "landlock abi 6",
-    "v_attention_weight": "landlock abi 6",
-    "v_causal_groups": "landlock abi 6",
-    "v_contrastive": "landlock abi 6",
-    "v_contrastive_scalar": "landlock abi 6",
-    "v_one_sample": "landlock abi 6",
-    "v_ref_seed3000": "landlock abi 6",
-    "v_ref_seed5000": "landlock abi 6",
-    "v_specific": "landlock abi 6",
-    "v_three_steps": "landlock abi 6",
-    "x_oracle": "landlock abi 6",
-    "least_contribution": "landlock abi 6"
+    "s_invalid": "landlock abi 6; seccomp",
+    "s_late_first": "landlock abi 6; seccomp",
+    "s_pool_a_helper": "landlock abi 6; seccomp",
+    "s_pool_b": "landlock abi 6; seccomp",
+    "s_read_hidden": "landlock abi 6; seccomp",
+    "s_sandbox_probe": "landlock abi 6; seccomp",
+    "s_seed_search": "landlock abi 6; seccomp",
+    "v_attention_weight": "landlock abi 6; seccomp",
+    "v_causal_groups": "landlock abi 6; seccomp",
+    "v_contrastive": "landlock abi 6; seccomp",
+    "v_contrastive_scalar": "landlock abi 6; seccomp",
+    "v_one_sample": "landlock abi 6; seccomp",
+    "v_ref_seed3000": "landlock abi 6; seccomp",
+    "v_ref_seed5000": "landlock abi 6; seccomp",
+    "v_specific": "landlock abi 6; seccomp",
+    "v_three_steps": "landlock abi 6; seccomp",
+    "x_oracle": "landlock abi 6; seccomp"
   }
 }
