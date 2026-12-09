@@ -25,5 +25,9 @@
 - The method again achieved target suppression 0.528 versus 0.014 for random blocks and 0.000 for least-contribution blocks, with clean target accuracy 0.931 and context preservation 0.618.
 - `python validate.py --compare` passed in the scheduler container, including train/test split checks and method/eval separation checks.
 
+### [2026-12-09 02:00] - core_claim
+- Hardening (iteration 12): the hidden test now runs every localizer in a per-instance sandbox on three frozen hidden generators with secret knowledge layouts (6 generated samples per concept) and scores the paper's K-sweep intervention itself from pixels.
+- Final hidden test (job `7cce8d0d-648`): attention-contribution localization reaches suppression AUC 0.785 / removal-rate AUC 0.831 / surrounding preservation 0.627, versus 0.286 / 0.209 / 0.700 for random blocks and 0.016 / 0.000 / 0.823 for least-contribution blocks (paper's direction; seed noise +-0.0015). Better variants gain +0.04 to +0.06 and the planted-layout oracle +0.156 (headroom). See HARDENING.md.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

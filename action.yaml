@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Final check part 2: per-instance budget 6 (budget 12 let single-block brute force outrank the reference on h1). Reruns pooling-before (4 files x 6), the full variant/shortcut suite on both slices, the reference alone, ranks and validate on the already rebuilt hidden generators."
+notes: "Hardened: per-instance sandbox closes budget pooling (+0.171 -> 0.000), secret layout seeds close seed search (+0.109 -> +0.003), budget 6 stops within-budget brute force (+0.034 -> -0.321); reference 0.785/0.831/0.627 on hidden test, better variants +0.04..+0.06, oracle +0.156, seed noise +-0.0015. See HARDENING.md."
