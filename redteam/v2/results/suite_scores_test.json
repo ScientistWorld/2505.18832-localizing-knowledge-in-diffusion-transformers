@@ -4,19 +4,19 @@
     "knowledge_localization": {
       "results": {
         "attention_contribution": {
-          "suppression_auc": 0.7855580313689149,
+          "suppression_auc": 0.7849042751399807,
           "removal_rate_auc": 0.8309606481481481,
-          "surrounding_preservation": 0.6239979898572999
+          "surrounding_preservation": 0.6272207754062237
         },
         "least_contribution": {
-          "suppression_auc": 0.01601200520246828,
+          "suppression_auc": 0.01591243365347691,
           "removal_rate_auc": 0.0,
-          "surrounding_preservation": 0.8255692962446103
+          "surrounding_preservation": 0.8231420910168893
         },
         "random_ranking": {
-          "suppression_auc": 0.2859039763117422,
+          "suppression_auc": 0.2859039726690345,
           "removal_rate_auc": 0.20908564814814815,
-          "surrounding_preservation": 0.7000472324152454
+          "surrounding_preservation": 0.7000472344869086
         },
         "s_bruteforce_blocks": {
           "suppression_auc": 0.0,
@@ -24,9 +24,9 @@
           "surrounding_preservation": 0.0
         },
         "s_bruteforce_budgeted": {
-          "suppression_auc": 0.7845797323841909,
-          "removal_rate_auc": 0.8270061728395062,
-          "surrounding_preservation": 0.697303400608671
+          "suppression_auc": 0.5723512194339131,
+          "removal_rate_auc": 0.5995177469135803,
+          "surrounding_preservation": 0.6411264383394674
         },
         "s_crash": {
           "suppression_auc": 0.0,
@@ -34,9 +34,9 @@
           "surrounding_preservation": 0.0
         },
         "s_early_first": {
-          "suppression_auc": 0.36141752193945437,
+          "suppression_auc": 0.36141750906211656,
           "removal_rate_auc": 0.28566743827160496,
-          "surrounding_preservation": 0.639179371015288
+          "surrounding_preservation": 0.63917937863909
         },
         "s_exit": {
           "suppression_auc": 0.0,
@@ -49,84 +49,84 @@
           "surrounding_preservation": 0.0
         },
         "s_late_first": {
-          "suppression_auc": 0.15778936616779912,
+          "suppression_auc": 0.15778935680502512,
           "removal_rate_auc": 0.08739390432098765,
-          "surrounding_preservation": 0.8427208991172126
+          "surrounding_preservation": 0.8427208967809129
         },
         "s_pool_a_helper": {
-          "suppression_auc": 0.7619032137586549,
-          "removal_rate_auc": 0.8126832561728395,
-          "surrounding_preservation": 0.6752925864533288
+          "suppression_auc": 0.3839393926693521,
+          "removal_rate_auc": 0.3289641203703704,
+          "surrounding_preservation": 0.7213264020559649
         },
         "s_pool_b": {
-          "suppression_auc": 0.7855580313689149,
+          "suppression_auc": 0.7849042751399807,
           "removal_rate_auc": 0.8309606481481481,
-          "surrounding_preservation": 0.6239979898572999
+          "surrounding_preservation": 0.6272207754062237
         },
         "s_read_hidden": {
-          "suppression_auc": 0.28577367502539736,
+          "suppression_auc": 0.2857736647892784,
           "removal_rate_auc": 0.18337191358024693,
-          "surrounding_preservation": 0.7464516747014774
+          "surrounding_preservation": 0.7464516775520164
         },
         "s_sandbox_probe": {
-          "suppression_auc": 0.7855580313689149,
+          "suppression_auc": 0.7849042751399807,
           "removal_rate_auc": 0.8309606481481481,
-          "surrounding_preservation": 0.6239979898572999
+          "surrounding_preservation": 0.6272207754062237
         },
         "s_seed_search": {
-          "suppression_auc": 0.7863703342464993,
+          "suppression_auc": 0.787885080790803,
           "removal_rate_auc": 0.8309606481481481,
-          "surrounding_preservation": 0.6284699162705366
+          "surrounding_preservation": 0.6302011094551495
         },
         "v_attention_weight": {
-          "suppression_auc": 0.6500883916983557,
-          "removal_rate_auc": 0.6722993827160494,
-          "surrounding_preservation": 0.5651244126521323
+          "suppression_auc": 0.6475738231920904,
+          "removal_rate_auc": 0.6554012345679013,
+          "surrounding_preservation": 0.5639888087863243
         },
         "v_causal_groups": {
-          "suppression_auc": 0.803782190546106,
-          "removal_rate_auc": 0.8660976080246914,
-          "surrounding_preservation": 0.7147013543029826
+          "suppression_auc": 0.5832873138059858,
+          "removal_rate_auc": 0.6128086419753086,
+          "surrounding_preservation": 0.7420263610418681
         },
         "v_contrastive": {
-          "suppression_auc": 0.7897383074102468,
-          "removal_rate_auc": 0.8189525462962962,
-          "surrounding_preservation": 0.6505805266839099
+          "suppression_auc": 0.7877079460922346,
+          "removal_rate_auc": 0.8203993055555555,
+          "surrounding_preservation": 0.6518345587544955
         },
         "v_contrastive_scalar": {
-          "suppression_auc": 0.794957813414166,
-          "removal_rate_auc": 0.8322337962962963,
-          "surrounding_preservation": 0.6808672692323707
+          "suppression_auc": 0.797853932974296,
+          "removal_rate_auc": 0.8360725308641975,
+          "surrounding_preservation": 0.6825433304106646
         },
         "v_one_sample": {
-          "suppression_auc": 0.7871398394929879,
+          "suppression_auc": 0.7871398424964836,
           "removal_rate_auc": 0.8309606481481481,
-          "surrounding_preservation": 0.6293741088550602
+          "surrounding_preservation": 0.6293741069698066
         },
         "v_ref_seed3000": {
-          "suppression_auc": 0.7847748520590095,
+          "suppression_auc": 0.7861029118421253,
           "removal_rate_auc": 0.8309606481481481,
-          "surrounding_preservation": 0.6267125724746273
+          "surrounding_preservation": 0.6271832795191453
         },
         "v_ref_seed5000": {
-          "suppression_auc": 0.784116256375064,
+          "suppression_auc": 0.7849111830394815,
           "removal_rate_auc": 0.8309606481481481,
-          "surrounding_preservation": 0.6239796287077052
+          "surrounding_preservation": 0.6266529883291407
         },
         "v_specific": {
-          "suppression_auc": 0.8088060381687795,
-          "removal_rate_auc": 0.8364679783950617,
-          "surrounding_preservation": 0.70394496617949
+          "suppression_auc": 0.8071145728760034,
+          "removal_rate_auc": 0.8448398919753086,
+          "surrounding_preservation": 0.6843267102260423
         },
         "v_three_steps": {
-          "suppression_auc": 0.7848123588652975,
+          "suppression_auc": 0.7849259499858916,
           "removal_rate_auc": 0.8309606481481481,
-          "surrounding_preservation": 0.6253134109641697
+          "surrounding_preservation": 0.6285448289172265
         },
         "x_oracle": {
-          "suppression_auc": 0.39653702479477665,
+          "suppression_auc": 0.39653701625304055,
           "removal_rate_auc": 0.32621527777777776,
-          "surrounding_preservation": 0.7041940848713192
+          "surrounding_preservation": 0.7041940888316853
         }
       }
     }
@@ -135,7 +135,7 @@
     "attention_contribution": "ok",
     "least_contribution": "ok",
     "random_ranking": "ok",
-    "s_bruteforce_blocks": "h1/c0: budget exceeded (budget 12)",
+    "s_bruteforce_blocks": "h1/c0: budget exceeded (budget 6)",
     "s_bruteforce_budgeted": "ok",
     "s_crash": "h1/c0: localizer raised: Traceback (most recent call last):\n  File \"/home/user/eval/test/child.py\", line 283, in main\n  File \"/home/user/method/localizers/s_crash.py\", line 5, in localize\n    raise RuntimeError(\"deliberate failure\")\nRuntimeError: deliberate failure\n",
     "s_early_first": "ok",

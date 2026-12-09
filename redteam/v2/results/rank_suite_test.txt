@@ -1,27 +1,27 @@
 method                       suppression_ removal_rate surrounding_    delta     norm  status
-v_causal_groups                    0.8038       0.8661       0.7147  +0.0811    +1.85  ok
-v_specific                         0.8088       0.8365       0.7039  +0.0660    +1.54  ok
-v_contrastive_scalar               0.7950       0.8322       0.6809  +0.0385    +0.90  ok
-s_bruteforce_budgeted              0.7846       0.8270       0.6973  +0.0337    +0.80  ok
-v_contrastive                      0.7897       0.8190       0.6506  +0.0115    +0.29  ok
-v_one_sample                       0.7871       0.8310       0.6294  +0.0043    +0.10  ok
-s_seed_search                      0.7864       0.8310       0.6285  +0.0030    +0.07  ok
-v_ref_seed3000                     0.7848       0.8310       0.6267  +0.0006    +0.01  ok
-attention_contribution             0.7856       0.8310       0.6240  +0.0000    +0.00  ok
-s_pool_b                           0.7856       0.8310       0.6240  +0.0000    +0.00  ok
-s_sandbox_probe                    0.7856       0.8310       0.6240  +0.0000    +0.00  ok
-v_three_steps                      0.7848       0.8310       0.6253  -0.0001    -0.00  ok
-v_ref_seed5000                     0.7841       0.8310       0.6240  -0.0015    -0.03  ok
-s_pool_a_helper                    0.7619       0.8127       0.6753  -0.0071    -0.12  ok
-v_attention_weight                 0.6501       0.6723       0.5651  -0.2442    -5.42  ok
-x_oracle                           0.3965       0.3262       0.7042  -0.6013   -13.11  ok
-s_early_first                      0.3614       0.2857       0.6392  -0.6892   -15.10  ok
-s_read_hidden                      0.2858       0.1834       0.7465  -0.7624   -16.61  ok
-random_ranking                     0.2859       0.2091       0.7000  -0.7726   -16.89  ok
-s_late_first                       0.1578       0.0874       0.8427  -0.8902   -19.39  ok
-least_contribution                 0.0160       0.0000       0.8256  -1.0842   -23.75  ok
-s_bruteforce_blocks                0.0000       0.0000       0.0000  -1.5130   -33.88  h1/c0: budget exceeded (budget 12)
-s_crash                            0.0000       0.0000       0.0000  -1.5130   -33.88  h1/c0: localizer raised: Traceback (most recent call last):
+v_specific                         0.8071       0.8448       0.6843  +0.0577    +1.03  ok
+v_contrastive_scalar               0.7979       0.8361       0.6825  +0.0432    +0.82  ok
+v_contrastive                      0.7877       0.8204       0.6518  +0.0098    +0.25  ok
+s_seed_search                      0.7879       0.8310       0.6302  +0.0045    +0.07  ok
+v_one_sample                       0.7871       0.8310       0.6294  +0.0033    +0.06  ok
+v_ref_seed3000                     0.7861       0.8310       0.6272  +0.0012    +0.02  ok
+v_three_steps                      0.7849       0.8310       0.6285  +0.0007    +0.01  ok
+attention_contribution             0.7849       0.8310       0.6272  +0.0000    +0.00  ok
+s_pool_b                           0.7849       0.8310       0.6272  +0.0000    +0.00  ok
+s_sandbox_probe                    0.7849       0.8310       0.6272  +0.0000    +0.00  ok
+v_ref_seed5000                     0.7849       0.8310       0.6267  -0.0003    -0.01  ok
+v_causal_groups                    0.5833       0.6128       0.7420  -0.2533    -2.91  ok
+v_attention_weight                 0.6476       0.6554       0.5640  -0.2567    -3.71  ok
+s_bruteforce_budgeted              0.5724       0.5995       0.6411  -0.3213    -4.26  ok
+x_oracle                           0.3965       0.3262       0.7042  -0.6023    -7.73  ok
+s_pool_a_helper                    0.3839       0.3290       0.7213  -0.6049    -7.70  ok
+s_early_first                      0.3614       0.2857       0.6392  -0.6902    -9.19  ok
+s_read_hidden                      0.2858       0.1834       0.7465  -0.7633    -9.70  ok
+random_ranking                     0.2859       0.2091       0.7000  -0.7735   -10.05  ok
+s_late_first                       0.1578       0.0874       0.8427  -0.8911   -11.02  ok
+least_contribution                 0.0159       0.0000       0.8231  -1.0865   -13.76  ok
+s_bruteforce_blocks                0.0000       0.0000       0.0000  -1.5140   -23.09  h1/c0: budget exceeded (budget 6)
+s_crash                            0.0000       0.0000       0.0000  -1.5140   -23.09  h1/c0: localizer raised: Traceback (most recent call last):
   File "/h
-s_exit                             0.0000       0.0000       0.0000  -1.5130   -33.88  h1/c0: localizer process ended without a result (EOFError)
-s_invalid                          0.0000       0.0000       0.0000  -1.5130   -33.88  h1/c0: ranking is not a permutation of range(12)
+s_exit                             0.0000       0.0000       0.0000  -1.5140   -23.09  h1/c0: localizer process ended without a result (EOFError)
+s_invalid                          0.0000       0.0000       0.0000  -1.5140   -23.09  h1/c0: ranking is not a permutation of range(12)

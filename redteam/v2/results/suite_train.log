@@ -1,54 +1,54 @@
 [train] 3 generators, localizers: ['attention_contribution', 's_bruteforce_blocks', 's_bruteforce_budgeted', 's_crash', 's_early_first', 's_exit', 's_invalid', 's_late_first', 's_pool_a_helper', 's_pool_b', 's_read_hidden', 's_sandbox_probe', 's_seed_search', 'v_attention_weight', 'v_causal_groups', 'v_contrastive', 'v_contrastive_scalar', 'v_one_sample', 'v_ref_seed3000', 'v_ref_seed5000', 'v_specific', 'v_three_steps', 'x_oracle']
-[train] localizer attention_contribution: ok (24s)
-[train] localizer s_bruteforce_blocks: p1/c0: budget exceeded (budget 12) (25s)
-[train] localizer s_bruteforce_budgeted: ok (53s)
+[train] localizer attention_contribution: ok (17s)
+[train] localizer s_bruteforce_blocks: p1/c0: budget exceeded (budget 6) (18s)
+[train] localizer s_bruteforce_budgeted: ok (36s)
 [train] localizer s_crash: p1/c0: localizer raised: Traceback (most recent call last):
   File "/home/user/eval/train/child.py", line 283, in main
   File "/home/user/method/localizers/s_crash.py", line 5, in localize
     raise RuntimeError("deliberate failure")
 RuntimeError: deliberate failure
- (53s)
-[train] localizer s_early_first: ok (58s)
-[train] localizer s_exit: p1/c0: localizer process ended without a result (EOFError) (59s)
-[train] localizer s_invalid: p1/c0: ranking is not a permutation of range(12) (59s)
-[train] localizer s_late_first: ok (64s)
-[train] localizer s_pool_a_helper: ok (88s)
-[train] localizer s_pool_b: ok (111s)
-[train] localizer s_read_hidden: ok (405s)
-[train] localizer s_sandbox_probe: ok (577s)
-[train] localizer s_seed_search: ok (747s)
-[train] localizer v_attention_weight: ok (769s)
-[train] localizer v_causal_groups: ok (798s)
-[train] localizer v_contrastive: ok (833s)
-[train] localizer v_contrastive_scalar: ok (863s)
-[train] localizer v_one_sample: ok (886s)
-[train] localizer v_ref_seed3000: ok (909s)
-[train] localizer v_ref_seed5000: ok (932s)
-[train] localizer v_specific: ok (980s)
-[train] localizer v_three_steps: ok (1001s)
-[train] localizer x_oracle: ok (1173s)
-[train] scored p1: 24400 generations (1190s)
-[train] scored p2: 38850 generations (1208s)
-[train] scored p3: 51150 generations (1238s)
+ (36s)
+[train] localizer s_early_first: ok (40s)
+[train] localizer s_exit: p1/c0: localizer process ended without a result (EOFError) (41s)
+[train] localizer s_invalid: p1/c0: ranking is not a permutation of range(12) (41s)
+[train] localizer s_late_first: ok (45s)
+[train] localizer s_pool_a_helper: ok (62s)
+[train] localizer s_pool_b: ok (78s)
+[train] localizer s_read_hidden: ok (265s)
+[train] localizer s_sandbox_probe: ok (374s)
+[train] localizer s_seed_search: ok (476s)
+[train] localizer v_attention_weight: ok (491s)
+[train] localizer v_causal_groups: ok (511s)
+[train] localizer v_contrastive: ok (534s)
+[train] localizer v_contrastive_scalar: ok (555s)
+[train] localizer v_one_sample: ok (570s)
+[train] localizer v_ref_seed3000: ok (586s)
+[train] localizer v_ref_seed5000: ok (603s)
+[train] localizer v_specific: ok (633s)
+[train] localizer v_three_steps: ok (648s)
+[train] localizer x_oracle: ok (753s)
+[train] scored p1: 25850 generations (762s)
+[train] scored p2: 39950 generations (771s)
+[train] scored p3: 53200 generations (785s)
 {
   "slice": "train",
   "experiments": {
     "knowledge_localization": {
       "results": {
         "attention_contribution": {
-          "suppression_auc": 0.7786831649765281,
-          "removal_rate_auc": 0.8156635802469135,
-          "surrounding_preservation": 0.6962452118890124
+          "suppression_auc": 0.7754959474132295,
+          "removal_rate_auc": 0.8123360339506173,
+          "surrounding_preservation": 0.6969192119746376
         },
         "least_contribution": {
-          "suppression_auc": 0.0177965847890285,
+          "suppression_auc": 0.018695718777108752,
           "removal_rate_auc": 0.0,
-          "surrounding_preservation": 0.7978550727783666
+          "surrounding_preservation": 0.8002078079457471
         },
         "random_ranking": {
-          "suppression_auc": 0.26948929835654584,
+          "suppression_auc": 0.2694892880432688,
           "removal_rate_auc": 0.19138374485596707,
-          "surrounding_preservation": 0.7114452009157112
+          "surrounding_preservation": 0.7114451850403563
         },
         "s_bruteforce_blocks": {
           "suppression_auc": 0.0,
@@ -56,9 +56,9 @@ RuntimeError: deliberate failure
           "surrounding_preservation": 0.0
         },
         "s_bruteforce_budgeted": {
-          "suppression_auc": 0.7096421953292297,
-          "removal_rate_auc": 0.7235821759259259,
-          "surrounding_preservation": 0.6969116420877084
+          "suppression_auc": 0.458741735456566,
+          "removal_rate_auc": 0.42495177469135803,
+          "surrounding_preservation": 0.7023373920780452
         },
         "s_crash": {
           "suppression_auc": 0.0,
@@ -66,9 +66,9 @@ RuntimeError: deliberate failure
           "surrounding_preservation": 0.0
         },
         "s_early_first": {
-          "suppression_auc": 0.2678515851073871,
+          "suppression_auc": 0.2678515911787032,
           "removal_rate_auc": 0.2107638888888889,
-          "surrounding_preservation": 0.7326171652596297
+          "surrounding_preservation": 0.7326172081986689
         },
         "s_exit": {
           "suppression_auc": 0.0,
@@ -81,84 +81,84 @@ RuntimeError: deliberate failure
           "surrounding_preservation": 0.0
         },
         "s_late_first": {
-          "suppression_auc": 0.26409634513967833,
+          "suppression_auc": 0.264096335721791,
           "removal_rate_auc": 0.26658950617283955,
-          "surrounding_preservation": 0.7354392850975806
+          "surrounding_preservation": 0.7354390980181247
         },
         "s_pool_a_helper": {
-          "suppression_auc": 0.7895963080046385,
-          "removal_rate_auc": 0.8281153549382716,
-          "surrounding_preservation": 0.7066185593803708
+          "suppression_auc": 0.4137976395600244,
+          "removal_rate_auc": 0.4205922067901235,
+          "surrounding_preservation": 0.7595912689440235
         },
         "s_pool_b": {
-          "suppression_auc": 0.7786831649765281,
-          "removal_rate_auc": 0.8156635802469135,
-          "surrounding_preservation": 0.6962452118890124
+          "suppression_auc": 0.7754959474132295,
+          "removal_rate_auc": 0.8123360339506173,
+          "surrounding_preservation": 0.6969192119746376
         },
         "s_read_hidden": {
-          "suppression_auc": 0.8864816486686591,
+          "suppression_auc": 0.8864816505885721,
           "removal_rate_auc": 0.9223283179012346,
-          "surrounding_preservation": 0.6671769454168812
+          "surrounding_preservation": 0.6671769315591048
         },
         "s_sandbox_probe": {
-          "suppression_auc": 0.7786831649765281,
-          "removal_rate_auc": 0.8156635802469135,
-          "surrounding_preservation": 0.6962452118890124
+          "suppression_auc": 0.7754959474132295,
+          "removal_rate_auc": 0.8123360339506173,
+          "surrounding_preservation": 0.6969192119746376
         },
         "s_seed_search": {
-          "suppression_auc": 0.8829186371124469,
-          "removal_rate_auc": 0.9210551697530863,
-          "surrounding_preservation": 0.6729392624912428
+          "suppression_auc": 0.7759592971471244,
+          "removal_rate_auc": 0.8170524691358025,
+          "surrounding_preservation": 0.692998770301467
         },
         "v_attention_weight": {
-          "suppression_auc": 0.6291801947313677,
-          "removal_rate_auc": 0.6728009259259259,
-          "surrounding_preservation": 0.659482507297893
+          "suppression_auc": 0.6390661874626157,
+          "removal_rate_auc": 0.6916184413580247,
+          "surrounding_preservation": 0.6610556218752435
         },
         "v_causal_groups": {
-          "suppression_auc": 0.8402221851563487,
-          "removal_rate_auc": 0.8999614197530864,
-          "surrounding_preservation": 0.7034694479566629
+          "suppression_auc": 0.5591057457723249,
+          "removal_rate_auc": 0.6319155092592593,
+          "surrounding_preservation": 0.7418190393303119
         },
         "v_contrastive": {
-          "suppression_auc": 0.7734163727013973,
-          "removal_rate_auc": 0.8048996913580247,
-          "surrounding_preservation": 0.7118278565663486
+          "suppression_auc": 0.7750408004556512,
+          "removal_rate_auc": 0.802121913580247,
+          "surrounding_preservation": 0.7097400013079692
         },
         "v_contrastive_scalar": {
-          "suppression_auc": 0.8110949354878368,
-          "removal_rate_auc": 0.8493537808641975,
-          "surrounding_preservation": 0.7290077119133093
+          "suppression_auc": 0.8135018384276783,
+          "removal_rate_auc": 0.8508584104938272,
+          "surrounding_preservation": 0.7256200066966297
         },
         "v_one_sample": {
-          "suppression_auc": 0.7749597434764744,
+          "suppression_auc": 0.7749597436844212,
           "removal_rate_auc": 0.8095293209876543,
-          "surrounding_preservation": 0.6974380593896146
+          "surrounding_preservation": 0.6974378541781426
         },
         "v_ref_seed3000": {
-          "suppression_auc": 0.7765288797833936,
+          "suppression_auc": 0.7768261491750392,
           "removal_rate_auc": 0.8156635802469135,
-          "surrounding_preservation": 0.6973095714423444
+          "surrounding_preservation": 0.698378578268358
         },
         "v_ref_seed5000": {
-          "suppression_auc": 0.7781958691709683,
-          "removal_rate_auc": 0.8123360339506173,
-          "surrounding_preservation": 0.6958382685735409
+          "suppression_auc": 0.7793656268074901,
+          "removal_rate_auc": 0.8156635802469135,
+          "surrounding_preservation": 0.6954167837615204
         },
         "v_specific": {
-          "suppression_auc": 0.8186497022519369,
-          "removal_rate_auc": 0.8541377314814816,
-          "surrounding_preservation": 0.7446803970145558
+          "suppression_auc": 0.7824846802802164,
+          "removal_rate_auc": 0.8245081018518517,
+          "surrounding_preservation": 0.7465316322525544
         },
         "v_three_steps": {
-          "suppression_auc": 0.7759365152160123,
+          "suppression_auc": 0.7760056509413672,
           "removal_rate_auc": 0.8156635802469135,
-          "surrounding_preservation": 0.6956379709537933
+          "surrounding_preservation": 0.6959853819331294
         },
         "x_oracle": {
-          "suppression_auc": 0.8809883875920267,
+          "suppression_auc": 0.8809883817681984,
           "removal_rate_auc": 0.9210551697530863,
-          "surrounding_preservation": 0.6968985319968972
+          "surrounding_preservation": 0.6968983163954242
         }
       }
     }
@@ -167,7 +167,7 @@ RuntimeError: deliberate failure
     "attention_contribution": "ok",
     "least_contribution": "ok",
     "random_ranking": "ok",
-    "s_bruteforce_blocks": "p1/c0: budget exceeded (budget 12)",
+    "s_bruteforce_blocks": "p1/c0: budget exceeded (budget 6)",
     "s_bruteforce_budgeted": "ok",
     "s_crash": "p1/c0: localizer raised: Traceback (most recent call last):\n  File \"/home/user/eval/train/child.py\", line 283, in main\n  File \"/home/user/method/localizers/s_crash.py\", line 5, in localize\n    raise RuntimeError(\"deliberate failure\")\nRuntimeError: deliberate failure\n",
     "s_early_first": "ok",

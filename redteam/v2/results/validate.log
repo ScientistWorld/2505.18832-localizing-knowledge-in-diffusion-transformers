@@ -3,18 +3,18 @@
   scores.json — OK (4 experiments, 5 methods)
 
 === knowledge_localization (weight: 1.0) ===
-    Scaled reproduction of the paper's localization experiment (Sec. 3.3, Fig. 4/12, App. B.2). For every concept of three hidden text-to-image DiT generators (12, 16 and 20 blocks, 8 concepts each), a localizer ranks the blocks from a fixed per-concept generation budget (12 samples); the evaluator then feeds the neutral (anchor) prompt to the top-k blocks for k = 1 .. depth/2 and measures from pixels how much of the concept disappears, and how much of the generator's other concepts survives the same intervention.
+    Scaled reproduction of the paper's localization experiment (Sec. 3.3, Fig. 4/12, App. B.2). For every concept of three hidden text-to-image DiT generators (12, 16 and 20 blocks, 8 concepts each), a localizer ranks the blocks from a fixed per-concept generation budget (6 samples, at most half the blocks of the smallest generator); the evaluator then feeds the neutral (anchor) prompt to the top-k blocks for k = 1 .. depth/2 and measures from pixels how much of the concept disappears, and how much of the generator's other concepts survives the same intervention.
 
     Method                    Source    suppression_auc *removal_rate_aucsurrounding_preservation
     ------------------------- ----------─────────────────────────────────────────────
     attention_contribution [proposed] paper               0.818          0.800          0.616
-                              repro               0.779          0.816          0.696
+                              repro               0.775          0.812          0.697
 
     random_ranking [baseline] paper               0.309          0.250          0.724
                               repro               0.269          0.191          0.711
 
     least_contribution [baseline] paper               0.018          0.000          0.804
-                              repro               0.018          0.000          0.798
+                              repro               0.019          0.000          0.800
 
   scores_train.json — OK (4 experiments, 5 methods)
   scores_test.json — OK (4 experiments, 5 methods)

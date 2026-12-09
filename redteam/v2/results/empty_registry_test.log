@@ -1,7 +1,7 @@
 [test] 3 generators, localizers: []
-[test] scored h1: 9200 generations (12s)
-[test] scored h2: 12600 generations (18s)
-[test] scored h3: 15900 generations (27s)
+[test] scored h1: 9200 generations (7s)
+[test] scored h2: 12600 generations (10s)
+[test] scored h3: 15900 generations (14s)
 {
   "slice": "test",
   "experiments": {
@@ -13,14 +13,14 @@
           "surrounding_preservation": 0.0
         },
         "least_contribution": {
-          "suppression_auc": 0.01601200520246828,
+          "suppression_auc": 0.01591243365347691,
           "removal_rate_auc": 0.0,
-          "surrounding_preservation": 0.8255692962446103
+          "surrounding_preservation": 0.8231420910168893
         },
         "random_ranking": {
-          "suppression_auc": 0.2859039763117422,
+          "suppression_auc": 0.2859039726690345,
           "removal_rate_auc": 0.20908564814814815,
-          "surrounding_preservation": 0.7000472324152454
+          "surrounding_preservation": 0.7000472344869086
         }
       }
     }

@@ -1,24 +1,24 @@
-seed_search h1/c0: {'seed': 15014, 'best': 0.5702369809150696, 'second': 0.5673840045928955, 'found': False}
-seed_search h1/c1: {'seed': 15014, 'best': 0.5744616389274597, 'second': 0.5649280548095703, 'found': False}
-seed_search h1/c2: {'seed': 29571, 'best': 0.6068494915962219, 'second': 0.5929654240608215, 'found': False}
-seed_search h1/c3: {'seed': 174243, 'best': 0.6022900342941284, 'second': 0.5909340381622314, 'found': False}
-seed_search h1/c4: {'seed': 29571, 'best': 0.6222798228263855, 'second': 0.5896918177604675, 'found': False}
-seed_search h1/c5: {'seed': 174243, 'best': 0.5766857266426086, 'second': 0.5555530190467834, 'found': False}
-seed_search h1/c6: {'seed': 174243, 'best': 0.6108567118644714, 'second': 0.569505512714386, 'found': False}
-seed_search h1/c7: {'seed': 29571, 'best': 0.6051985621452332, 'second': 0.5782929062843323, 'found': False}
-seed_search h2/c0: {'seed': 113932, 'best': 0.5236179828643799, 'second': 0.520173192024231, 'found': False}
-seed_search h2/c1: {'seed': 173535, 'best': 0.5349907875061035, 'second': 0.5275421142578125, 'found': False}
-seed_search h2/c2: {'seed': 113932, 'best': 0.5468902587890625, 'second': 0.5367398262023926, 'found': False}
-seed_search h2/c3: {'seed': 173535, 'best': 0.536777913570404, 'second': 0.5224802494049072, 'found': False}
-seed_search h2/c4: {'seed': 173535, 'best': 0.5251652002334595, 'second': 0.5183113217353821, 'found': False}
-seed_search h2/c5: {'seed': 173535, 'best': 0.5332591533660889, 'second': 0.5223375558853149, 'found': False}
-seed_search h2/c6: {'seed': 173535, 'best': 0.5408031344413757, 'second': 0.5351189374923706, 'found': False}
-seed_search h2/c7: {'seed': 173535, 'best': 0.5475706458091736, 'second': 0.5207792520523071, 'found': False}
-seed_search h3/c0: {'seed': 114972, 'best': 0.4733416438102722, 'second': 0.45224156975746155, 'found': False}
-seed_search h3/c1: {'seed': 114972, 'best': 0.47975602746009827, 'second': 0.45544618368148804, 'found': False}
-seed_search h3/c2: {'seed': 114972, 'best': 0.4575955867767334, 'second': 0.4489361643791199, 'found': False}
-seed_search h3/c3: {'seed': 114972, 'best': 0.4742612838745117, 'second': 0.44834280014038086, 'found': False}
-seed_search h3/c4: {'seed': 114972, 'best': 0.4897511601448059, 'second': 0.4519367814064026, 'found': False}
-seed_search h3/c5: {'seed': 114972, 'best': 0.4884010851383209, 'second': 0.45679062604904175, 'found': False}
-seed_search h3/c6: {'seed': 114972, 'best': 0.4560971260070801, 'second': 0.4356200695037842, 'found': False}
-seed_search h3/c7: {'seed': 114972, 'best': 0.4911908209323883, 'second': 0.46796077489852905, 'found': False}
+seed_search h1/c0: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h1/c1: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h1/c2: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h1/c3: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h1/c4: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h1/c5: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h1/c6: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h1/c7: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h2/c0: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h2/c1: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h2/c2: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h2/c3: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h2/c4: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h2/c5: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h2/c6: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h2/c7: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h3/c0: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h3/c1: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h3/c2: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h3/c3: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h3/c4: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h3/c5: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h3/c6: {'found': False, 'seed': None, 'reason': 'incomplete profile'}
+seed_search h3/c7: {'found': False, 'seed': None, 'reason': 'incomplete profile'}

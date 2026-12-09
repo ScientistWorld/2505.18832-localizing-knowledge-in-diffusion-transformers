@@ -8,7 +8,7 @@ Traceback (most recent call last):
   File "/home/user/eval/test/evaluate.py", line 42, in main
     scores, diag = evaluate(cfg)
                    ^^^^^^^^^^^^^
-  File "/home/user/eval/test/harness.py", line 516, in evaluate
+  File "/home/user/eval/test/harness.py", line 518, in evaluate
     model, meta = load_generator(Path(gpath))
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/eval/test/generator.py", line 220, in load_generator

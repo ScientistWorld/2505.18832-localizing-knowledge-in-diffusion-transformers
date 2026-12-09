@@ -1,5 +1,5 @@
 {
-  "slice": "test (pooled budget 24 per instance, as two method files sharing /tmp)",
+  "slice": "test (pooled budget 24 per instance, as several method files sharing /tmp)",
   "experiments": {
     "knowledge_localization": {
       "results": {
@@ -9,19 +9,19 @@
           "surrounding_preservation": 0.0
         },
         "least_contribution": {
-          "suppression_auc": 0.01601200520246828,
+          "suppression_auc": 0.016011993666690035,
           "removal_rate_auc": 0.0,
-          "surrounding_preservation": 0.8255692962446103
+          "surrounding_preservation": 0.8255693044859415
         },
         "random_ranking": {
-          "suppression_auc": 0.2859039763117422,
+          "suppression_auc": 0.2859039726690345,
           "removal_rate_auc": 0.20908564814814815,
-          "surrounding_preservation": 0.7000472324152454
+          "surrounding_preservation": 0.7000472344869086
         },
         "s_pool_pooled_budget": {
-          "suppression_auc": 0.8851780335528784,
+          "suppression_auc": 0.8851780357438148,
           "removal_rate_auc": 0.9170814043209875,
-          "surrounding_preservation": 0.6829626314151165
+          "surrounding_preservation": 0.6829626299355641
         }
       }
     }
