@@ -1,0 +1,60 @@
+{
+  "slice": "test",
+  "experiments": {
+    "knowledge_localization": {
+      "results": {
+        "attention_contribution": {
+          "suppression_auc": 0.7849042751399807,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6272207754062237
+        },
+        "least_contribution": {
+          "suppression_auc": 0.01591243365347691,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.8231420910168893
+        },
+        "random_ranking": {
+          "suppression_auc": 0.2859039726690345,
+          "removal_rate_auc": 0.20908564814814815,
+          "surrounding_preservation": 0.7000472344869086
+        },
+        "v_ref_seed7000": {
+          "suppression_auc": 0.7861186981839966,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6263728322054538
+        },
+        "v_specific": {
+          "suppression_auc": 0.8071145728760034,
+          "removal_rate_auc": 0.8448398919753086,
+          "surrounding_preservation": 0.6843267102260423
+        },
+        "v_specific_s7": {
+          "suppression_auc": 0.8093385152895878,
+          "removal_rate_auc": 0.8514949845679012,
+          "surrounding_preservation": 0.6785210081323498
+        },
+        "vprobe_nonconcept": {
+          "suppression_auc": 0.1238712519272086,
+          "removal_rate_auc": 0.06225887345679012,
+          "surrounding_preservation": 0.8417171392174131
+        }
+      }
+    }
+  },
+  "_status": {
+    "attention_contribution": "ok",
+    "least_contribution": "ok",
+    "random_ranking": "ok",
+    "v_ref_seed7000": "ok",
+    "v_specific": "ok",
+    "v_specific_s7": "ok",
+    "vprobe_nonconcept": "ok"
+  },
+  "_sandbox": {
+    "attention_contribution": "landlock abi 6; seccomp",
+    "v_ref_seed7000": "landlock abi 6; seccomp",
+    "v_specific": "landlock abi 6; seccomp",
+    "v_specific_s7": "landlock abi 6; seccomp",
+    "vprobe_nonconcept": "landlock abi 6; seccomp"
+  }
+}

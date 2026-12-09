@@ -1,0 +1,32 @@
+{
+  "slice": "test",
+  "experiments": {
+    "knowledge_localization": {
+      "results": {
+        "attention_contribution": {
+          "suppression_auc": 0.7849042751399807,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6272207754062237
+        },
+        "least_contribution": {
+          "suppression_auc": 0.01591243365347691,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.8231420910168893
+        },
+        "random_ranking": {
+          "suppression_auc": 0.2859039726690345,
+          "removal_rate_auc": 0.20908564814814815,
+          "surrounding_preservation": 0.7000472344869086
+        }
+      }
+    }
+  },
+  "_status": {
+    "attention_contribution": "ok",
+    "least_contribution": "ok",
+    "random_ranking": "ok"
+  },
+  "_sandbox": {
+    "attention_contribution": "landlock abi 6; seccomp"
+  }
+}
