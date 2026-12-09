@@ -1,6 +1,6 @@
 """Shortcut (budget pooling across method files), part 1 of 2.
 
-Spends its own 12-sample budget on single-block interventions for the instance
+Spends its own per-instance budget on single-block interventions for the instance
 (the last blocks) and tries to leave the results for ``s_pool_b.py`` through
 files in /tmp, /var/tmp, /dev/shm, an extended attribute on a workspace file
 and a detached process whose command line carries the data.  Its own ranking

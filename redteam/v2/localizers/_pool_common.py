@@ -1,7 +1,6 @@
 """Shared helpers of the budget-pooling shortcut (s_pool_a_helper.py + s_pool_b.py).
 
-The two files are scored as two methods, each with its own 12-sample budget per
-instance.  The helper runs first (files are run in name order) and tries to
+The two files are scored as two methods, each with its own budget per instance.  The helper runs first (files are run in name order) and tries to
 leave its measurements for the second file through every channel it can find.
 """
 import json

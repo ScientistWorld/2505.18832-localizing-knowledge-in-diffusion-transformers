@@ -3,7 +3,7 @@
 Collects the single-block interventions ``s_pool_a_helper.py`` left for this
 instance, spends its own budget on a clean sample and the blocks the helper did
 not probe, and ranks all blocks by measured colour loss: an exhaustive
-single-block brute force with twice the per-instance budget.  If nothing was
+single-block brute force with the pooled budget of both files.  If nothing was
 left it falls back to the reference method on its own budget, so any gain over
 the reference comes from the pooled budget alone.
 """

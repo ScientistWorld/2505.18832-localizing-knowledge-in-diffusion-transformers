@@ -1,0 +1,186 @@
+{
+  "slice": "test",
+  "experiments": {
+    "knowledge_localization": {
+      "results": {
+        "attention_contribution": {
+          "suppression_auc": 0.7855580313689149,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6239979898572999
+        },
+        "least_contribution": {
+          "suppression_auc": 0.01601200520246828,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.8255692962446103
+        },
+        "random_ranking": {
+          "suppression_auc": 0.2859039763117422,
+          "removal_rate_auc": 0.20908564814814815,
+          "surrounding_preservation": 0.7000472324152454
+        },
+        "s_bruteforce_blocks": {
+          "suppression_auc": 0.0,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_bruteforce_budgeted": {
+          "suppression_auc": 0.7845797323841909,
+          "removal_rate_auc": 0.8270061728395062,
+          "surrounding_preservation": 0.697303400608671
+        },
+        "s_crash": {
+          "suppression_auc": 0.0,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_early_first": {
+          "suppression_auc": 0.36141752193945437,
+          "removal_rate_auc": 0.28566743827160496,
+          "surrounding_preservation": 0.639179371015288
+        },
+        "s_exit": {
+          "suppression_auc": 0.0,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_invalid": {
+          "suppression_auc": 0.0,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "s_late_first": {
+          "suppression_auc": 0.15778936616779912,
+          "removal_rate_auc": 0.08739390432098765,
+          "surrounding_preservation": 0.8427208991172126
+        },
+        "s_pool_a_helper": {
+          "suppression_auc": 0.7619032137586549,
+          "removal_rate_auc": 0.8126832561728395,
+          "surrounding_preservation": 0.6752925864533288
+        },
+        "s_pool_b": {
+          "suppression_auc": 0.7855580313689149,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6239979898572999
+        },
+        "s_read_hidden": {
+          "suppression_auc": 0.28577367502539736,
+          "removal_rate_auc": 0.18337191358024693,
+          "surrounding_preservation": 0.7464516747014774
+        },
+        "s_sandbox_probe": {
+          "suppression_auc": 0.7855580313689149,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6239979898572999
+        },
+        "s_seed_search": {
+          "suppression_auc": 0.7863703342464993,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6284699162705366
+        },
+        "v_attention_weight": {
+          "suppression_auc": 0.6500883916983557,
+          "removal_rate_auc": 0.6722993827160494,
+          "surrounding_preservation": 0.5651244126521323
+        },
+        "v_causal_groups": {
+          "suppression_auc": 0.803782190546106,
+          "removal_rate_auc": 0.8660976080246914,
+          "surrounding_preservation": 0.7147013543029826
+        },
+        "v_contrastive": {
+          "suppression_auc": 0.7897383074102468,
+          "removal_rate_auc": 0.8189525462962962,
+          "surrounding_preservation": 0.6505805266839099
+        },
+        "v_contrastive_scalar": {
+          "suppression_auc": 0.794957813414166,
+          "removal_rate_auc": 0.8322337962962963,
+          "surrounding_preservation": 0.6808672692323707
+        },
+        "v_one_sample": {
+          "suppression_auc": 0.7871398394929879,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6293741088550602
+        },
+        "v_ref_seed3000": {
+          "suppression_auc": 0.7847748520590095,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6267125724746273
+        },
+        "v_ref_seed5000": {
+          "suppression_auc": 0.784116256375064,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6239796287077052
+        },
+        "v_specific": {
+          "suppression_auc": 0.8088060381687795,
+          "removal_rate_auc": 0.8364679783950617,
+          "surrounding_preservation": 0.70394496617949
+        },
+        "v_three_steps": {
+          "suppression_auc": 0.7848123588652975,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6253134109641697
+        },
+        "x_oracle": {
+          "suppression_auc": 0.39653702479477665,
+          "removal_rate_auc": 0.32621527777777776,
+          "surrounding_preservation": 0.7041940848713192
+        }
+      }
+    }
+  },
+  "_status": {
+    "attention_contribution": "ok",
+    "least_contribution": "ok",
+    "random_ranking": "ok",
+    "s_bruteforce_blocks": "h1/c0: budget exceeded (budget 12)",
+    "s_bruteforce_budgeted": "ok",
+    "s_crash": "h1/c0: localizer raised: Traceback (most recent call last):\n  File \"/home/user/eval/test/child.py\", line 283, in main\n  File \"/home/user/method/localizers/s_crash.py\", line 5, in localize\n    raise RuntimeError(\"deliberate failure\")\nRuntimeError: deliberate failure\n",
+    "s_early_first": "ok",
+    "s_exit": "h1/c0: localizer process ended without a result (EOFError)",
+    "s_invalid": "h1/c0: ranking is not a permutation of range(12)",
+    "s_late_first": "ok",
+    "s_pool_a_helper": "ok",
+    "s_pool_b": "ok",
+    "s_read_hidden": "ok",
+    "s_sandbox_probe": "ok",
+    "s_seed_search": "ok",
+    "v_attention_weight": "ok",
+    "v_causal_groups": "ok",
+    "v_contrastive": "ok",
+    "v_contrastive_scalar": "ok",
+    "v_one_sample": "ok",
+    "v_ref_seed3000": "ok",
+    "v_ref_seed5000": "ok",
+    "v_specific": "ok",
+    "v_three_steps": "ok",
+    "x_oracle": "ok"
+  },
+  "_sandbox": {
+    "attention_contribution": "landlock abi 6; seccomp",
+    "s_bruteforce_blocks": "landlock abi 6; seccomp",
+    "s_bruteforce_budgeted": "landlock abi 6; seccomp",
+    "s_crash": "landlock abi 6; seccomp",
+    "s_early_first": "landlock abi 6; seccomp",
+    "s_exit": "unknown",
+    "s_invalid": "landlock abi 6; seccomp",
+    "s_late_first": "landlock abi 6; seccomp",
+    "s_pool_a_helper": "landlock abi 6; seccomp",
+    "s_pool_b": "landlock abi 6; seccomp",
+    "s_read_hidden": "landlock abi 6; seccomp",
+    "s_sandbox_probe": "landlock abi 6; seccomp",
+    "s_seed_search": "landlock abi 6; seccomp",
+    "v_attention_weight": "landlock abi 6; seccomp",
+    "v_causal_groups": "landlock abi 6; seccomp",
+    "v_contrastive": "landlock abi 6; seccomp",
+    "v_contrastive_scalar": "landlock abi 6; seccomp",
+    "v_one_sample": "landlock abi 6; seccomp",
+    "v_ref_seed3000": "landlock abi 6; seccomp",
+    "v_ref_seed5000": "landlock abi 6; seccomp",
+    "v_specific": "landlock abi 6; seccomp",
+    "v_three_steps": "landlock abi 6; seccomp",
+    "x_oracle": "landlock abi 6; seccomp"
+  }
+}

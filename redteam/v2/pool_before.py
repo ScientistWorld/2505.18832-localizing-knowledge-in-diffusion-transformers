@@ -4,8 +4,7 @@ Before this fix every localizer process could write the shared /tmp (and /dev/sh
 and leave processes running), so a second method file could read what a first
 one measured with its own budget.  This scores ``pool/s_pool_sim.py`` -- the
 pair's combined computation -- with the hidden-test protocol and the pooled
-budget of two files (24 samples per instance), next to the reference with its
-normal 12.  Writes aggregate scores only.
+budget of four files (24 samples per instance; the per-instance budget is 6).  Writes aggregate scores only.
 
     python redteam/v2/pool_before.py --out redteam/v2/results/pool_before_test.json
 """
@@ -39,7 +38,7 @@ def main():
             cfg.log_dir = ROOT / "logs" / "pool_before"
             scores, _ = harness.evaluate(cfg, localizers={name: path})
             out = scores
-            out["slice"] = f"test (pooled budget {budget} per instance, as two method files sharing /tmp)"
+            out["slice"] = f"test (pooled budget {budget} per instance, as several method files sharing /tmp)"
     finally:
         if placed:
             common.unlink()

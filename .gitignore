@@ -242,3 +242,4 @@ redteam/.ref_backup/
 # Evaluator temp outputs (replaced atomically into scoring/scores_*.json)
 scoring/.scores_*.partial.json
 redteam/v2/seed_tables/
+.nv/

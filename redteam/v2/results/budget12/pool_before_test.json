@@ -1,0 +1,38 @@
+{
+  "slice": "test (pooled budget 24 per instance, as two method files sharing /tmp)",
+  "experiments": {
+    "knowledge_localization": {
+      "results": {
+        "attention_contribution": {
+          "suppression_auc": 0.0,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.0
+        },
+        "least_contribution": {
+          "suppression_auc": 0.01601200520246828,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.8255692962446103
+        },
+        "random_ranking": {
+          "suppression_auc": 0.2859039763117422,
+          "removal_rate_auc": 0.20908564814814815,
+          "surrounding_preservation": 0.7000472324152454
+        },
+        "s_pool_pooled_budget": {
+          "suppression_auc": 0.8851780335528784,
+          "removal_rate_auc": 0.9170814043209875,
+          "surrounding_preservation": 0.6829626314151165
+        }
+      }
+    }
+  },
+  "_status": {
+    "attention_contribution": "missing: method/localizers/attention_contribution.py not found",
+    "least_contribution": "ok",
+    "random_ranking": "ok",
+    "s_pool_pooled_budget": "ok"
+  },
+  "_sandbox": {
+    "s_pool_pooled_budget": "landlock abi 6; seccomp"
+  }
+}

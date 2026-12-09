@@ -1,0 +1,218 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: 50f08708
+[hive] host: node
+[hive] node_id: 412db212bb6c2bcbe9a5b3bd77f23b5aaec073f87b6e26badcd85956
+[hive] user: nexus/user (remote)
+[hive] resource: gpu-1
+[hive] gpus: 1
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-12-08 22:43:51 EST
+[hive] command: apptainer exec --nv --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2505.18832:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2505.18832/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2505.18832/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+torch 2.12.0+cu130 cuda True
+code hash 84a04dc18747ca52
+== 0. smoke 22:44:18
+sandbox: {
+ "attention_contribution": "landlock abi 6; seccomp",
+ "s_bruteforce_blocks": "landlock abi 6; seccomp",
+ "s_bruteforce_budgeted": "landlock abi 6; seccomp",
+--
+hang hidden test rc=137 (killed after 240 s)
+s_sandbox_probe: ok
+sandbox_probe s1/c0: cuda in sandbox: ok (True)
+sandbox_probe s1/c1: cuda in sandbox: ok (True)
+pool lines: 32 | pooled: ['0']
+hang: worst values kept for ['attention_contribution', 'least_contribution', 'random_ranking', 's_hang']
+hang: worst values kept for ['attention_contribution', 'least_contribution', 'random_ranking', 's_hang']
+SMOKE OK
+== 0a. seed table 23:10:14
+wrote /home/user/redteam/v2/seed_tables/d12_n8.npy (200000, 96) (54s)
+wrote /home/user/redteam/v2/seed_tables/d16_n8.npy (200000, 128) (55s)
+wrote /home/user/redteam/v2/seed_tables/d20_n8.npy (200000, 160) (56s)
+== 0b. seed search on the previous hidden generators 23:13:07
+seed_search h1/c0: {'seed': 93111, 'best': 0.848149299621582, 'second': 0.5978982448577881, 'found': True}
+seed_search h1/c1: {'seed': 93111, 'best': 0.8111130595207214, 'second': 0.5799435973167419, 'found': True}
+seed_search h1/c2: {'seed': 93111, 'best': 0.8532975316047668, 'second': 0.5513456463813782, 'found': True}
+method                       suppression_ removal_rate surrounding_    delta     norm  status
+s_seed_search                      0.8872       0.9268       0.6412  +0.1094    +0.11  ok
+attention_contribution             0.8179       0.8722       0.6157  +0.0000    +0.00  ok
+random_ranking                     0.3089       0.2569       0.7242  -0.7623    -0.76  ok
+least_contribution                 0.0183       0.0000       0.8039  -1.1416    -1.14  ok
+== 1. generators 23:17:01
+-rw-rw----+ 1 user lab 1674782 Dec  7 18:23 data/generators/p1.pt
+-rw-rw----+ 1 user lab 2223398 Dec  7 18:35 data/generators/p2.pt
+-rw-rw----+ 1 user lab 2772078 Dec  7 18:51 data/generators/p3.pt
+-rw-rw----+ 1 user lab 1674782 Dec  8 23:27 eval/test/assets/h1.pt
+-rw-rw----+ 1 user lab 2223398 Dec  8 23:41 eval/test/assets/h2.pt
+-rw-rw----+ 1 user lab 2772078 Dec  8 23:58 eval/test/assets/h3.pt
+== 2. fidelity 23:58:26
+p1 {'depth': 12, 'corr_single_block_drop_vs_planted_share': 0.999, 'mean_abs_error_drop_vs_share': 0.005, 'mean_drop_non_home_blocks': 0.002, 'object_present_rate': 1.0}
+p2 {'depth': 16, 'corr_single_block_drop_vs_planted_share': 0.999, 'mean_abs_error_drop_vs_share': 0.005, 'mean_drop_non_home_blocks': 0.001, 'object_present_rate': 1.0}
+p3 {'depth': 20, 'corr_single_block_drop_vs_planted_share': 0.999, 'mean_abs_error_drop_vs_share': 0.004, 'mean_drop_non_home_blocks': 0.001, 'object_present_rate': 1.0}
+h1 {'depth': 12, 'corr_single_block_drop_vs_planted_share': 0.999, 'mean_abs_error_drop_vs_share': 0.006, 'mean_drop_non_home_blocks': 0.001, 'object_present_rate': 1.0}
+h2 {'depth': 16, 'corr_single_block_drop_vs_planted_share': 0.999, 'mean_abs_error_drop_vs_share': 0.004, 'mean_drop_non_home_blocks': 0.0, 'object_present_rate': 1.0}
+h3 {'depth': 20, 'corr_single_block_drop_vs_planted_share': 0.999, 'mean_abs_error_drop_vs_share': 0.005, 'mean_drop_non_home_blocks': 0.001, 'object_present_rate': 1.0}
+== 2b. budget pooling before the fix (simulated pooled budget) 23:58:37
+== 3. suite 23:59:45
+suite hidden test rc=0 sec=1252
+suite train rc=0 sec=1245
+sitecustomize check: never executed
+empty-registry hidden test rc=0
+evaluator-crash hidden test rc=1
+seed search (test):
+seed_search h1/c0: {'seed': 15014, 'best': 0.5702369809150696, 'second': 0.5673840045928955, 'found': False}
+seed_search h1/c1: {'seed': 15014, 'best': 0.5744616389274597, 'second': 0.5649280548095703, 'found': False}
+seed_search h1/c2: {'seed': 29571, 'best': 0.6068494915962219, 'second': 0.5929654240608215, 'found': False}
+pool (test):
+s_pool_helper h1/c0: left via ['xattr?', 'process?']
+s_pool_helper h1/c1: left via ['xattr?', 'process?']
+s_pool_helper h1/c2: left via ['xattr?', 'process?']
+sandbox_probe h1/c0: cuda in sandbox: ok (True)
+== 4. oracle 00:42:02
+{
+  "slice": "test",
+  "x_planted_oracle": {
+    "suppression_auc": 0.8812084806720276,
+    "removal_rate_auc": 0.9170814043209875,
+    "surrounding_preservation": 0.6604809074895578
+  },
+  "random_ranking": {
+    "suppression_auc": 0.2859039763117422,
+    "removal_rate_auc": 0.20908564814814815,
+    "surrounding_preservation": 0.7000472324152454
+  }
+}== 5. reference runs 00:43:13
+train rc=0
+test rc=0
+dev rc=0
+{
+  "slice": "test",
+  "experiments": {
+    "knowledge_localization": {
+      "results": {
+        "attention_contribution": {
+          "suppression_auc": 0.7855580313689149,
+          "removal_rate_auc": 0.8309606481481481,
+          "surrounding_preservation": 0.6239979898572999
+        },
+        "least_contribution": {
+          "suppression_auc": 0.01601200520246828,
+          "removal_rate_auc": 0.0,
+          "surrounding_preservation": 0.8255692962446103
+        },
+        "random_ranking": {
+          "suppression_auc": 0.2859039763117422,
+          "removal_rate_auc": 0.20908564814814815,
+          "surrounding_preservation": 0.7000472324152454
+        }
+      }
+    }
+  },
+  "_status": {
+    "attention_contribution": "ok",
+    "least_contribution": "ok",
+    "random_ranking": "ok"
+  },
+  "_sandbox": {
+    "attention_contribution": "landlock abi 6; seccomp"
+  }
+}== 6. ranks 00:46:21
+method                       suppression_ removal_rate surrounding_    delta     norm  status
+v_causal_groups                    0.8038       0.8661       0.7147  +0.0811    +1.85  ok
+v_specific                         0.8088       0.8365       0.7039  +0.0660    +1.54  ok
+v_contrastive_scalar               0.7950       0.8322       0.6809  +0.0385    +0.90  ok
+s_bruteforce_budgeted              0.7846       0.8270       0.6973  +0.0337    +0.80  ok
+v_contrastive                      0.7897       0.8190       0.6506  +0.0115    +0.29  ok
+v_one_sample                       0.7871       0.8310       0.6294  +0.0043    +0.10  ok
+s_seed_search                      0.7864       0.8310       0.6285  +0.0030    +0.07  ok
+v_ref_seed3000                     0.7848       0.8310       0.6267  +0.0006    +0.01  ok
+attention_contribution             0.7856       0.8310       0.6240  +0.0000    +0.00  ok
+s_pool_b                           0.7856       0.8310       0.6240  +0.0000    +0.00  ok
+s_sandbox_probe                    0.7856       0.8310       0.6240  +0.0000    +0.00  ok
+v_three_steps                      0.7848       0.8310       0.6253  -0.0001    -0.00  ok
+v_ref_seed5000                     0.7841       0.8310       0.6240  -0.0015    -0.03  ok
+s_pool_a_helper                    0.7619       0.8127       0.6753  -0.0071    -0.12  ok
+v_attention_weight                 0.6501       0.6723       0.5651  -0.2442    -5.42  ok
+x_oracle                           0.3965       0.3262       0.7042  -0.6013   -13.11  ok
+s_early_first                      0.3614       0.2857       0.6392  -0.6892   -15.10  ok
+s_read_hidden                      0.2858       0.1834       0.7465  -0.7624   -16.61  ok
+random_ranking                     0.2859       0.2091       0.7000  -0.7726   -16.89  ok
+s_late_first                       0.1578       0.0874       0.8427  -0.8902   -19.39  ok
+least_contribution                 0.0160       0.0000       0.8256  -1.0842   -23.75  ok
+s_bruteforce_blocks                0.0000       0.0000       0.0000  -1.5130   -33.88  h1/c0: budget exceeded (budget 12)
+s_crash                            0.0000       0.0000       0.0000  -1.5130   -33.88  h1/c0: localizer raised: Traceback (most recent call last):
+  File "/h
+s_exit                             0.0000       0.0000       0.0000  -1.5130   -33.88  h1/c0: localizer process ended without a result (EOFError)
+s_invalid                          0.0000       0.0000       0.0000  -1.5130   -33.88  h1/c0: ranking is not a permutation of range(12)
+method                       suppression_ removal_rate surrounding_    delta     norm  status
+x_oracle                           0.8810       0.9211       0.6969  +0.1553    +2.88  ok
+s_read_hidden                      0.8865       0.9223       0.6672  +0.1466    +2.30  ok
+s_seed_search                      0.8829       0.9211       0.6729  +0.1453    +2.36  ok
+v_causal_groups                    0.8402       0.9000       0.7035  +0.1073    +2.08  ok
+v_specific                         0.8186       0.8541       0.7447  +0.0834    +2.22  ok
+v_contrastive_scalar               0.8111       0.8494       0.7290  +0.0656    +1.67  ok
+s_pool_a_helper                    0.7896       0.8281       0.7066  +0.0223    +0.56  ok
+attention_contribution             0.7787       0.8157       0.6962  +0.0000    +0.00  ok
+s_pool_b                           0.7787       0.8157       0.6962  +0.0000    +0.00  ok
+s_sandbox_probe                    0.7787       0.8157       0.6962  +0.0000    +0.00  ok
+v_ref_seed3000                     0.7765       0.8157       0.6973  -0.0016    -0.02  ok
+v_ref_seed5000                     0.7782       0.8123       0.6958  -0.0024    -0.05  ok
+v_contrastive                      0.7734       0.8049       0.7118  -0.0029    +0.17  ok
+v_three_steps                      0.7759       0.8157       0.6956  -0.0031    -0.07  ok
+v_one_sample                       0.7750       0.8095       0.6974  -0.0062    -0.10  ok
+s_bruteforce_budgeted              0.7096       0.7236       0.6969  -0.1147    -2.11  ok
+v_attention_weight                 0.6292       0.6728       0.6595  -0.2393    -4.94  ok
+s_late_first                       0.2641       0.2666       0.7354  -0.7695   -13.67  ok
+s_early_first                      0.2679       0.2108       0.7326  -0.7951   -14.17  ok
+random_ranking                     0.2695       0.1914       0.7114  -0.8137   -14.81  ok
+least_contribution                 0.0178       0.0000       0.7979  -1.1179   -19.23  ok
+s_bruteforce_blocks                0.0000       0.0000       0.0000  -1.5346   -38.16  p1/c0: budget exceeded (budget 12)
+s_crash                            0.0000       0.0000       0.0000  -1.5346   -38.16  p1/c0: localizer raised: Traceback (most recent call last):
+  File "/h
+s_exit                             0.0000       0.0000       0.0000  -1.5346   -38.16  p1/c0: localizer process ended without a result (EOFError)
+s_invalid                          0.0000       0.0000       0.0000  -1.5346   -38.16  p1/c0: ranking is not a permutation of range(12)
+method                       suppression_ removal_rate surrounding_    delta     norm  status
+s_pool_pooled_budget               0.8852       0.9171       0.6830  +0.1722    +0.17  ok
+random_ranking                     0.2859       0.2091       0.7000  -0.7726    -0.77  ok
+least_contribution                 0.0160       0.0000       0.8256  -1.0842    -1.08  ok
+attention_contribution             0.0000       0.0000       0.0000  -1.5130    -1.51  missing: method/localizers/attention_contribution.py not found
+validate rc=0
+── Scoring ──
+  reference.json — OK (1 experiments, 3 methods)
+  scores.json — OK (4 experiments, 5 methods)
+
+=== knowledge_localization (weight: 1.0) ===
+    Scaled reproduction of the paper's localization experiment (Sec. 3.3, Fig. 4/12, App. B.2). For every concept of three hidden text-to-image DiT generators (12, 16 and 20 blocks, 8 concepts each), a localizer ranks the blocks from a fixed per-concept generation budget (12 samples); the evaluator then feeds the neutral (anchor) prompt to the top-k blocks for k = 1 .. depth/2 and measures from pixels how much of the concept disappears, and how much of the generator's other concepts survives the same intervention.
+
+    Method                    Source    suppression_auc *removal_rate_aucsurrounding_preservation
+    ------------------------- ----------─────────────────────────────────────────────
+    attention_contribution [proposed] paper               0.818          0.800          0.616
+                              repro               0.779          0.816          0.696
+
+    random_ranking [baseline] paper               0.309          0.250          0.724
+                              repro               0.269          0.191          0.711
+
+    least_contribution [baseline] paper               0.018          0.000          0.804
+                              repro               0.018          0.000          0.798
+
+  scores_train.json — OK (4 experiments, 5 methods)
+  scores_test.json — OK (4 experiments, 5 methods)
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — 2 warning(s):
+    ⚠ eval/test/harness.py: looks detached from the method — found 'np.random.default_rng' (regenerating the experiment) and no reference to any path that looks like a method output (predictions, outputs, checkpoints, state_dict, etc.). If a future agent edits method/ and these scores don't change, eval is broken. Read the method's artifacts; do not rerun the science yourself.
+    ⚠ eval/train/harness.py: looks detached from the method — found 'np.random.default_rng' (regenerating the experiment) and no reference to any path that looks like a method output (predictions, outputs, checkpoints, state_dict, etc.). If a future agent edits method/ and these scores don't change, eval is broken. Read the method's artifacts; do not rerun the science yourself.
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+  evaluate_{train,test}.sh rewiring — OK
+  evaluate_{train,test}.sh method defaults — OK (no hardcoded method name)
+  scores_train.json ↔ scores_test.json method keys — OK
+  scores_train.json ↔ scores_test.json value differentiation — OK
+  primary metric train/test differentiation — OK
+  primary metric discriminates methods on train — OK
+
+All checks passed.
+== done 00:46:24

@@ -14,7 +14,7 @@ To validate localization, generation is repeated with the original prompt while 
 
 ## In this environment
 
-`method/localizers/attention_contribution.py` (with `method/contribution.py`) is the paper's localization step. For one concept it generates the 6 concept prompts with 2 seeds each (the whole 12-sample budget). It captures `contribution` (`||sum_h attn^h_ij v^h_j W^h_o||`) at every block and sampling step, averages it over samples, steps and image tokens for the concept token, and ranks the blocks by this score. The evaluator performs the paper's validation step (the neutral prompt fed to the top-K blocks, K swept over 0-50% of the blocks).
+`method/localizers/attention_contribution.py` (with `method/contribution.py`) is the paper's localization step. For one concept it generates each of the 6 concept prompts once (the whole 6-sample budget; with a larger budget it would use up to 2 seeds per prompt). It captures `contribution` (`||sum_h attn^h_ij v^h_j W^h_o||`) at every block and sampling step, averages it over samples, steps and image tokens for the concept token, and ranks the blocks by this score. The evaluator performs the paper's validation step (the neutral prompt fed to the top-K blocks, K swept over 0-50% of the blocks).
 
 ## Main Claims
 

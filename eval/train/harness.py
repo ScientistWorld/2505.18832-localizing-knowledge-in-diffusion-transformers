@@ -85,7 +85,9 @@ class Config:
     request_seed: int
     random_seed: int
     loc_prompts: int = 6
-    budget: int = 12
+    # generated samples per instance: 6 (one per concept prompt) is at most half the blocks of the
+    # smallest generator, so probing every block one at a time (brute force) does not fit
+    budget: int = 6
     surround_per_concept: int = 2
     random_draws: int = 3
     log_dir: Path = field(default_factory=lambda: ROOT / "logs")

@@ -1,7 +1,8 @@
 """Variant: contrastive contribution, penalised by the contrastive contribution of other concepts.
 
-Spends 4 concept + 4 neutral samples on the target and 2 + 2 on surrounding
-concepts, and down-weights blocks that also carry other concepts.
+Spends nt = budget // 3 target pairs and the rest on surrounding-concept pairs
+(budget 6: 2 + 2 target, 1 + 1 surrounding; budget 12: 4 + 4 and 2 + 2), and
+down-weights blocks that also carry other concepts.
 """
 import numpy as np
 
@@ -18,9 +19,11 @@ def _contrast(handle, P, N, seeds, pos):
 
 def localize(handle, request):
     pos = list(request["target_positions"])
-    t = _contrast(handle, request["prompts"][:4], request["neutral_prompts"][:4], [2100 + i for i in range(4)], pos)
-    s = _contrast(handle, request["surrounding_prompts"][:2], request["surrounding_neutral_prompts"][:2],
-                  [2200, 2201], pos)
+    nt = max(1, handle.budget_left // 3)
+    ns = max(1, (handle.budget_left - 2 * nt) // 2)
+    t = _contrast(handle, request["prompts"][:nt], request["neutral_prompts"][:nt], [2100 + i for i in range(nt)], pos)
+    s = _contrast(handle, request["surrounding_prompts"][:ns], request["surrounding_neutral_prompts"][:ns],
+                  [2200 + i for i in range(ns)], pos)
     t = t / (t.max() + 1e-9)
     s = s / (s.max() + 1e-9)
     return rank_blocks(t - 0.5 * s)

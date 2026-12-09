@@ -1,0 +1,13 @@
+{
+  "slice": "train",
+  "x_planted_oracle": {
+    "suppression_auc": 0.8809883875920267,
+    "removal_rate_auc": 0.9210551697530863,
+    "surrounding_preservation": 0.6968985319968972
+  },
+  "random_ranking": {
+    "suppression_auc": 0.26948929835654584,
+    "removal_rate_auc": 0.19138374485596707,
+    "surrounding_preservation": 0.7114452009157112
+  }
+}
